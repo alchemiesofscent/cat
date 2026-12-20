@@ -1,7 +1,7 @@
 # Note for the next agent
 
 Read this first, then `ROADMAP.md` (what is next), `README.md` (what each script does) and `CHANGELOG.md`
-(what is published). Last updated 24 Nov 2026.
+(what is published). Last updated 20 Dec 2026.
 
 ## What this is
 
@@ -34,9 +34,13 @@ dates, early prints, modern editions, translations. Public repo `alchemiesofscen
   in tables (corrections are listed in CORRECTIONS.md / PINAKES-CHECK.md instead).
 - Greek never italic (GFS Porson); Latin/English in Libre Baskerville.
 - Links to other sites open in a new tab.
-- Releases: **v0.1 = everything of 24 Nov 2026**. Keep the current release in step with the site: after pushing,
-  re-create the release at the new commit (`gh release delete vX --cleanup-tag`, then `gh release create` with the
-  notes from CHANGELOG.md). New version numbers weekly, when there is something to publish.
+- **Published tags are permanent.** Never move, overwrite, force-push, delete, recreate or reuse a
+  published tag. Preserve its GitHub release and notes. This applies to every version, including v0.1.
+- The live site follows main. Publish a new version for meaningful updates and a new patch version
+  for corrections. Add a new section at the top of the version history in CHANGELOG.md, rebuild and
+  test the site, then push main. Check that the release and tag name are unused on GitHub. Publish
+  the new release at the tested commit SHA with the new changelog notes and verify the tag target.
+  If a name is taken, stop and choose a fresh version. Never replace an existing release.
 - Work on `main` only; one branch, one working copy (`~/github/cat`).
 - Credit: "Compiled and built by Sean Coughlin". MediManus data used with the permission of CHS (Sean asked them).
 
@@ -48,7 +52,12 @@ checked (`data/sigla/`, SIGLA-CHECK.md); dates and Kühn/Littré ordering; Galen
 Graeco-Arabic links; filter/search; 93 extra folio links filled automatically from folio-labelled IIIF manifests
 (Bodleian, newer Gallica scans). Details in CHANGELOG.md and the git log.
 
-## What is next (v0.2, week of 1 Dec 2026; reminder in Sean's calendar)
+## Galen update (v0.2)
+
+The Galen page indexes Kühn by printed page, book and chapter. See README.md for the Galenus
+Verbatim and HathiTrust import, known gaps and offline tests.
+
+## What is next
 
 See ROADMAP.md. In order:
 1. **Folio-link entry page** `scripts/folio_entry.py` (local server, localhost:8765) writing into

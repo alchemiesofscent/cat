@@ -1,15 +1,15 @@
 # Roadmap
 
-Releases: weekly, when there is something to publish, until the catalogue settles (v0.2, v0.3 …). Between releases the
-site is updated as changes are pushed, and the current release notes are kept in step.
+The site follows main between releases. Each published release and tag is a permanent snapshot.
+Record subsequent work under a new version, following AGENTS.md.
 
-## v0.2 (week of 1 December 2026): folio links, review lists, a page for each manuscript
+## Planned work after v0.2 — folio links, review lists, a page for each manuscript
 
-In v0.1 the site shows only manuscripts linked at the start folio. v0.2 brings back, as the folio links are filled in,
+The site shows only manuscripts linked at the start folio. As more links are filled in, bring back
 the tables now hidden (`SHOW_UNLINKED` in scripts/build.py): the MediManus comparison, the digitized manuscripts known
 to Pinakes, and the editions' other manuscripts (with a ? where Pinakes and MediManus do not list them for the work).
 
-### 1. Folio links (the core of v0.2)
+### 1. Folio links
 
 **Focus: manuscripts with a siglum in a critical edition of the work.** The worklist (`data/folio_links.csv`, 1,047
 rows, 242 manuscripts) puts first the 66 rows (about 40 manuscripts) whose manuscript has a siglum for that work,
@@ -45,7 +45,7 @@ open http://localhost:8765).
 - Progress per author and overall at the top; works in the order above.
 - Checks on save: the address is on the same viewer as the manuscript link, and for Gallica and the Vatican the
   image number is plausible for the folio (warning only).
-- Publishing: say "publish the folio links" and the site is rebuilt and pushed, and the v0.2 notes updated.
+- Publishing: say "publish the folio links" and the site is rebuilt and pushed, and the changes recorded for the next release.
 
 ### 2. Review lists
 
@@ -63,7 +63,7 @@ open http://localhost:8765).
 sigla in every edition, date (Pinakes, MediManus), digitization, Pinakes and MediManus records. A stable address to
 cite and link to; the manuscripts list and the work pages link to it.
 
-### Later (v0.3)
+### Later
 
 Sigla from volumes without a conspectus in their table of contents (CMG I 1, Diels, Supplementa, dissertations);
 works the editions cover that are not in the catalogue (Leo, Anonymus Londinensis, Definitiones medicae, CML IV,

@@ -4,6 +4,13 @@ Each version is published as a release on GitHub. Corrections to the source tabl
 [CORRECTIONS.md](CORRECTIONS.md); shelfmarks and links checked against Pinakes in [PINAKES-CHECK.md](PINAKES-CHECK.md);
 the sigla review list is [SIGLA-CHECK.md](SIGLA-CHECK.md). The manuscript data from MediManus are refreshed every week.
 
+## v0.2 · 20 Dec 2026
+Galen’s works in Kühn’s Opera omnia
+- Browse 42 HathiTrust scans covering all 22 volumes and parts, including alternative copies where available.
+- Follow printed page ranges for 89 works. The chapter index covers 4,651 divisions in 86 works using Galenus Verbatim. Three works have no chapter divisions in the source.
+- Find chapters by volume and printed page, including chapters that share a page. Share direct links to individual chapters or open the first and last pages in HathiTrust.
+- The index uses the Latin text for TLG 0057.063 because the Greek file ends at IX 533. XVIIA 303–479 remains unindexed. Page links depend on the viewer’s printed page labels.
+
 ## v0.1 · 24 Nov 2026
 First public version.
 - The catalogue of Greek medical works prepared for the CMG (2019–2020): for each work, the manuscripts with the folio where the text begins and a link to that page of the digitization, early printed editions, modern editions and translations. Errors in the source tables corrected (CORRECTIONS.md).
