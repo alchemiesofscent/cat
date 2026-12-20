@@ -49,6 +49,48 @@
     if (box.value) run();
   }
 
+  const lookup = document.getElementById("lookup");
+  if (lookup) {
+    const matches = document.getElementById("matches");
+    lookup.hidden = false;
+    lookup.addEventListener("input", () => matches.replaceChildren());
+    lookup.addEventListener("submit", event => {
+      event.preventDefault();
+      const volume = lookup.querySelector("option:checked");
+      const page = lookup.querySelector("input").valueAsNumber;
+      const scan = document.createElement("a");
+      scan.href = volume.dataset.url + "&num=" + page;
+      scan.target = "_blank";
+      scan.rel = "noopener";
+      scan.textContent = "Open " + volume.text + " " + page + " in HathiTrust ↗";
+      matches.replaceChildren(scan);
+      for (const row of document.querySelectorAll("[data-range]")) {
+        const [v, start, end] = row.dataset.range.split(" ");
+        if (v !== volume.text || page < +start || page > +end) continue;
+        const link = document.createElement("a");
+        link.href = "#" + row.id;
+        const book = row.id.match(/-b(\d+)-/);
+        link.textContent = [row.closest(".work").querySelector("h3").textContent,
+          book && "Book " + book[1], row.firstChild.textContent].filter(Boolean).join(" · ");
+        matches.append(link);
+      }
+      if (matches.childElementCount === 1) matches.append("No indexed chapter on this page.");
+    });
+
+    function revealChapter() {
+      const row = document.getElementById(location.hash.slice(1));
+      if (!row?.dataset.range) return;
+      if (row.closest(".work").hidden) {
+        box.value = "";
+        filterPage("");
+      }
+      for (let el = row.parentElement; el; el = el.parentElement)
+        if (el.tagName === "DETAILS") el.open = true;
+      row.scrollIntoView({block: "center"});
+    }
+    window.addEventListener("hashchange", revealChapter);
+    revealChapter();
+  }
   // ---- sortable tables: click a header
   for (const table of document.querySelectorAll("table.sortable")) {
     table.querySelectorAll("th").forEach((th, i) => {

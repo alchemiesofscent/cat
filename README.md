@@ -38,3 +38,23 @@ which each work page links to.
 
 - Latin and English are set in Libre Baskerville; Greek in GFS Porson (both self-hosted, OFL, in `site/fonts/`).
 - Greek is set in GFS Porson and is never italic. Porson has no italic face, and the stylesheet stops browsers from faking one (`font-synthesis-style: none`), so Greek inside italic text stays upright.
+
+## Galen and Kühn
+
+The offline build reads `data/kuhn.json`. To repeat the import, use a clean checkout at the
+revision recorded in that file and the HathiTrust bibliographic response.
+
+```sh
+git clone https://github.com/galenus-verbatim/galenus_cts.git cache/galenus_cts
+git -C cache/galenus_cts checkout "$(python3 -c 'import json; print(json.load(open("data/kuhn.json"))["revision"])')"
+curl -fL https://catalog.hathitrust.org/api/volumes/full/recordnumber/008881627.json -o cache/008881627.json
+python3 scripts/kuhn.py cache/galenus_cts cache/008881627.json
+python3 scripts/build.py
+python3 scripts/test_kuhn.py
+```
+
+The importer checks page sequences against the catalogue's Kühn citations. It counts
+text inside TEI divisions, including headings and tails after page breaks, excluding notes.
+The range endpoints are inclusive. Three works have only a work division. TLG 0057.063
+uses the Latin file for complete coverage. XVIIA 303–479 is a gap in the source files.
+The viewer uses printed page numbers (`num`). Do not infer image numbers from offsets.

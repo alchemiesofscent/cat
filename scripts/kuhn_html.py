@@ -1,0 +1,76 @@
+"""Static Kühn navigation for the Galen author page."""
+import json
+from html import escape
+from pathlib import Path
+
+INDEX = json.loads((Path(__file__).resolve().parents[1] / 'data/kuhn.json').read_text())
+VOLUMES = INDEX['volumes']
+
+
+def pages(spans):
+    def link(v, n):
+        return f'<a href="{escape(VOLUMES[v][0][1])}&amp;num={n}">{n}</a>'
+    return ' · '.join(f'<span>{v} {link(v, a)}' + (f'–{link(v, b)}' if b != a else '') + '</span>'
+                      for v, a, b in spans)
+
+
+def locator():
+    options, copies = [], []
+    for v, scans in VOLUMES.items():
+        options.append(f'<option data-url="{escape(scans[0][1])}">{v}</option>')
+        links = ' · '.join(f'<a href="{escape(url)}">{escape(name)}</a>' for name, url in scans)
+        copies.append(f'<div><strong>{v}</strong> {links}</div>')
+    return f"""<aside id="kuhn">
+<h2>Kühn’s <i>Opera omnia</i></h2>
+<form hidden id="lookup"><label>Volume <select>{''.join(options)}</select></label>
+<label>Printed page <input type="number" required min="1" placeholder="1"></label>
+<button>Find page</button></form>
+<div id="matches" aria-live="polite"></div>
+<details><summary>All 22 volumes and parts · HathiTrust</summary>
+<p>Page links request the printed number in the Chicago copy. If the viewer lacks page labels,
+check the printed page or try another copy. <a href="https://catalog.hathitrust.org/Record/008881627">Catalogue record</a></p>
+{''.join(copies)}</details></aside>"""
+
+
+def chapter_label(c):
+    if c.startswith('case'):
+        return 'Case ' + c[4:]
+    return 'Ch. ' + c if c[0].isdigit() else c.capitalize()
+
+
+def work(wid):
+    entry = INDEX['works'].get(wid)
+    if not entry:
+        return ''
+    out = [f'<div class="edition"><div><strong>Kühn</strong> {pages(entry["pages"])}'
+           ' <a class="lookup-link" href="#kuhn">Find a page ↑</a></div>']
+    count = sum(len(g['chapters']) for s in entry['sources'] for g in s['groups'])
+    if not count:
+        return out[0] + '<small>Galenus Verbatim gives no chapter divisions.</small></div>'
+    out.append(f'<details><summary>Chapter index ({count})</summary>'
+               '<small>Use a chapter label for a shareable link. Page numbers open HathiTrust. Ranges include both endpoints.</small>')
+    if wid == 'galenus-078':
+        out.append(f'<p>{pages([("XVIIA", 303, 479)])} has no chapter data in Galenus Verbatim.</p>')
+    for source in entry['sources']:
+        f = source['file']
+        number = f.split('.')[1]
+        lang = 'Latin' if '-lat' in f else 'Greek'
+        url = f'https://github.com/galenus-verbatim/galenus_cts/blob/{INDEX["revision"]}/data/tlg0057/{number}/{f}'
+        out.append(f'<p class="source"><a href="{url}">Galenus Verbatim · {lang} · TLG 0057.{number[3:]}</a></p>')
+        for group in source['groups']:
+            book = group['book']
+            if book:
+                v, start, end = group['pages'][0]
+                book_range = f'{v} {start}–{end}' if start != end else f'{v} {start}'
+                out.append(f'<details><summary>Book {book} · {book_range}</summary>'
+                           f'<p class="source">Book {book} · {pages(group["pages"])}</p>')
+            out.append('<div class="chapters">')
+            for c, spans in group['chapters']:
+                v, a, b = spans[0]
+                anchor = f'{wid}-{number}' + (f'-b{book}' if book else '') + f'-c{c}'
+                out.append(f'<div id="{anchor}" data-range="{v} {a} {b}">'
+                           f'<a href="#{anchor}">{chapter_label(c)}</a> <span>{pages(spans)}</span></div>')
+            out.append('</div>')
+            if book:
+                out.append('</details>')
+    return ''.join(out) + '</details></div>'

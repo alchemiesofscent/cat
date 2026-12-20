@@ -3,6 +3,7 @@
 Usage: python scripts/build.py
 """
 import csv, html, json, re, shutil
+import kuhn_html
 from urllib.parse import urlencode
 from collections import defaultdict
 from datetime import date
@@ -582,6 +583,9 @@ def work_html(a, w):
         parts.append('<p class="refs">' + " · ".join(
             f'<span>{esc(k)} {rich(v)}</span>' for k, v in refs.items()) + "</p>")
 
+    if a["name"] == "Galenus":
+        parts.append(kuhn_html.work(w["id"]))
+
     sigs = defaultdict(list)
     for r in SI["by_work"].get(w["id"], []):
         if not (r["status"] == "indirect" and any(ms_key(m["city"], m["shelfmark"]) == r["key"] for m in w["mss"])):
@@ -857,6 +861,7 @@ def main():
                    + '</p>' if _lab else "")
                 + f'<p class="meta">{len(a["works"])} works · {sum(len(w["mss"]) for w in a["works"])} manuscript witnesses'
                 f' · catalogue state {esc(a["source_date"][:4])}-{esc(a["source_date"][4:6])}-{esc(a["source_date"][6:])}</p>'
+                + (kuhn_html.locator() if a["name"] == "Galenus" else "")
                 + (f'<p class="sortsw" data-target="works">Order: <button data-mode="cat" class="on">catalogue</button>'
                    + (f'<button data-mode="chron">chronological</button>' if dated else "")
                    + (f'<button data-mode="ed">{ED_ORDER[a["name"]]}</button>' if a["name"] in ED_ORDER else "")
