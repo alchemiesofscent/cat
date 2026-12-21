@@ -57,4 +57,11 @@ The importer checks page sequences against the catalogue's Kühn citations. It c
 text inside TEI divisions, including headings and tails after page breaks, excluding notes.
 The range endpoints are inclusive. Three works have only a work division. TLG 0057.063
 uses the Latin file for complete coverage. XVIIA 303–479 is a gap in the source files.
-The viewer uses printed page numbers (`num`). Do not infer image numbers from offsets.
+HathiTrust requires scan sequences (`seq`). The reader opens at the cover with `num` alone.
+`data/kuhn_scans.json` records the copy ID and runs of [first printed page, last printed page,
+first scan] transcribed from the viewer’s page labels on 21 Dec 2026. Each run represents consecutive
+labels. Never extend a run into unlabelled pages. Check the actual images where labels repeat.
+Princeton has continuous labels for II, IV and VIII where Chicago has repeats or gaps.
+In Chicago III, scans 639–645 show pp. 627–633, scans 646–647 repeat 632–633, and
+648 resumes at 634. In XIX, scan 786 shows 772 and labels resume at 773 on scan 791.
+The build and page finder use the same copy IDs and runs. Keep alternative volume links intact.

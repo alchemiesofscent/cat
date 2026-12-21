@@ -3,7 +3,7 @@ import re
 import unittest
 import xml.etree.ElementTree as ET
 from kuhn import DATA, extract
-from kuhn_html import INDEX
+from kuhn_html import INDEX, SCANS, page_url
 
 
 class KuhnTest(unittest.TestCase):
@@ -22,11 +22,31 @@ class KuhnTest(unittest.TestCase):
         self.assertEqual(len(set(ids)), len(ids))
         self.assertIn('id="galenus-070-tlg076-b1-c2" data-range="XII 381 426"', html)
         self.assertIn('id="galenus-070-tlg076-b7-c1" data-range="XIII 1 ', html)
-        self.assertIn('chi.16308153&amp;num=378', html)
+        self.assertIn('chi.16308153&amp;seq=390', html)
+        self.assertNotIn('&amp;num=', html)
+        self.assertEqual(set(SCANS), set(INDEX['volumes']))
         self.assertEqual(len(INDEX['volumes']), 22)
         for scans in INDEX['volumes'].values():
             for _, url in scans:
                 self.assertIn(f'href="{url}"', html)
+
+    def test_scans(self):
+        for v, page, htid, seq in [
+            ('II', 603, 'njp.32101073247486', 613),
+            ('III', 633, 'chi.15597494', 645),
+            ('III', 634, 'chi.15597494', 648),
+            ('IV', 62, 'njp.32101073247460', 70),
+            ('VIII', 961, 'njp.32101073247429', 973),
+            ('XII', 381, 'chi.16308153', 393),
+            ('XIII', 1, 'chi.23349382', 15),
+        ]:
+            self.assertEqual(page_url(v, page), f'https://babel.hathitrust.org/cgi/pt?id={htid}&seq={seq}')
+        with self.assertRaises(ValueError):
+            page_url('XII', 1008)
+        for work in INDEX['works'].values():
+            for volume, first, last in work['pages']:
+                for page in range(first, last + 1):
+                    page_url(volume, page)
 
     def test_ranges(self):
         for wid, entry in INDEX['works'].items():

@@ -59,7 +59,13 @@
       const volume = lookup.querySelector("option:checked");
       const page = lookup.querySelector("input").valueAsNumber;
       const scan = document.createElement("a");
-      scan.href = volume.dataset.url + "&num=" + page;
+      const run = JSON.parse(volume.dataset.runs).find(([start, end]) => page >= start && page <= end);
+      if (!run) {
+        matches.textContent = "No mapped scan for this page. Check the volume and printed page number.";
+        return;
+      }
+      const [start, , firstScan] = run;
+      scan.href = volume.dataset.url + "&seq=" + (firstScan + page - start);
       scan.target = "_blank";
       scan.rel = "noopener";
       scan.textContent = "Open " + volume.text + " " + page + " in HathiTrust ↗";

@@ -5,11 +5,24 @@ from pathlib import Path
 
 INDEX = json.loads((Path(__file__).resolve().parents[1] / 'data/kuhn.json').read_text())
 VOLUMES = INDEX['volumes']
+SCANS = json.loads((Path(__file__).resolve().parents[1] / 'data/kuhn_scans.json').read_text())
+
+
+def scan_url(volume):
+    htid = SCANS[volume][0]
+    return next(url for _, url in VOLUMES[volume] if url.endswith('id=' + htid))
+
+
+def page_url(volume, page):
+    for start, end, first_scan in SCANS[volume][1]:
+        if start <= page <= end:
+            return f'{scan_url(volume)}&seq={first_scan + page - start}'
+    raise ValueError(f'No HathiTrust scan for {volume} {page}')
 
 
 def pages(spans):
     def link(v, n):
-        return f'<a href="{escape(VOLUMES[v][0][1])}&amp;num={n}">{n}</a>'
+        return f'<a href="{escape(page_url(v, n))}">{n}</a>'
     return ' · '.join(f'<span>{v} {link(v, a)}' + (f'–{link(v, b)}' if b != a else '') + '</span>'
                       for v, a, b in spans)
 
@@ -17,7 +30,7 @@ def pages(spans):
 def locator():
     options, copies = [], []
     for v, scans in VOLUMES.items():
-        options.append(f'<option data-url="{escape(scans[0][1])}">{v}</option>')
+        options.append(f'<option data-url="{escape(scan_url(v))}" data-runs="{json.dumps(SCANS[v][1])}">{v}</option>')
         links = ' · '.join(f'<a href="{escape(url)}">{escape(name)}</a>' for name, url in scans)
         copies.append(f'<div><strong>{v}</strong> {links}</div>')
     return f"""<aside id="kuhn">
@@ -27,8 +40,7 @@ def locator():
 <button>Find page</button></form>
 <div id="matches" aria-live="polite"></div>
 <details><summary>All 22 volumes and parts · HathiTrust</summary>
-<p>Page links request the printed number in the Chicago copy. If the viewer lacks page labels,
-check the printed page or try another copy. <a href="https://catalog.hathitrust.org/Record/008881627">Catalogue record</a></p>
+<p>Page links open HathiTrust scans from Princeton for II, IV and VIII and Chicago for the other volumes. <a href="https://catalog.hathitrust.org/Record/008881627">Catalogue record</a></p>
 {''.join(copies)}</details></aside>"""
 
 
