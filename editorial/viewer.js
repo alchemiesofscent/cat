@@ -183,6 +183,7 @@ async function openReader(r){
     s.pending=false;
     for(const b of $('candidates').querySelectorAll('[data-pos]'))b.disabled=!s.pages[b.dataset.pos-1];
     updateAction();
+    if(s.waiting && s.waiting.scan===s.index+1 && jumpFrom(s.waiting))return;
     if(s.index===home && !s.compare && (requested!==home||pair) && s.pages[requested])
       drawScan(requested,pair);
     else {

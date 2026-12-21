@@ -181,7 +181,7 @@ def main():
     output = b.ROOT/'cache'/'folio-review.html'
     output.parent.mkdir(exist_ok=True)
     template = (HERE/'review.html').read_text()
-    for name in ('vendor/openseadragon.min.js', 'vendor/LICENSE.txt', 'aos-reader.js', 'viewer.js'):
+    for name in ('vendor/openseadragon.min.js', 'vendor/LICENSE.txt', 'aos-reader.js', 'viewer.js', 'observations.js', 'sync.js'):
         template = template.replace('__' + name + '__', (HERE/name).read_text())
     output.write_text(template.replace('__DATA__',data))
 

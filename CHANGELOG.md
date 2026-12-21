@@ -4,6 +4,12 @@ Each version is published as a release on GitHub. Corrections to the source tabl
 [CORRECTIONS.md](CORRECTIONS.md); shelfmarks and links checked against Pinakes in [PINAKES-CHECK.md](PINAKES-CHECK.md);
 the sigla review list is [SIGLA-CHECK.md](SIGLA-CHECK.md). The manuscript data from MediManus are refreshed every week.
 
+## v0.7 · 21 Dec 2026
+Record the folio on an off-target scan
+- Other folio saves what is visible and suggests a scan to inspect. Single sides and facing openings use different counts. A suggestion never confirms or changes a catalogue link.
+- The private review Site saves observations and decisions to a database. The public page remains local-only. Export JSON and import it on the private page to move existing decisions.
+- Review observations under Menu → Witness details. Undoing a subsequent confirmation keeps the original observation.
+
 ## v0.6 · 21 Dec 2026
 One-step folio review
 - Find the requested folio and select its scan. Cat records a confirmation or proposed correction, applies it to untouched duplicate entries for the same scan and folio, and advances. Undo reverses the group.

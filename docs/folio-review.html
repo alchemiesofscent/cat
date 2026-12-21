@@ -74,9 +74,20 @@ summary{cursor:pointer;font-weight:600}
  #shelf{font-size:.88rem}
 }
 @media(max-height:590px){main{min-height:460px}#hint{display:none}}
+#sync{font-size:.875rem;color:var(--green);padding:.2rem}
+#resolve pre{overflow:auto;max-height:9rem;font-size:.875rem}
+#actual{font-size:1.3rem}
+#observationForm button.primary{width:100%;margin-top:.7rem}
+#observe{font-size:1rem}
+@media(max-width:500px){
+  header strong{font-size:0}header strong:after{content:"Folio";font:1.1rem Georgia,serif}
+  #prog{font-size:.875rem}header{gap:.15rem;padding:0 6px}
+  footer button{font-size:.94rem;padding:.45rem .6rem}#answer{font-size:1rem}
+  #observe{font-size:.94rem}
+}
 </style>
 <header><strong>Folio review</strong><span id="prog"></span>
-<button id="undo" disabled>Undo</button><button id="menu">Menu ☰</button></header>
+<button id="sync" hidden>Syncing…</button><button id="undo" disabled>Undo</button><button id="menu">Menu ☰</button></header>
 <div id="message" role="status"></div>
 <main id="card">
 <section id="task"><div id="shelf"></div><h1 id="question"></h1><p id="hint"></p></section>
@@ -95,12 +106,15 @@ summary{cursor:pointer;font-weight:600}
 <a id="extLink" class="primary" target="_blank" rel="noopener noreferrer">Open library scan</a>
 <button id="otherLink" class="plain">I found it on a different scan</button>
 </section>
-<footer><button id="details" class="plain">Details</button><button class="primary" id="answer"></button><button id="skip">Skip</button></footer>
+<footer><button id="observe" disabled>Other folio</button><button class="primary" id="answer"></button><button id="skip">Skip</button></footer>
 </main>
 <section id="finished" hidden><h1 id="finishTitle"></h1><p id="finishInfo"></p><button id="restart">Review skipped scans</button> <button class="primary" id="exportEnd">Export JSON</button></section>
 <dialog id="tools">
 <div class="row"><h2>Review menu</h2><button class="close">Close</button></div>
 <p class="hint">Find the requested side of the leaf. The front is recto (r) and the back is verso (v). On a two-page scan either side can be the answer.</p>
+<div id="resolve" hidden><p id="clash"></p><strong>This device</strong><pre id="localCopy"></pre><strong>Server</strong><pre id="cloudCopy"></pre>
+<button id="keepMine">Use this device</button> <button id="keepCloud">Use server</button></div>
+<div class="row"><button id="details">Witness details</button><a id="privateLink" href="https://cat-folio-review.scoughlin.chatgpt.site/" target="_blank" rel="noopener">Private sync</a></div>
 <label for="jump">Jump to a witness</label><select id="jump"></select>
 <div class="row"><button id="prev">Previous witness</button><button id="next">Next witness</button></div>
 <details><summary>Search and filter</summary>
@@ -111,7 +125,7 @@ summary{cursor:pointer;font-weight:600}
 <p id="count"></p>
 </details>
 <details><summary>Save and transfer reviews</summary>
-<p>Changes stay in this browser. Export JSON to keep a backup or move to another device. Nothing is published automatically.</p>
+<p id="saveHelp">Changes stay in this browser. Export JSON to keep a backup or move to another device. Nothing is published automatically.</p>
 <div class="row"><button id="json">Export JSON</button><button id="tsv">TSV</button>
 <label class="file">Import JSON<input hidden id="load" type="file" accept=".json"></label></div></details>
 <p id="storage" role="status"></p></dialog>
@@ -120,12 +134,25 @@ summary{cursor:pointer;font-weight:600}
 <form id="seek" class="row"><input id="scan" aria-label="Scan number or folio" placeholder="Scan 12 or 4v"><button>Go</button></form>
 <div id="strip"></div><div class="row"><button id="homeScan">Original scan</button><button id="compare">Compare</button><button id="expand">Expand</button></div>
 <small id="readerStatus" role="status"></small><p class="row" id="library"></p></dialog>
+<dialog id="reading">
+<form id="observationForm">
+<div class="row"><h2>Which folio is visible?</h2><button class="close" type="button">Close</button></div>
+<p id="observing"></p>
+<label for="actual">Folio and side</label>
+<input id="actual" required maxlength="24" autocapitalize="off" autocomplete="off" placeholder="e.g. 72v">
+<p class="hint">r is the front, v is the back. For an opening, enter either visible side.</p>
+<label id="layoutBox">Each scan shows
+<select id="layout"><option value="1">One side</option><option value="2">Two facing pages</option></select></label>
+<button class="primary">Record folio</button>
+<p class="hint">Cat will suggest a scan if possible. Check it before confirming.</p>
+</form>
+</dialog>
 <dialog id="info">
 <div class="row"><h2>Witness details</h2><button class="close">Close</button></div>
 <p id="author"></p><strong id="title"></strong><p id="sigla"></p>
 <p class="row" id="viewer"></p><small id="canvas"></small><div id="evidence"></div>
 <small>Pinakes (IRHT) snapshot <span id="date"></span></small>
-<p id="decision"></p>
+<div id="observed"></div><p id="decision"></p>
 <details id="manual"><summary>Notes and manual corrections</summary>
 <div id="actions"><button data-v="confirm">Confirm original</button><button data-v="correct">Save corrected URL</button><button data-v="flag">Uncertain</button><button data-v="wrong">Wrong manuscript</button></div>
 <label for="url">Replacement link</label><input id="url" type="url" placeholder="https://…">
@@ -507,6 +534,7 @@ async function openReader(r){
     s.pending=false;
     for(const b of $('candidates').querySelectorAll('[data-pos]'))b.disabled=!s.pages[b.dataset.pos-1];
     updateAction();
+    if(s.waiting && s.waiting.scan===s.index+1 && jumpFrom(s.waiting))return;
     if(s.index===home && !s.compare && (requested!==home||pair) && s.pages[requested])
       drawScan(requested,pair);
     else {
@@ -554,6 +582,208 @@ window.addEventListener('DOMContentLoaded',()=>{
 'use strict';
 const $=id=>document.getElementById(id);
 const {records,retrieved}=JSON.parse($('data').textContent);
+// A navigation suggestion is never a catalogue decision.
+function leafIndex(value){
+  const m=/^0*([1-9]\d{0,4})([rv])$/i.exec(value.trim());
+  return m?2*(Number(m[1])-1)+(m[2].toLowerCase()==='v'?1:0):null;
+}
+function suggestedScan(from,to,scan,sides){
+  const a=leafIndex(from),b=leafIndex(to);
+  if(a===null||b===null||!scan||![1,2].includes(sides))return null;
+  // A normal opening pairs the verso of leaf n with the recto of n+1.
+  const slot=n=>sides===2?Math.floor((n+1)/2):n;
+  const result=scan+slot(b)-slot(a);
+  return result>0?result:null;
+}
+function observationsOf(r){return decisions.get(r.id)?.observations||[]}
+function canObserve(){
+  return !current?.verified && (session?session.ready&&!session.pending:opened);
+}
+function currentImage(){
+  return session?.pages[session.index]?.src||'';
+}
+function observationInfo(){
+  const o=observationsOf(current);
+  $('observed').replaceChildren();
+  if(!o.length)return;
+  add($('observed'),'strong','Recorded folios');
+  for(const entry of o){
+    const row=add($('observed'),'div','');row.className='row';
+    const name=(entry.scan?'Scan '+entry.scan:'Library page')+' · '+entry.folio;
+    if(entry.url||entry.image)link(row,entry.url||entry.image,name);
+    else add(row,'span',name);
+    add(row,'button','Remove').onclick=()=>{
+      setObservations(o.filter(v=>v!==entry));observationInfo();
+    };
+  }
+}
+function setObservations(items){
+  const old=decisions.get(current.id);
+  previous={id:current.id,entries:[[current.id,old]]};
+  const d={status:'',note:'',url:'',...old,observations:items};
+  if(!items.length&&!d.note&&!d.status&&!d.url)decisions.delete(current.id);
+  else decisions.set(current.id,d);
+  save();
+}
+function beginObservation(){
+  if(!canObserve())return;
+  const scan=session?session.index+1:null;
+  const prior=observationsOf(current).find(o=>o.scan===scan);
+  $('actual').value=prior?.folio||'';
+  $('observing').textContent=current.shelf+' · '+(scan?'Scan '+scan:'Original library link');
+  $('layout').value=String(prior?.sides||observationsOf(current).at(-1)?.sides||1);
+  $('layoutBox').hidden=!session;
+  $('reading').showModal();$('actual').focus();
+}
+function jumpFrom(entry){
+  if(!session||!session.loaded)return false;
+  const t=folio(current), pages=session.pages;
+  const hits=pages.filter(p=>p&&AoSReader.pageLabel(p.label).toLowerCase()===t.toLowerCase());
+  let candidate=hits.length===1?hits[0].index+1:suggestedScan(entry.folio,t,entry.scan,entry.sides);
+  if(!candidate||candidate===entry.scan||!pages[candidate-1]?.dest)return false;
+  drawScan(candidate-1);
+  $('hint').textContent='From '+entry.folio+' on scan '+entry.scan+'. Check this suggestion before confirming.';
+  return true;
+}
+function recordActual(e){
+  e.preventDefault();
+  if(!canObserve())return;
+  const value=$('actual').value.trim().toLowerCase();
+  if(!/^[a-z0-9 .()\[\]-]{1,24}$/i.test(value)){
+    $('actual').setCustomValidity('Enter a folio such as 72v, IIr or 3bisr.');$('actual').reportValidity();return;
+  }
+  const entry={folio:value,scan:session?session.index+1:null,sides:Number($('layout').value),
+               url:activeScan()||'',image:currentImage(),at:new Date().toISOString()};
+  const others=observationsOf(current).filter(o=>o.scan!==entry.scan);
+  setObservations([...others,entry]);
+  $('reading').close();observationInfo();
+  if(!jumpFrom(entry)){
+    $('hint').textContent='Recorded '+value+'. '+(session?'Continue browsing or skip.':'The original link is still open for review.');
+    if(session&&!session.loaded)session.waiting=entry;
+  }
+  flash('Recorded '+value);
+}
+
+// Enabled only by the owner-private Sites build. Public Pages never sends reviews.
+const hosted=false;
+const versions=new Map(), baseline=new Map(), pending=new Set();
+let syncing=false, ready=false, syncTimer, conflict;
+const empty=()=>({status:'',url:'',note:'',observations:[]});
+function localRow(id){
+  const d=decisions.get(id)||empty();
+  return {status:d.status,url:d.url,note:d.note,observations:d.observations||[]};
+}
+function encoded(id){return JSON.stringify(localRow(id))}
+function syncLabel(text){
+  $('sync').textContent=text;
+  $('storage').textContent=text==='Saved'?'Saved to your private database.':text;
+}
+function checkpoint(){
+  try{
+    localStorage.setItem(key,JSON.stringify(snapshot()));
+    if(hosted)localStorage.setItem(key+'.sync',JSON.stringify({versions:[...versions],pending:[...pending]}));
+  }catch{fault=true;$('message').textContent='Browser storage unavailable. Export JSON before closing.'}
+}
+function queueSync(){
+  if(!hosted)return;
+  for(const id of new Set([...baseline.keys(),...decisions.keys()])){
+    const value=encoded(id);
+    if(baseline.get(id)!==value){pending.add(id);baseline.set(id,value)}
+  }
+  if(pending.size){
+    syncLabel('Pending');
+    clearTimeout(syncTimer);syncTimer=setTimeout(synchronize,200);
+  }
+}
+async function synchronize(){
+  if(!hosted||syncing||conflict)return;
+  syncing=true;
+  clearTimeout(syncTimer);
+  try{
+    if(!ready||!pending.size){
+      const res=await fetch('/api/reviews',{cache:'no-store'});
+      if(!res.ok)throw Error('offline');
+      const {records:remote}=await res.json();
+      const changed=[];
+      for(const row of remote){
+        if(!byId.has(row.id)||pending.has(row.id)||versions.get(row.id)===row.revision)continue;
+        changed.push(row);
+      }
+      restore(changed);
+      for(const row of changed){
+        versions.set(row.id,row.revision);
+        if(encoded(row.id)===JSON.stringify(empty()))decisions.delete(row.id);
+        baseline.set(row.id,encoded(row.id));
+      }
+      const initial=!ready;ready=true;
+      checkpoint();progress();
+      if(changed.length){
+        if(initial&&!shared&&!pending.size&&decisions.get(current?.id)?.status)refresh();
+        else if(current){
+          observationInfo();
+          if(!$('info').open){
+            const d=decisions.get(current.id);
+            $('note').value=d?.note||'';$('url').value=d?.url||'';
+          }
+        }
+      }
+    }
+    while(pending.size){
+      const id=pending.values().next().value;
+      const row=localRow(id);
+      syncLabel('Saving…');
+      const res=await fetch('/api/reviews',{method:'POST',headers:{'Content-Type':'application/json','X-Cat-Review':'1'},
+        body:JSON.stringify({id,revision:versions.get(id)||0,...row})});
+      if(res.status===409){
+        const other=(await (await fetch('/api/reviews',{cache:'no-store'})).json()).records.find(r=>r.id===id);
+        if(!other)throw Error('conflict');
+        const {id:ignore,revision,...fields}=other;
+        if(JSON.stringify({...empty(),...fields})!==encoded(id)){
+          conflict=other;syncLabel('Conflict');$('resolve').hidden=false;
+          $('clash').textContent=byId.get(id).shelf+' · '+byId.get(id).work+' changed on another device.';
+          $('localCopy').textContent=JSON.stringify(localRow(id),null,2);
+          $('cloudCopy').textContent=JSON.stringify(fields,null,2);return;
+        }
+        versions.set(id,revision);pending.delete(id);
+      }else{
+        if(!res.ok)throw Error('save');
+        const {revision}=await res.json();
+        versions.set(id,revision);
+        if(encoded(id)===JSON.stringify(row))pending.delete(id);
+      }
+      checkpoint();
+    }
+    syncLabel('Saved');
+  }catch{
+    syncLabel('Retry sync');
+    syncTimer=setTimeout(synchronize,30000);
+  }finally{syncing=false}
+}
+function startSync(){
+  if(!hosted)return;
+  $('sync').hidden=false;$('privateLink').hidden=true;
+  $('saveHelp').textContent='Reviews sync to your private Cat database. Import JSON here to transfer decisions from GitHub Pages.';
+  for(const id of decisions.keys())baseline.set(id,encoded(id));
+  try{
+    const state=JSON.parse(localStorage.getItem(key+'.sync')||'{}');
+    for(const [id,n] of state.versions||[])versions.set(id,n);
+    for(const id of state.pending||[])pending.add(id);
+  }catch{}
+  $('sync').onclick=()=>{if(!$('tools').open)$('tools').showModal();synchronize()};
+  for(const button of ['keepMine','keepCloud'])$(button).onclick=()=>{
+    const row=conflict;
+    if(button==='keepCloud'){
+      restore([row]);pending.delete(row.id);baseline.set(row.id,encoded(row.id));previous=null;
+      refresh(current?.id);
+    }
+    versions.set(row.id,row.revision);conflict=null;$('resolve').hidden=true;
+    checkpoint();synchronize();
+  };
+  window.addEventListener('online',synchronize);
+  document.addEventListener('visibilitychange',()=>{if(document.hidden?pending.size:!$('info').open)synchronize()});
+  synchronize();
+}
+
 const key='cat.folio.review.v1', choices=[...document.querySelectorAll('[data-v]')];
 const decisions=new Map(), byId=new Map(records.map(r=>[r.id,r]));
 let list=[], current, cursor=0;
@@ -573,7 +803,13 @@ function restore(rows){
     if(!byId.has(d.id)||batch.has(d.id)||!['',...choices.map(b=>b.dataset.v)].includes(d.status)
        ||typeof d.note!=='string'||typeof d.url!=='string'||(d.status==='correct'&&!valid(d.url)))
       throw Error('Invalid decision or unknown witness.');
-    batch.set(d.id,{status:d.status,note:d.note,url:d.url});
+    const observations=d.observations||[];
+    if(!Array.isArray(observations)||observations.length>100||observations.some(o=>!o||
+       typeof o.folio!=='string'||!/^[a-z0-9 .()\[\]-]{1,24}$/i.test(o.folio)||![1,2].includes(o.sides)||
+       !(o.scan===null||Number.isSafeInteger(o.scan)&&o.scan>0)||typeof o.at!=='string'||
+       typeof o.url!=='string'||typeof o.image!=='string'||o.url&&!valid(o.url)||o.image&&!valid(o.image)))
+      throw Error('Invalid folio observation.');
+    batch.set(d.id,{status:d.status,note:d.note,url:d.url,observations});
   }
   for(const [id,d] of batch)decisions.set(id,d);
 }
@@ -582,8 +818,8 @@ function snapshot(){
   return [...decisions].map(([id,d])=>({id,...d}));
 }
 function save(){
-  try{localStorage.setItem(key,JSON.stringify(snapshot()));$('saved').textContent='Saved locally'}
-  catch{fault=true;$('message').textContent='Browser storage unavailable. Export JSON to keep this session.'}
+  queueSync();checkpoint();
+  $('saved').textContent=hosted?'Queued for sync':'Saved locally';
   progress();
 }
 const skipped=new Set();
@@ -617,6 +853,7 @@ function showTask(r){
   opened=false;
   $('extLink').href=r.url;
   $('extTitle').textContent=r.libraryIndex?r.heading:'View this scan at the library';
+  $('observe').disabled=true;$('observe').hidden=r.verified;
   $('answer').hidden=r.verified;
   $('skip').textContent=r.verified?'Review next':'Skip';
   $('otherLink').hidden=true;
@@ -640,7 +877,7 @@ function activeScan(){
   return session.home===session.index?current.url:p?.dest;
 }
 function updateAction(){
-  $('answer').disabled=!activeScan();
+  $('answer').disabled=!activeScan();$('observe').disabled=!canObserve();
 }
 function related(r){
   const f=folio(r), image=r.images?.[1]||r.url;
@@ -656,7 +893,7 @@ function accept(){
   if(old&&(old.status||old.url)&&!confirm('Replace your earlier decision for this witness?'))return;
   previous={id:current.id,entries:group.map(r=>[r.id,decisions.get(r.id)])};
   for(const r of group){
-    decisions.set(r.id,{status:corrected?'correct':'confirm',url:corrected?url:'',note:decisions.get(r.id)?.note||''});
+    decisions.set(r.id,{status:corrected?'correct':'confirm',url:corrected?url:'',observations:observationsOf(r),note:decisions.get(r.id)?.note||''});
     skipped.delete(r.id);
   }
   save();
@@ -693,7 +930,10 @@ $('undo').onclick=()=>{
   refresh(id);flash('Undone');
 };
 $('restart').onclick=()=>{skipped.clear();refresh(list.find(r=>!decisions.get(r.id)?.status)?.id)};
-$('details').onclick=()=>$('info').showModal();
+$('details').onclick=()=>{$('tools').close();$('info').showModal()};
+$('observe').onclick=beginObservation;
+$('observationForm').onsubmit=recordActual;
+$('actual').oninput=()=>$('actual').setCustomValidity('');
 $('menu').onclick=()=>$('tools').showModal();
 $('scanName').onclick=()=>$('navigation').showModal();
 $('extLink').onclick=()=>{
@@ -712,7 +952,8 @@ function edit(status){
     if(document.activeElement!==$('url')){$('url').focus();$('saved').textContent='Enter the corrected URL first.';return}
     status='';
   }
-  if(status||note||url)decisions.set(current.id,{status,note,url});
+  const observations=observationsOf(current);
+  if(status||note||url||observations.length)decisions.set(current.id,{status,note,url,observations});
   else decisions.delete(current.id);
   save();
 }
@@ -723,13 +964,13 @@ function show(index){
   $('prev').disabled=!r||index===0;$('next').disabled=!r||index===list.length-1;
   closeReader();
   for(const id of ['viewer','canvas','author','sigla','evidence','saved'])$(id).replaceChildren();
-  progress();if(!r){finish();return}
+  $('details').disabled=!r;progress();if(!r){finish();return}
   $('jump').value=r.id;
   try{localStorage.setItem(key+'.last',r.id)}catch{}
   link($('viewer'),r.url,'Open library viewer');
   if(r.metadata)link($('viewer'),r.metadata,'Manifest');
 
-  showTask(r);
+  showTask(r);observationInfo();
   link($('author'),'https://alchemiesofscent.github.io/cat/authors/'+r.work.replace(/-\d+$/,'')+'.html#'+r.work,r.work);
   $('title').textContent=r.title;
   for(const [sig,ed,url] of r.sigla)link($('sigla'),url,sig+' ('+ed+')');
@@ -798,9 +1039,9 @@ function download(tsv){
   const rows=snapshot().map(d=>{
     const r=byId.get(d.id);return {...d,work:r.work,shelf:r.shelf,target:r.target,original:r.url};
   });
-  const fields=['id','work','shelf','target','original','status','url','note'];
+  const fields=['id','work','shelf','target','original','status','url','note','observations'];
   const clean=x=>String(x).replace(/[\r\n\t]/g,' ').replace(/^([=+@-])/,"'$1");
-  const content=tsv?[fields.join('\t'),...rows.map(r=>fields.map(k=>clean(r[k])).join('\t'))].join('\n'):
+  const content=tsv?[fields.join('\t'),...rows.map(r=>fields.map(k=>clean(k==='observations'?JSON.stringify(r[k]||[]):r[k])).join('\t'))].join('\n'):
     JSON.stringify({format:key,reviewed:new Date().toISOString(),records:rows},null,2);
   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([content],{type:tsv?'text/tab-separated-values':'application/json'}));
   a.download='folio-decisions.'+(tsv?'tsv':'json');a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
@@ -821,4 +1062,5 @@ const params=new URLSearchParams(location.hash.slice(1));
 const shared=byId.get(params.get('witness'));
 if(shared?.verified)$('filter').value='auto';
 refresh(shared?.id||(!decisions.get(last)?.status?last:null));
+startSync();
 </script></html>

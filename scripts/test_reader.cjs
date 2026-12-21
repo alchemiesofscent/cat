@@ -39,3 +39,16 @@ for(const name of ['folio','related']){
 }
 assert.deepEqual(test.related(witness).map(x=>x.id),['a','0']);
 console.log('Shared-scan checks passed');
+
+vm.runInNewContext(fs.readFileSync('editorial/observations.js','utf8'),context);
+const jump=context.suggestedScan;
+assert.equal(jump('72v','73r',10,1),11);
+assert.equal(jump('72v','73r',10,2),10);
+assert.equal(jump('72r','72v',10,2),11);
+assert.equal(jump('72r','70v',10,1),7);
+assert.equal(jump('72r','70v',10,2),9);
+assert.equal(jump('72r','70v',2,1),null);
+assert.equal(jump('iiir','70v',10,2),null);
+assert.equal(jump('2bisr','4r',10,2),null);
+assert.equal(jump('2','3v',10,1),null);
+console.log('Folio suggestion checks passed');

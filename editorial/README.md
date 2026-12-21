@@ -14,7 +14,7 @@ answer including those related entries. **Skip** leaves an entry open.
 
 The queue puts embedded scans first. For external links open the library and
 check the page it lands on. If a different page is correct, paste its URL under
-**Details → Notes and manual corrections**. Use **Details** for Pinakes and sigla.
+**Menu → Witness details → Notes and manual corrections**. Use **Menu → Witness details** for Pinakes and sigla.
 Tap the scan number to jump to a folio, compare scans or copy a permalink.
 The arrows move between scans. J/K move between witnesses.
 
@@ -24,6 +24,24 @@ Opening a local copy starts a separate browser session. Export and import JSON t
 and TSV for spreadsheet review. Decisions stay in browser storage, tied to the
 file location or local server. Import merges by ID and prompts before replacing
 overlapping decisions. Nothing is published automatically.
+
+## Other folios and private sync
+
+Choose **Other folio** on any visible scan. Enter a side such as 72v and
+select one side per scan or two facing pages. **Record folio** saves the
+reading even if a jump is impossible. A unique library label takes precedence.
+Otherwise the viewer counts sides from the observation, pairing 72v with
+73r for an opening. It will only preview scans within the loaded sequence.
+Inserted or missing leaves can change the offset. Confirm only after inspection.
+Roman numerals and irregular foliation can be recorded without estimating an
+offset. Review or remove readings under **Menu → Witness details**.
+
+The public GitHub Pages build stores decisions locally. **Menu → Private sync**
+opens the separate owner-only Site. On that Site, observations, notes, decisions
+and proposed URLs sync to D1. Saved means the server acknowledged the update.
+Pending or Retry sync means keep this copy and reconnect. If two devices change
+one record, resolve it in Menu. Import the old JSON once to move existing work
+from GitHub Pages. New observations are included in JSON and TSV exports.
 
 ## Evidence and rebuilding
 

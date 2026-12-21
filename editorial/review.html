@@ -74,9 +74,20 @@ summary{cursor:pointer;font-weight:600}
  #shelf{font-size:.88rem}
 }
 @media(max-height:590px){main{min-height:460px}#hint{display:none}}
+#sync{font-size:.875rem;color:var(--green);padding:.2rem}
+#resolve pre{overflow:auto;max-height:9rem;font-size:.875rem}
+#actual{font-size:1.3rem}
+#observationForm button.primary{width:100%;margin-top:.7rem}
+#observe{font-size:1rem}
+@media(max-width:500px){
+  header strong{font-size:0}header strong:after{content:"Folio";font:1.1rem Georgia,serif}
+  #prog{font-size:.875rem}header{gap:.15rem;padding:0 6px}
+  footer button{font-size:.94rem;padding:.45rem .6rem}#answer{font-size:1rem}
+  #observe{font-size:.94rem}
+}
 </style>
 <header><strong>Folio review</strong><span id="prog"></span>
-<button id="undo" disabled>Undo</button><button id="menu">Menu ☰</button></header>
+<button id="sync" hidden>Syncing…</button><button id="undo" disabled>Undo</button><button id="menu">Menu ☰</button></header>
 <div id="message" role="status"></div>
 <main id="card">
 <section id="task"><div id="shelf"></div><h1 id="question"></h1><p id="hint"></p></section>
@@ -95,12 +106,15 @@ summary{cursor:pointer;font-weight:600}
 <a id="extLink" class="primary" target="_blank" rel="noopener noreferrer">Open library scan</a>
 <button id="otherLink" class="plain">I found it on a different scan</button>
 </section>
-<footer><button id="details" class="plain">Details</button><button class="primary" id="answer"></button><button id="skip">Skip</button></footer>
+<footer><button id="observe" disabled>Other folio</button><button class="primary" id="answer"></button><button id="skip">Skip</button></footer>
 </main>
 <section id="finished" hidden><h1 id="finishTitle"></h1><p id="finishInfo"></p><button id="restart">Review skipped scans</button> <button class="primary" id="exportEnd">Export JSON</button></section>
 <dialog id="tools">
 <div class="row"><h2>Review menu</h2><button class="close">Close</button></div>
 <p class="hint">Find the requested side of the leaf. The front is recto (r) and the back is verso (v). On a two-page scan either side can be the answer.</p>
+<div id="resolve" hidden><p id="clash"></p><strong>This device</strong><pre id="localCopy"></pre><strong>Server</strong><pre id="cloudCopy"></pre>
+<button id="keepMine">Use this device</button> <button id="keepCloud">Use server</button></div>
+<div class="row"><button id="details">Witness details</button><a id="privateLink" href="https://cat-folio-review.scoughlin.chatgpt.site/" target="_blank" rel="noopener">Private sync</a></div>
 <label for="jump">Jump to a witness</label><select id="jump"></select>
 <div class="row"><button id="prev">Previous witness</button><button id="next">Next witness</button></div>
 <details><summary>Search and filter</summary>
@@ -111,7 +125,7 @@ summary{cursor:pointer;font-weight:600}
 <p id="count"></p>
 </details>
 <details><summary>Save and transfer reviews</summary>
-<p>Changes stay in this browser. Export JSON to keep a backup or move to another device. Nothing is published automatically.</p>
+<p id="saveHelp">Changes stay in this browser. Export JSON to keep a backup or move to another device. Nothing is published automatically.</p>
 <div class="row"><button id="json">Export JSON</button><button id="tsv">TSV</button>
 <label class="file">Import JSON<input hidden id="load" type="file" accept=".json"></label></div></details>
 <p id="storage" role="status"></p></dialog>
@@ -120,12 +134,25 @@ summary{cursor:pointer;font-weight:600}
 <form id="seek" class="row"><input id="scan" aria-label="Scan number or folio" placeholder="Scan 12 or 4v"><button>Go</button></form>
 <div id="strip"></div><div class="row"><button id="homeScan">Original scan</button><button id="compare">Compare</button><button id="expand">Expand</button></div>
 <small id="readerStatus" role="status"></small><p class="row" id="library"></p></dialog>
+<dialog id="reading">
+<form id="observationForm">
+<div class="row"><h2>Which folio is visible?</h2><button class="close" type="button">Close</button></div>
+<p id="observing"></p>
+<label for="actual">Folio and side</label>
+<input id="actual" required maxlength="24" autocapitalize="off" autocomplete="off" placeholder="e.g. 72v">
+<p class="hint">r is the front, v is the back. For an opening, enter either visible side.</p>
+<label id="layoutBox">Each scan shows
+<select id="layout"><option value="1">One side</option><option value="2">Two facing pages</option></select></label>
+<button class="primary">Record folio</button>
+<p class="hint">Cat will suggest a scan if possible. Check it before confirming.</p>
+</form>
+</dialog>
 <dialog id="info">
 <div class="row"><h2>Witness details</h2><button class="close">Close</button></div>
 <p id="author"></p><strong id="title"></strong><p id="sigla"></p>
 <p class="row" id="viewer"></p><small id="canvas"></small><div id="evidence"></div>
 <small>Pinakes (IRHT) snapshot <span id="date"></span></small>
-<p id="decision"></p>
+<div id="observed"></div><p id="decision"></p>
 <details id="manual"><summary>Notes and manual corrections</summary>
 <div id="actions"><button data-v="confirm">Confirm original</button><button data-v="correct">Save corrected URL</button><button data-v="flag">Uncertain</button><button data-v="wrong">Wrong manuscript</button></div>
 <label for="url">Replacement link</label><input id="url" type="url" placeholder="https://…">
@@ -145,6 +172,8 @@ __viewer.js__
 'use strict';
 const $=id=>document.getElementById(id);
 const {records,retrieved}=JSON.parse($('data').textContent);
+__observations.js__
+__sync.js__
 const key='cat.folio.review.v1', choices=[...document.querySelectorAll('[data-v]')];
 const decisions=new Map(), byId=new Map(records.map(r=>[r.id,r]));
 let list=[], current, cursor=0;
@@ -164,7 +193,13 @@ function restore(rows){
     if(!byId.has(d.id)||batch.has(d.id)||!['',...choices.map(b=>b.dataset.v)].includes(d.status)
        ||typeof d.note!=='string'||typeof d.url!=='string'||(d.status==='correct'&&!valid(d.url)))
       throw Error('Invalid decision or unknown witness.');
-    batch.set(d.id,{status:d.status,note:d.note,url:d.url});
+    const observations=d.observations||[];
+    if(!Array.isArray(observations)||observations.length>100||observations.some(o=>!o||
+       typeof o.folio!=='string'||!/^[a-z0-9 .()\[\]-]{1,24}$/i.test(o.folio)||![1,2].includes(o.sides)||
+       !(o.scan===null||Number.isSafeInteger(o.scan)&&o.scan>0)||typeof o.at!=='string'||
+       typeof o.url!=='string'||typeof o.image!=='string'||o.url&&!valid(o.url)||o.image&&!valid(o.image)))
+      throw Error('Invalid folio observation.');
+    batch.set(d.id,{status:d.status,note:d.note,url:d.url,observations});
   }
   for(const [id,d] of batch)decisions.set(id,d);
 }
@@ -173,8 +208,8 @@ function snapshot(){
   return [...decisions].map(([id,d])=>({id,...d}));
 }
 function save(){
-  try{localStorage.setItem(key,JSON.stringify(snapshot()));$('saved').textContent='Saved locally'}
-  catch{fault=true;$('message').textContent='Browser storage unavailable. Export JSON to keep this session.'}
+  queueSync();checkpoint();
+  $('saved').textContent=hosted?'Queued for sync':'Saved locally';
   progress();
 }
 const skipped=new Set();
@@ -208,6 +243,7 @@ function showTask(r){
   opened=false;
   $('extLink').href=r.url;
   $('extTitle').textContent=r.libraryIndex?r.heading:'View this scan at the library';
+  $('observe').disabled=true;$('observe').hidden=r.verified;
   $('answer').hidden=r.verified;
   $('skip').textContent=r.verified?'Review next':'Skip';
   $('otherLink').hidden=true;
@@ -231,7 +267,7 @@ function activeScan(){
   return session.home===session.index?current.url:p?.dest;
 }
 function updateAction(){
-  $('answer').disabled=!activeScan();
+  $('answer').disabled=!activeScan();$('observe').disabled=!canObserve();
 }
 function related(r){
   const f=folio(r), image=r.images?.[1]||r.url;
@@ -247,7 +283,7 @@ function accept(){
   if(old&&(old.status||old.url)&&!confirm('Replace your earlier decision for this witness?'))return;
   previous={id:current.id,entries:group.map(r=>[r.id,decisions.get(r.id)])};
   for(const r of group){
-    decisions.set(r.id,{status:corrected?'correct':'confirm',url:corrected?url:'',note:decisions.get(r.id)?.note||''});
+    decisions.set(r.id,{status:corrected?'correct':'confirm',url:corrected?url:'',observations:observationsOf(r),note:decisions.get(r.id)?.note||''});
     skipped.delete(r.id);
   }
   save();
@@ -284,7 +320,10 @@ $('undo').onclick=()=>{
   refresh(id);flash('Undone');
 };
 $('restart').onclick=()=>{skipped.clear();refresh(list.find(r=>!decisions.get(r.id)?.status)?.id)};
-$('details').onclick=()=>$('info').showModal();
+$('details').onclick=()=>{$('tools').close();$('info').showModal()};
+$('observe').onclick=beginObservation;
+$('observationForm').onsubmit=recordActual;
+$('actual').oninput=()=>$('actual').setCustomValidity('');
 $('menu').onclick=()=>$('tools').showModal();
 $('scanName').onclick=()=>$('navigation').showModal();
 $('extLink').onclick=()=>{
@@ -303,7 +342,8 @@ function edit(status){
     if(document.activeElement!==$('url')){$('url').focus();$('saved').textContent='Enter the corrected URL first.';return}
     status='';
   }
-  if(status||note||url)decisions.set(current.id,{status,note,url});
+  const observations=observationsOf(current);
+  if(status||note||url||observations.length)decisions.set(current.id,{status,note,url,observations});
   else decisions.delete(current.id);
   save();
 }
@@ -314,13 +354,13 @@ function show(index){
   $('prev').disabled=!r||index===0;$('next').disabled=!r||index===list.length-1;
   closeReader();
   for(const id of ['viewer','canvas','author','sigla','evidence','saved'])$(id).replaceChildren();
-  progress();if(!r){finish();return}
+  $('details').disabled=!r;progress();if(!r){finish();return}
   $('jump').value=r.id;
   try{localStorage.setItem(key+'.last',r.id)}catch{}
   link($('viewer'),r.url,'Open library viewer');
   if(r.metadata)link($('viewer'),r.metadata,'Manifest');
 
-  showTask(r);
+  showTask(r);observationInfo();
   link($('author'),'https://alchemiesofscent.github.io/cat/authors/'+r.work.replace(/-\d+$/,'')+'.html#'+r.work,r.work);
   $('title').textContent=r.title;
   for(const [sig,ed,url] of r.sigla)link($('sigla'),url,sig+' ('+ed+')');
@@ -389,9 +429,9 @@ function download(tsv){
   const rows=snapshot().map(d=>{
     const r=byId.get(d.id);return {...d,work:r.work,shelf:r.shelf,target:r.target,original:r.url};
   });
-  const fields=['id','work','shelf','target','original','status','url','note'];
+  const fields=['id','work','shelf','target','original','status','url','note','observations'];
   const clean=x=>String(x).replace(/[\r\n\t]/g,' ').replace(/^([=+@-])/,"'$1");
-  const content=tsv?[fields.join('\t'),...rows.map(r=>fields.map(k=>clean(r[k])).join('\t'))].join('\n'):
+  const content=tsv?[fields.join('\t'),...rows.map(r=>fields.map(k=>clean(k==='observations'?JSON.stringify(r[k]||[]):r[k])).join('\t'))].join('\n'):
     JSON.stringify({format:key,reviewed:new Date().toISOString(),records:rows},null,2);
   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([content],{type:tsv?'text/tab-separated-values':'application/json'}));
   a.download='folio-decisions.'+(tsv?'tsv':'json');a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
@@ -412,4 +452,5 @@ const params=new URLSearchParams(location.hash.slice(1));
 const shared=byId.get(params.get('witness'));
 if(shared?.verified)$('filter').value='auto';
 refresh(shared?.id||(!decisions.get(last)?.status?last:null));
+startSync();
 </script></html>
