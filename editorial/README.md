@@ -1,7 +1,6 @@
 # Folio review
 
-Download **folio-review.html** from [v0.4](https://github.com/alchemiesofscent/cat/releases/tag/v0.4)
-and open it in a browser. The file contains the queue. Images and catalogue links
+Open the [editorial page](https://alchemiesofscent.github.io/cat/folio-review.html) or save its HTML for local use. It is publicly accessible but omitted from site navigation. The file contains the queue. Images and catalogue links
 require an internet connection. If a browser blocks local files, serve the file
 from its own directory with `python3 -m http.server 8125 --bind 127.0.0.1` and
 visit http://127.0.0.1:8125/folio-review.html.

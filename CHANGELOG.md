@@ -6,7 +6,7 @@ the sigla review list is [SIGLA-CHECK.md](SIGLA-CHECK.md). The manuscript data f
 
 ## v0.4 · 21 Dec 2026
 Editorial folio review
-- Download folio-review.html from this release and open it in a browser. Compare the catalogue with Pinakes, inspect neighbouring scans where available, and export review decisions as JSON or TSV.
+- Open the standalone folio review page linked in the release notes. Compare the catalogue with Pinakes, inspect neighbouring scans where available, and export review decisions as JSON or TSV.
 - Of 438 unresolved witnesses, 395 matched a Pinakes work and shelfmark and 308 agreed on the start. One linked scan also had a unique, matching folio label and digital object. The remaining 437 stay in the manual queue.
 - Five scan labels need particular attention. The tool links to possible alternatives. No manuscript links have been silently changed.
 

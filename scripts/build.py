@@ -957,4 +957,8 @@ def main():
 
 
 if __name__ == "__main__":
+    # Build the unlisted editorial page against its own copy of the witness data.
+    import ms_review
+    ms_review.main()
     main()
+    shutil.copy(ROOT / "cache" / "folio-review.html", OUT / "folio-review.html")
