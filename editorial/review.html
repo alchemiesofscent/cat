@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Folio review · Ancient Greek Medical Authors</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f8f6ef;color:#202e32;font:16px/1.45 system-ui,sans-serif}
+header,nav,.bar{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap}
+header,nav{padding:.8rem 2vw;border-bottom:1px solid #d5d4cb}
+header{background:#183c3b;color:white}header strong{font:1.55rem Georgia,serif;margin-right:auto}
+button,select,input,textarea,.file{font:inherit;background:white;color:#1b4444;border:1px solid #b9c5be;border-radius:5px;padding:.5rem .7rem;max-width:100%}
+button,select,.file{cursor:pointer}button:hover,.file:hover{background:#e5eee9}
+button:disabled{opacity:.4;cursor:default}input[type=search]{flex:1;min-width:12rem}
+input[type=url],textarea,#jump{width:100%}
+a{color:#126565;text-underline-offset:.18em}main{display:grid;grid-template-columns:55% 45%}
+article,aside{padding:1.4rem 2vw;min-width:0}aside{background:#203030;color:#faf8ed;align-self:start;position:sticky;top:0}
+aside a{color:#b6e4db}aside .bar{justify-content:space-between}
+#frame{overflow:auto;max-height:58vh;margin:1rem 0;text-align:center;background:#142424}
+#frame img{display:block;width:100%;cursor:zoom-in}#frame img.zoom{width:210%;max-width:none;cursor:zoom-out}
+#strip{display:grid;grid-template-columns:repeat(3,1fr);gap:.6rem;margin-top:.7rem}
+#strip button{padding:.25rem;background:#364948;color:white;border:2px solid transparent}
+#strip button[aria-pressed=true]{border-color:#f7d28f}
+#strip img{display:block;width:100%;height:9vh;object-fit:cover;object-position:top}
+h1,h2{font:1.8rem/1.18 Georgia,serif;margin:.45rem 0}h2{font-size:1.25rem}
+p{margin:.65rem 0}small,.hint,footer{font-size:.86rem}small,.hint{color:#546560}aside small{color:#d5e0dc}
+.panel{padding:.8rem 1rem;border-left:4px solid #368075;background:#e6eeea;margin:1rem 0}
+.warn{background:#fff0d3;border-color:#ad7532}
+label{display:block;margin:.7rem 0 .25rem;font-size:.9rem;font-weight:600}
+#actions{display:grid;grid-template-columns:1fr 1fr;gap:.5rem}
+#actions button[aria-pressed=true]{background:#12615b;color:white;border-color:#12615b}
+#actions button[data-v=wrong][aria-pressed=true]{background:#953c2d}
+footer{padding:1rem 2vw;border-top:1px solid #d5d4cb}
+#message{background:#ffe5b2;color:#662e14;margin:0;padding:0 2vw}
+[hidden]{display:none!important}
+@media(max-width:850px){main{display:flex;flex-direction:column}aside{width:100%;position:static}article{width:100%}article,aside{padding:1rem}header strong{width:100%}nav>*{flex:1}#strip img{height:60px}}
+</style>
+<header><strong>Folio review</strong><span id="prog"></span>
+<button id="json">Export JSON</button><button id="tsv">TSV</button>
+<label class="file" style="margin:0">Import JSON<input hidden id="load" type="file" accept=".json"></label></header>
+<p id="message" role="alert"></p>
+<nav>
+<input id="search" type="search" placeholder="Shelfmark, work, author or cote" aria-label="Search">
+<select id="filter" aria-label="Review status"><option value="open">Manual queue</option><option value="todo">Unreviewed</option><option value="done">Reviewed</option><option value="correct">Corrected</option><option value="flag">Uncertain</option><option value="wrong">Wrong manuscript</option><option value="auto">Auto-verified</option><option value="all">All entries</option></select>
+<select id="pk" aria-label="Pinakes comparison"><option value="">All Pinakes results</option></select>
+<select id="mode" aria-label="Evidence"><option value="">All evidence</option><option value="conflict">Check scan label</option><option value="image">With images</option><option value="external">Viewer only</option><option value="siglum">With sigla</option></select>
+</nav>
+<main>
+<aside>
+<div class="bar"><button id="prev">← Previous</button><span id="count" aria-live="polite"></span><button id="next">Next →</button></div>
+<div id="frame"></div><div id="strip"></div>
+<p class="bar" id="viewer"></p><small id="canvas"></small>
+</aside>
+<article id="card">
+<select id="jump" aria-label="Jump to witness"></select>
+<p id="author"></p><h1 id="title"></h1><h2 id="shelf"></h2>
+<p id="sigla"></p><div class="panel" id="evidence"></div>
+<div id="actions"><button data-v="confirm">1 · Confirm</button><button data-v="correct">2 · Correct</button><button data-v="flag">3 · Uncertain</button><button data-v="wrong">4 · Wrong manuscript</button></div>
+<label for="url">Replacement link</label><input id="url" type="url" placeholder="https://…">
+<label for="note">Editorial note</label><textarea rows="3" id="note" placeholder="Record the correction, visible number or reason for doubt."></textarea>
+<div class="bar"><button id="clear">Clear decision</button><span id="saved" role="status"></span></div>
+<p class="hint">J / K · next / previous witness. Click a scan to enlarge. Confirm only after checking the linked leaf. A matching Pinakes entry alone cannot establish the scan number.</p>
+</article></main>
+<footer>Ancient Greek Medical Authors · Editorial copy · Pinakes (IRHT) snapshot <span id="date"></span>.
+Decisions stay in this browser. Export JSON before moving or replacing this file. Import restores decisions by witness ID. No edits are published.</footer>
+<script type="application/json" id="data">__DATA__</script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const {records,retrieved}=JSON.parse($('data').textContent);
+const key='cat.folio.review.v1', choices=[...document.querySelectorAll('[data-v]')];
+const decisions=new Map(), byId=new Map(records.map(r=>[r.id,r]));
+let list=[], current, cursor=0;
+$('date').textContent=retrieved;
+function link(where,url,text){
+  if(!/^https?:\/\//i.test(url))return;
+  const a=document.createElement('a');a.href=url;a.textContent=text;a.target='_blank';a.rel='noopener noreferrer';
+  where.append(a,' ');
+}
+function add(parent,tag,text){
+  const el=document.createElement(tag);el.textContent=text;parent.append(el);return el;
+}
+function restore(rows){
+  const batch=new Map();
+  for(const d of rows){
+    if(!byId.has(d.id)||batch.has(d.id)||!['',...choices.map(b=>b.dataset.v)].includes(d.status)
+       ||typeof d.note!=='string'||typeof d.url!=='string'||(d.status==='correct'&&!valid(d.url)))
+      throw Error('Invalid decision or unknown witness.');
+    batch.set(d.id,{status:d.status,note:d.note,url:d.url});
+  }
+  for(const [id,d] of batch)decisions.set(id,d);
+}
+try{restore(JSON.parse(localStorage.getItem(key)||'[]'))}catch{$('message').textContent='Local decisions unavailable. Export before closing.'}
+function snapshot(){
+  return [...decisions].map(([id,d])=>({id,...d}));
+}
+function save(){
+  try{localStorage.setItem(key,JSON.stringify(snapshot()));$('saved').textContent='Saved locally'}
+  catch{$('message').textContent='Browser storage unavailable. Export JSON to keep this session.'}
+  progress();
+}
+function progress(){
+  const done=records.filter(r=>!r.verified&&decisions.get(r.id)?.status).length;
+  const auto=records.filter(r=>r.verified).length;
+  $('prog').textContent=done+' / '+(records.length-auto)+' reviewed · '+auto+' automatic';
+  for(const b of choices)b.setAttribute('aria-pressed',decisions.get(current?.id)?.status===b.dataset.v);
+}
+function valid(value){try{return ['http:','https:'].includes(new URL(value).protocol)}catch{return false}}
+function edit(status){
+  const note=$('note').value,url=$('url').value.trim();
+  if(status==='correct'&&!valid(url)){
+    if(document.activeElement!==$('url')){$('url').focus();$('saved').textContent='Enter the corrected URL first.';return}
+    status='';
+  }
+  if(status||note||url)decisions.set(current.id,{status,note,url});
+  else decisions.delete(current.id);
+  save();
+}
+function image(r,i){
+  const frame=$('frame');frame.replaceChildren();frame.scrollTo(0,0);
+  choices[0].disabled=i!==1;
+  $('canvas').textContent=(i===1?'':'Preview only · return to Linked scan to confirm. ')+
+    (r.position?'Linked scan '+r.position+' · Library label '+r.label+(r.occurrences>1?' · repeated '+r.occurrences+' times':''):'No embedded image sequence');
+  [...$('strip').children].forEach((el,j)=>el.setAttribute('aria-pressed',i===j));
+  if(!r.images){add(frame,'p','Open the library viewer to inspect this witness.');return}
+  const img=new Image();img.alt=['Previous','Linked','Next'][i]+' scan';
+  img.onclick=()=>img.classList.toggle('zoom');
+  img.onerror=()=>{if(frame.contains(img))img.replaceWith('Image unavailable. Open the library viewer below.')};
+
+  link(frame,r.images[i],img.alt+' · open image');
+  img.src=r.images[i];frame.append(img);
+}
+function show(index){
+  cursor=index;current=list[index];const r=current;
+  $('card').hidden=!r;
+  $('count').textContent=r?(index+1)+' / '+list.length:'No matches';
+  $('prev').disabled=!r||index===0;$('next').disabled=!r||index===list.length-1;
+  for(const id of ['strip','frame','viewer','canvas','author','sigla','evidence','saved'])$(id).replaceChildren();
+  progress();if(!r)return;
+  $('jump').value=r.id;
+  try{localStorage.setItem(key+'.last',r.id)}catch{}
+  link($('viewer'),r.url,'Open library viewer');
+  if(r.metadata)link($('viewer'),r.metadata,'Manifest');
+
+  r.images?.forEach((src,i)=>{
+    const b=add($('strip'),'button',['Previous scan','Linked scan','Next scan'][i]);b.disabled=!src;
+    if(src){const img=new Image();img.alt='';img.onerror=()=>img.remove();img.src=src;b.prepend(img);b.onclick=()=>image(r,i)}
+  });
+  image(r,1);
+  link($('author'),'https://alchemiesofscent.github.io/cat/authors/'+r.work.replace(/-\d+$/,'')+'.html#'+r.work,r.work);
+  $('title').textContent=r.title;
+  $('shelf').textContent=r.city+' · '+r.shelf+' · '+(r.target?'f. '+r.target:'No start recorded');
+  for(const [sig,ed,url] of r.sigla)link($('sigla'),url,sig+' ('+ed+')');
+  const panel=$('evidence');
+  panel.className='panel'+(r.status==='Same start'&&!r.conflict?'':' warn');
+  add(panel,'strong',r.verified?'Auto-verified · unique folio label': 'Pinakes · '+r.status);
+  add(panel,'p','Catalogue '+(r.folios||'—')+' · Pinakes '+(r.ranges.filter(Boolean).join(' / ')||'—'));
+  for(const id of r.cotes)link(panel,'https://pinakes.irht.cnrs.fr/notices/cote/'+id+'/','Cote '+id);
+  if(r.conflict)add(panel,'p','Check the linked scan. Its library label is “'+r.label+'”.');
+  if(r.alternatives?.length){
+    add(panel,'p','Possible matches from the manifest. Check the surrounding leaves before correcting.');
+    for(const [pos,label,url] of r.alternatives)link(panel,url,'Scan '+pos+' · '+label);
+    add(panel,'br','');
+  }
+  for(const id of r.other)link(panel,'https://pinakes.irht.cnrs.fr/notices/cote/'+id+'/','Shelfmark only · cote '+id);
+  if(r.linked)add(panel,'small','Same digital object');
+  if(r.status==='No witness')add(panel,'small','No matching work and shelfmark in the snapshot.');
+  const d=decisions.get(r.id);
+  $('note').value=d?.note||'';$('url').value=d?.url||'';
+}
+function refresh(keep){
+  const q=$('search').value.toLowerCase().trim(), mode=$('mode').value, filter=$('filter').value;
+  list=records.filter(r=>{
+    const v=decisions.get(r.id)?.status;
+    return (filter==='all'||(filter==='open'&&!r.verified)||(filter==='auto'&&r.verified)||
+      (filter==='todo'&&!v&&!r.verified)||(filter==='done'&&v)||filter===v)
+      &&(!$('pk').value||$('pk').value===r.status)
+      &&(!mode||(mode==='conflict'&&r.conflict)||(mode==='external'&&!r.images)||(mode==='image'&&r.images)||(mode==='siglum'&&r.sigla.length))
+      &&[r.work,r.title,r.shelf,r.city,...r.cotes].join(' ').toLowerCase().includes(q);
+  });
+  $('jump').replaceChildren(...list.map(r=>new Option(r.shelf+' · '+r.target+' · '+r.work,r.id)));
+  show(Math.max(0,list.findIndex(r=>r.id===keep)));
+}
+function move(step){
+  const dest=list[cursor+step];if(dest)refresh(dest.id);
+}
+for(const s of new Set(records.map(r=>r.status)))$('pk').add(new Option(s+' ('+records.filter(r=>r.status===s).length+')',s));
+for(const id of ['search','filter','mode','pk'])$(id).oninput=()=>refresh();
+$('jump').onchange=()=>show($('jump').selectedIndex);
+$('prev').onclick=()=>move(-1);$('next').onclick=()=>move(1);
+for(const b of choices)b.onclick=()=>edit(b.dataset.v);
+for(const id of ['note','url'])$(id).oninput=()=>edit(decisions.get(current.id)?.status||'');
+$('clear').onclick=()=>edit('');
+document.addEventListener('keydown',e=>{
+  if(!current||e.ctrlKey||e.altKey||e.metaKey||e.repeat||e.target.matches('input,textarea,select'))return;
+  if(e.key==='j'||e.key==='k')move(e.key==='j'?1:-1);
+  if(/^[1-4]$/.test(e.key))choices[Number(e.key)-1].click();
+});
+function download(tsv){
+  const rows=snapshot().map(d=>{
+    const r=byId.get(d.id);return {...d,work:r.work,shelf:r.shelf,target:r.target,original:r.url};
+  });
+  const fields=['id','work','shelf','target','original','status','url','note'];
+  const clean=x=>String(x).replace(/[\r\n\t]/g,' ').replace(/^([=+@-])/,"'$1");
+  const content=tsv?[fields.join('\t'),...rows.map(r=>fields.map(k=>clean(r[k])).join('\t'))].join('\n'):
+    JSON.stringify({format:key,reviewed:new Date().toISOString(),records:rows},null,2);
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([content],{type:tsv?'text/tab-separated-values':'application/json'}));
+  a.download='folio-decisions.'+(tsv?'tsv':'json');a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+}
+$('json').onclick=()=>download(false);$('tsv').onclick=()=>download(true);
+$('load').onchange=async e=>{
+  try{
+    const pack=JSON.parse(await e.target.files[0].text());
+    if(pack.format!==key||!Array.isArray(pack.records))throw Error('Use an exported review JSON file.');
+    if(pack.records.some(d=>decisions.has(d.id))&&!confirm('Replace overlapping decisions with the imported ones?'))return;
+    restore(pack.records);save();refresh(current?.id);$('saved').textContent='Imported '+pack.records.length+' entries';
+  }catch(err){$('message').textContent='Import failed. '+err.message}
+  finally{e.target.value=''}
+};
+let last;
+try{last=localStorage.getItem(key+'.last')}catch{}
+refresh(last);
+</script></html>

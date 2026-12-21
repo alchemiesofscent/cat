@@ -1,0 +1,439 @@
+id,work,shelf,target,cotes,ranges,status,same_digital_object,canvas_label,occurrences,check_label,verified,url
+397d3a420744f247,galenus-089,Vat. Urb. gr. 68,3,66535,003-15v,Same start,True,IIv,0,True,False,https://digi.vatlib.it/view/MSS_Urb.gr.68/0006
+22c838ceba211061,anthimus-001,Bamb. L III 8,72,,,No witness,False,,,False,False,https://nbn-resolving.org/urn:nbn:de:bvb:22-dtl-0000003730#0149
+3c5bec76a6a60f89,plinius-secundus-iunior-001,Bamb. Med. 1,23,,,No witness,False,,,False,False,https://nbn-resolving.org/urn:nbn:de:bvb:22-dtl-0000003730#0051
+712d998ef127b01b,plinius-secundus-iunior-001,Bamb. Med. 2,93v,,,No witness,False,,,False,False,https://nbn-resolving.org/urn:nbn:de:bvb:22-dtl-0000087124#0188
+e8fe4b81c1d806fa,johannes-alexandrinus-002,Vat. Pal. gr. 296,1,,,No witness,False,,,False,False,https://digi.ub.uni-heidelberg.de/diglit/bav_pal_gr_296/0021
+62451b5fa8fb4675,galenus-078,Monac. gr. 231,1,44678,001-228v,Same start,False,(0017),0,False,False,https://www.digitale-sammlungen.de/en/view/bsb00066634?page=17
+ae154e9875d2eba2,dioscorides-004,Monac. gr. 389,4,44837,001--61,Within range,False,(0013),0,False,False,https://www.digitale-sammlungen.de/en/view/bsb00109077?page=13
+1c7307f090dddc7c,galenus-076,Monac. gr. 469,1,44917,018-94*,Different start,False,(0003),0,False,False,https://www.digitale-sammlungen.de/en/view/bsb00108703?page=3
+dda8c2ebe6771bbd,rufus-ephesius-001,Monac. gr. 469,148,44917,"148-160v, 164",Same start,False,(0351),0,False,False,https://www.digitale-sammlungen.de/en/view/bsb00108703?page=351
+7bcaf8ed58cddbb8,galenus-089,Monac. gr. 71,1v,44515,001v-8v,Same start,False,(0007),0,False,False,https://www.digitale-sammlungen.de/en/view/bsb00014960?page=7
+87646a17f9b64005,stephanus-atheniensis-philosophus-002,Yale Univ. Medical History Library ms. 50,5,46583,,Unclear,False,,,False,False,https://archive.org/details/4881281.med.yale.edu/page/n11
+c4a610c8bf6b7467,aetius-amidenus-001,Par. Suppl. gr. 1240,1v,53904,,Unclear,True,NP,0,False,False,https://gallica.bnf.fr/ark:/12148/btv1b11005045h/f4.image
+e9ef67c0d32d4ad2,galenus-034,Par. Suppl. gr. 764,151,53479,151-203v*,Same start,True,NP,0,False,False,http://gallica.bnf.fr/ark:/12148/btv1b110042236/f310
+e45e81e07acc0f3f,aetius-amidenus-001,Par. gr. 1883 (libri I--ΧΙΙ),180v,51509,180v-720,Same start,True,NP,0,False,False,https://gallica.bnf.fr/ark:/12148/btv1b110049963/f326.image
+68e3fc2e3083ac1d,galenus-089,Par. gr. 2140,1,51769,001-8v,Same start,True,NP,0,False,False,https://gallica.bnf.fr/ark:/12148/btv1b11000302x/f8.item
+3835373ce17a2f1d,soranus-ephesius-004,Par. gr. 2140,8v,51769,008v-9v*,Same start,True,NP,0,False,False,https://gallica.bnf.fr/ark:/12148/btv1b11000302x/f24.image
+a4fedd185dc0df3e,galenus-089,Par. gr. 2142,1,51771,001-12*,Same start,True,NP,0,False,False,https://gallica.bnf.fr/ark:/12148/btv1b100855050/f3.item
+4f8340778218f35d,galenus-089,Par. gr. 2143,1v,51772,001v-10*,Same start,True,NP,0,False,False,https://gallica.bnf.fr/ark:/12148/btv1b10721854f/f7.item
+a3e3d198eedd1539,galenus-089,Par. gr. 2144,1,51773,001-10,Same start,True,NP,0,False,False,https://gallica.bnf.fr/ark:/12148/btv1b107232860/f14.item
+e3c152ffb0c1cb82,soranus-ephesius-004,Par. gr. 2144,12,51773,012-13*,Same start,True,NP,0,False,False,https://gallica.bnf.fr/ark:/12148/btv1b107232860/f24.image
+6aa74b44372f4112,galenus-089,Par. gr. 2145,1,51774,001-13*,Same start,True,NP,0,False,False,https://gallica.bnf.fr/ark:/12148/btv1b107228127/f7.item
+c44599121e9097ca,oribasius-001,Par. gr. 2151,12,51780,012-49*,Same start,True,NP,0,False,False,https://gallica.bnf.fr/ark:/12148/btv1b107225519/f17.image
+870aebc9ce4e0597,galenus-039,Par. gr. 2157,383,51786,383-390v,Same start,True,NP,0,False,False,http://gallica.bnf.fr/ark:/12148/btv1b10722568v/f391
+e64d8af70be10665,galenus-052,Par. gr. 2157,250,51786,250-363,Same start,True,NP,0,False,False,https://gallica.bnf.fr/ark:/12148/btv1b10722568v/f259.image
+257c0ceb715171a9,galenus-014,Par. gr. 2164,28,51793,028-35*,Same start,True,NP,0,False,False,http://gallica.bnf.fr/ark:/12148/btv1b107222945/f31.image
+117d7c210c07823c,galenus-021,Par. gr. 2164,1,51793,001-14v*,Same start,True,NP,0,False,False,http://gallica.bnf.fr/ark:/12148/btv1b107222945/f6
+286bbda95ca0d6d2,galenus-035,Par. gr. 2164,169,51793,169-185*,Same start,True,NP,0,False,False,http://gallica.bnf.fr/ark:/12148/btv1b107222945/f174.item
+a9e349bd73e509ed,galenus-080,Par. gr. 2164,44v,51793,044v-56,Same start,True,NP,0,False,False,http://gallica.bnf.fr/ark:/12148/btv1b107222945/f49
+337ba9555f089f00,galenus-078,Par. gr. 2174,1,51803,001-177*,Same start,True,NP,0,False,False,http://gallica.bnf.fr/ark:/12148/btv1b107229723/f6.image
+de3ae6e16f017b5e,oribasius-003,Par. gr. 2188,1,51817,001-89*,Same start,True,NP,0,False,False,https://gallica.bnf.fr/ark:/12148/btv1b10723693k/f5.image
+bbe74f2d697943df,oribasius-001,Par. gr. 2189,1,51818,001-406v*,Same start,True,NP,0,False,False,https://gallica.bnf.fr/ark:/12148/btv1b10723677j/f9.image
+75c13260bf06bdd8,aetius-amidenus-001,Par. gr. 2191,1,51820,001-344*,Same start,True,NP,0,False,False,https://gallica.bnf.fr/ark:/12148/btv1b107237109/f5.image
+4170ee1177a499e5,aetius-amidenus-001,Par. gr. 2192,1,51821,001--316v*,Same start,True,NP,0,False,False,https://gallica.bnf.fr/ark:/12148/btv1b10723357k/f5.image
+f4e5aa1a7db64c43,aetius-amidenus-001,Par. gr. 2193,1,51822,001-402*,Same start,True,NP,0,False,False,https://gallica.bnf.fr/ark:/12148/btv1b10723339n/f5.image
+39b11662c83849ae,aetius-amidenus-001,Par. gr. 2198,1,51827,001-532v*,Same start,True,NP,0,False,False,https://gallica.bnf.fr/ark:/12148/btv1b107233708/f5.image
+c7ec254affb81f1a,aretaeus-cappadox-001,Par. gr. 2202,143v,51831,147-154v*,Different start,True,NP,0,False,False,https://gallica.bnf.fr/ark:/12148/btv1b107224889/f150.image
+051dc35c5036ce47,aretaeus-cappadox-003,Par. gr. 2202,175v,51831,175v-196*,Same start,True,NP,0,False,False,https://gallica.bnf.fr/ark:/12148/btv1b107224889/f183.image
+ee0299fff80ea453,aretaeus-cappadox-004,Par. gr. 2202,141,51831,141-147*,Same start,True,NP,0,False,False,https://gallica.bnf.fr/ark:/12148/btv1b107224889/f147.image
+dac907cafc4173a8,paulus-aeginata-001,Par. gr. 2207,1,51836,"001-214, 216v",Same start,True,NP,0,False,False,https://gallica.bnf.fr/ark:/12148/btv1b107237378/f6.image
+0438d6f21a33b906,paulus-aeginata-001,Par. gr. 2208,1,51837,001-385*,Same start,True,NP,0,False,False,https://gallica.bnf.fr/ark:/12148/btv1b10722583f/f7.image
+d47a49c146a5e260,paulus-aeginata-001,Par. gr. 2216,1,51845,01-74v*,Same start,True,NP,0,False,False,https://gallica.bnf.fr/ark:/12148/btv1b107234429/f6.image
+f204711918926624,johannes-alexandrinus-002,Par. gr. 2224,138,,,No witness,False,NP,0,False,False,https://gallica.bnf.fr/ark:/12148/btv1b10722372t/f144.image
+fdeca9258947074d,aetius-amidenus-001,"Par. gr. 2228 (libri V, VI, X)",150,51857,150-189 | 189-232v | 232v-242v,Same start,True,NP,0,False,False,https://gallica.bnf.fr/ark:/12148/btv1b107221527/f159.item
+bbc7c482af12f269,aetius-amidenus-001,Par. gr. 2230 (libri V),155,51859,156-220v*,Different start,True,NP,0,False,False,https://gallica.bnf.fr/ark:/12148/btv1b10723342x/f314.image
+ae404a084d799f12,aetius-amidenus-001,Par. gr. 2237 (libri IV--X),165v,51866,163-314v,Within range,True,NP,0,False,False,https://gallica.bnf.fr/ark:/12148/btv1b107226274/f172.image
+1acfdaae3c78a4be,johannes-alexandrinus-002,Par. gr. 2239,1,,,No witness,False,NP,0,False,False,https://gallica.bnf.fr/ark:/12148/btv1b10724278t/f7.image
+9d2419342071529e,hippocrates-020,Par. gr. 2253,65r,51883,065-70v*,Same start,True,NP,0,False,False,https://gallica.bnf.fr/ark:/12148/btv1b107213946/f73.item
+be7843bf7658fae9,hippocrates-024,Par. gr. 2253,81r,51883,081-93v*,Same start,True,NP,0,False,False,https://gallica.bnf.fr/ark:/12148/btv1b107213946/f90.item
+d2d6e496274fb956,galenus-089,Par. gr. 2255,27,51885,027-53v*,Same start,True,NP,0,False,False,https://gallica.bnf.fr/ark:/12148/btv1b10723096n/f32.item
+6135982b7611ec46,galenus-015,Par. gr. 2271,128,51901,128-135*,Same start,True,NP,0,False,False,http://gallica.bnf.fr/ark:/12148/btv1b107226185/f132
+3d46bd9c34f8b006,aretaeus-cappadox-001,Par. gr. 2288,1,51918,001--89,Same start,True,NP,0,False,False,https://gallica.bnf.fr/ark:/12148/btv1b10722264x/f7.image
+32c3be10f90a95a9,aretaeus-cappadox-002,Par. gr. 2288,20v,51918,001--89*,Within range,True,NP,0,False,False,https://gallica.bnf.fr/ark:/12148/btv1b10722264x/f39.image
+d8d4ec21771bfb1e,aretaeus-cappadox-003,Par. gr. 2288,89,51918,089--161*,Same start,True,NP,0,False,False,https://gallica.bnf.fr/ark:/12148/btv1b10722264x/f97.image
+a6cf1e586e293183,aretaeus-cappadox-004,Par. gr. 2288,145,51918,089-161*,Within range,True,NP,0,False,False,https://gallica.bnf.fr/ark:/12148/btv1b10722264x/f155.image
+a4de0eecddcfc10e,rufus-ephesius-001,Par. gr. 2288,161,51918,161v-168,Different start,True,NP,0,False,False,https://gallica.bnf.fr/ark:/12148/btv1b10722264x/f172.image
+d0a0a37b0d0ac499,paulus-aeginata-001,Par. gr. 2292,1,51922,001-334v*,Same start,True,NP,0,False,False,https://gallica.bnf.fr/ark:/12148/btv1b107226291/f5.image
+f84e0c3338db72c0,rufus-ephesius-001,Par. gr. 2331,11v,51962,011v-27v,Same start,True,NP,0,False,False,https://gallica.bnf.fr/ark:/12148/btv1b107226168/f18.image
+c1c7d1c475b9de12,soranus-ephesius-004,Par. gr. 2596,184,52231,184-185v*,Same start,True,NP,0,False,False,https://gallica.bnf.fr/ark:/12148/btv1b10722319g/f210.item
+0800d9cb2c8139d0,quintus-serenus-sammonicus-001,Par. lat. 4839,26,,,No witness,False,NP,0,False,False,https://gallica.bnf.fr/ark:/12148/btv1b10032738r/f27.item
+88ee959a1f78bd4a,anthimus-001,Par. lat. 6842b,45v,,,No witness,False,NP,0,False,False,https://gallica.bnf.fr/ark:/12148/btv1b9078359c/f83.image
+6a3d61a03f85305b,marcellus-burdigalensis-empiricus-001,Par. lat. 6880,1,,,No witness,False,NP,0,False,False,https://gallica.bnf.fr/ark:/12148/btv1b9067909z/f3.item
+0918365c5e5166cd,aetius-amidenus-001,Vat. Pal. gr. 199,101,65931,101-471*,Same start,False,,,False,False,https://digi.ub.uni-heidelberg.de/diglit/bav_pal_gr_199/0207/image
+54f06e9e563a8457,dioscorides-001,Vat. Pal. gr. 77,15,65810,015-102v,Same start,False,,,False,False,https://digi.ub.uni-heidelberg.de/diglit/bav_pal_gr_77/0035/image
+35d925d9e3a01f44,hippocrates-002,Vat. gr. 276,63v,66907,063v-67v,Same start,True,128,0,False,False,https://digi.vatlib.it/view/MSS_Vat.gr.276/0128
+90f66a51729889df,hippocrates-007,Vat. gr. 276,57r,66907,057-63v,Same start,True,115,0,False,False,https://digi.vatlib.it/view/MSS_Vat.gr.276/0115
+5ebcb2d690999e1a,hippocrates-024,Vat. gr. 276,107r,66907,107-11,Same start,True,216,0,False,False,https://digi.vatlib.it/view/MSS_Vat.gr.276/0216
+a12def1ec53593b6,hippocrates-039,Vat. gr. 276,122r,66907,122r-v,Same start,True,246,0,False,False,https://digi.vatlib.it/view/MSS_Vat.gr.276/0246
+882f485b9e458438,hippocrates-040,Vat. gr. 276,122r,66907,122v-123v,Different start,True,246,0,False,False,https://digi.vatlib.it/view/MSS_Vat.gr.276/0246
+a347e571111b1c73,hippocrates-047,Vat. gr. 276,124r,66907,"119-122, iterum 184v-187",Different start,True,250,0,False,False,https://digi.vatlib.it/view/MSS_Vat.gr.276/0250
+ce77a8a61ddcb8e9,galenus-089,Vat. gr. 277,12,66908,012-24,Same start,True,14,0,False,False,https://digi.vatlib.it/view/MSS_Vat.gr.277/0014
+bcef34bb4a6bce4f,soranus-ephesius-004,Vat. gr. 277,24v,66908,024v-25,Same start,True,27,0,False,False,https://digi.vatlib.it/view/MSS_Vat.gr.277/0027
+09960bf610c3fac6,stephanus-atheniensis-philosophus-003,Vat. gr. 279,30,66910,030--54,Same start,True,36,0,False,False,https://digi.vatlib.it/view/MSS_Vat.gr.279/0036
+f8fc3b3cd4d8b122,galenus-007,Vat. gr. 282,1,66913,001-14v*,Same start,True,3,0,False,False,https://digi.vatlib.it/view/MSS_Vat.gr.282/0003
+d22bca4a69855ca5,galenus-005,Vat. gr. 283,12v,,,No witness,False,17,0,False,False,https://digi.vatlib.it/view/MSS_Vat.gr.283/0017
+e1968ef4a4aa6160,galenus-049,Vat. gr. 283,20,66914,020-21v,Same start,True,23,0,False,False,https://digi.vatlib.it/view/MSS_Vat.gr.283/0023
+3f9a093b7fd27da3,galenus-079,Vat. gr. 283,22,66914,022--156,Same start,True,25,0,False,False,https://digi.vatlib.it/view/MSS_Vat.gr.283/0025
+55a1a6944a8631a4,galenus-015,Vat. gr. 285,127,66916,127-132v*,Same start,True,129,0,False,False,https://digi.vatlib.it/view/MSS_Vat.gr.285/0129
+a0c3b0519f78079f,aretaeus-cappadox-001,Vat. gr. 286,1,66917,001-32,Same start,True,3,0,False,False,https://digi.vatlib.it/view/MSS_Vat.gr.286/0003
+3ddb12f2286f2b91,aretaeus-cappadox-002,Vat. gr. 286,32v,66917,032v-144v*,Same start,True,35,0,False,False,https://digi.vatlib.it/view/MSS_Vat.gr.286/0035
+4e4d18b6f369c611,aretaeus-cappadox-003,Vat. gr. 286,92,,,No witness,False,94,0,False,False,https://digi.vatlib.it/view/MSS_Vat.gr.286/0094
+4935dbdd92b30c92,aretaeus-cappadox-004,Vat. gr. 286,145,66917,145-167*,Same start,True,147,0,False,False,https://digi.vatlib.it/view/MSS_Vat.gr.286/0147
+63ba6bd94da5b5ce,aetius-amidenus-001,Vat. gr. 297,1,66928,001-225,Same start,True,6,0,False,False,https://digi.vatlib.it/view/MSS_Vat.gr.297/0006
+3edfa51e9b901b9b,aetius-amidenus-001,Vat. gr. 298,4,66929,004-590v | 598v,Same start,True,3,0,False,False,https://digi.vatlib.it/view/MSS_Vat.gr.298/0003
+cab4b34cec7aca4a,hippocrates-020,Marc. gr. 269,74r,69740,074-77v,Same start,False,,,False,False,http://www.internetculturale.it/jmms/iccuviewer/iccu.jsp?id=oai:193.206.197.121:18:VE0049:CSTOR.240.9919&teca=marciana&viewType=onepage&mediaType=image&objectIndex=159
+9e466b3c6b22ba52,hippocrates-024,Marc. gr. 269,28r,69740,028-33v | 033v-35,Same start,False,,,False,False,http://www.internetculturale.it/jmms/iccuviewer/iccu.jsp?id=oai:193.206.197.121:18:VE0049:CSTOR.240.9919&teca=marciana&viewType=onepage&mediaType=image&objectIndex=65
+ff423bdd13f84e86,hippocrates-034,Marc. gr. 269,179r,69740,179-207v,Same start,False,,,False,False,http://www.internetculturale.it/jmms/iccuviewer/iccu.jsp?id=oai:193.206.197.121:18:VE0049:CSTOR.240.9919&teca=marciana&viewType=onepage&mediaType=image&objectIndex=369
+de8744a99c82c22b,hippocrates-036,Marc. gr. 269,121r,69740,091-142v,Within range,False,,,False,False,http://www.internetculturale.it/jmms/iccuviewer/iccu.jsp?id=oai:193.206.197.121:18:VE0049:CSTOR.240.9919&teca=marciana&viewType=onepage&mediaType=image&objectIndex=253
+9dc85de3c2807813,hippocrates-040,Marc. gr. 269,385r,69740,388-389,Different start,False,,,False,False,http://www.internetculturale.it/jmms/iccuviewer/iccu.jsp?id=oai:193.206.197.121:18:VE0049:CSTOR.240.9919&teca=marciana&viewType=onepage&mediaType=image&objectIndex=781
+529655da5b3f285a,hippocrates-047,Marc. gr. 269,389r,69740,379v-385,Different start,False,,,False,False,http://www.internetculturale.it/jmms/iccuviewer/iccu.jsp?id=oai:193.206.197.121:18:VE0049:CSTOR.240.9919&teca=marciana&viewType=onepage&mediaType=image&objectIndex=789
+c540e9662685ca01,galenus-034,Guelf. Weissenb. 64,43,72156,043...310v,Same start,False,,,False,False,https://diglib.hab.de/mss/64-weiss/start.htm?image=00101
+d6a1043a55c7e3ff,galenus-065,Barocc. 224,1,,,No witness,False,fol. [1a]r,0,True,False,https://digital.bodleian.ox.ac.uk/objects/d46d77fb-4db4-4f10-97bc-c1d13d591683/surfaces/a2a761d0-e227-419f-badc-3856b4b776cb
+adb535ac4cb44091,galenus-004,Vat. Pal. gr. 199,4v,65931,004v-7*,Same start,True,2r,1,True,False,https://digi.vatlib.it/view/MSS_Pal.gr.199/0009
+15fb6b4c7c6a9c45,galenus-016,Vat. Pal. gr. 251,1,65983,,Unclear,True,controguardia.anteriore,0,True,False,https://digi.vatlib.it/view/MSS_Pal.gr.251/0002
+7c72a8fee2b58f15,galenus-069,Vat. gr. 284,1,66915,001--251v*,Same start,True,IIIr.[02.fn.0000],0,True,False,https://digi.vatlib.it/view/MSS_Vat.gr.284/0009
+551dfe1377147c26,galenus-070,P. 11317 R,,,,No witness,False,,,False,False,http://berlpap.smb.museum/02982/
+7b44a6054bc0114b,galenus-030,P. 21141,,,,No witness,False,,,False,False,https://berlpap.smb.museum/00221/
+f401d6ea4a928091,galenus-009,"P. 21178 Fr. a, b",,,,No witness,False,,,False,False,http://berlpap.smb.museum/04384/
+7c8c0ff14f555b4c,hippocrates-064,Pal. gr. 398,262r,32479,262-282,Same start,False,,,False,False,https://digi.ub.uni-heidelberg.de/diglit/cpgraec398/0527/image
+d157352fab73ea2c,hippocrates-065,Pal. gr. 398,279r,32479,262-282,Within range,False,,,False,False,https://digi.ub.uni-heidelberg.de/diglit/cpgraec398/0561/image
+c873f1db08bd4dba,agnellus-ravennensis-001,Vat. pal. lat. 1090,1,,,No witness,False,,,False,False,https://digi.ub.uni-heidelberg.de/diglit/bav_pal_lat_1090/0005/image
+be79fde6ee8c0427,galenus-065,Matrit. bibl. nac. 4783,46v,40258,046v,Same start,False,,,False,False,http://bdh-rd.bne.es/viewer.vm?id=0000246559&page=46
+1b5bc369d8f5f63a,meletius-monachus-001,BSB Cod. gr. 39,1,44483,001-79v,Same start,False,(0005),0,False,False,https://www.digitale-sammlungen.de/en/view/bsb00069246?page=5
+c1c8bcee1c77ef0a,meletius-monachus-003,BSB Cod. gr. 39,1,44483,080v-81v,Different start,False,(0164),0,False,False,https://www.digitale-sammlungen.de/en/view/bsb00069246?page=164
+8d123d3041c619fd,galenus-025,Monac. gr. 109,50,44553,050-61,Same start,False,(0104),0,False,False,https://www.digitale-sammlungen.de/en/view/bsb00110098?page=104
+e126f2b718ef334d,galenus-062,Monac. gr. 236,1,44683,001-82,Same start,False,(0007),0,False,False,https://www.digitale-sammlungen.de/en/view/bsb00066635?page=7
+a629be7cc1785c8e,galenus-060,Monac. gr. 384,21,44832,021-22*,Same start,False,(0051),0,False,False,https://www.digitale-sammlungen.de/en/view/bsb00069139?page=51
+0418bbe80f7dbccf,galenus-034,Monac. gr. 39,121v,44483,121v-130v,Same start,False,(0246),0,False,False,https://www.digitale-sammlungen.de/en/view/bsb00069246?page=246
+0d98600bde4d5775,galenus-065,Monac. gr. 39,81v,,,No witness,False,(0166),0,False,False,https://www.digitale-sammlungen.de/en/view/bsb00069246?page=166
+d7db0a752e320158,galenus-069,Monac. gr. 469,87,44917,"095-175*, item 2",Different start,False,(0175),0,False,False,https://www.digitale-sammlungen.de/en/view/bsb00108703?page=175
+cc9071146cea6a6c,rufus-ephesius-002,Monac. gr. 469,164v,44917,253-254v*,Different start,False,(0384),0,False,False,https://www.digitale-sammlungen.de/en/view/bsb00108703?page=384
+47b2e9d6972d13c2,galenus-034,Monac. gr. 551,296,44999,296-334*,Same start,False,(0620),0,False,False,https://www.digitale-sammlungen.de/en/view/bsb00077176?page=620
+4f3307ca1739b644,aretaeus-cappadox-001,Monac. gr. 70,254,44514,254-272,Same start,False,(0519),0,False,False,https://www.digitale-sammlungen.de/en/view/bsb00073638?page=519
+b00b490324dcf686,aretaeus-cappadox-002,Monac. gr. 70,272,44514,272-305,Same start,False,(0555),0,False,False,https://www.digitale-sammlungen.de/en/view/bsb00073638?page=555
+65328283bd1cb07b,aretaeus-cappadox-003,Monac. gr. 70,305,44514,305-336,Same start,False,(0621),0,False,False,https://www.digitale-sammlungen.de/en/view/bsb00073638?page=621
+d5d7758d7a2ea9f4,aretaeus-cappadox-001,Monac. gr. 72,113,44516,113-129v,Same start,False,(0231),0,False,False,https://www.digitale-sammlungen.de/en/view/bsb00068443?page=231
+383f711a48b9268f,aretaeus-cappadox-002,Monac. gr. 72,129,44516,129v-162,Different start,False,(0264),0,False,False,https://www.digitale-sammlungen.de/en/view/bsb00068443?page=264
+0a0606c294fd2c70,aretaeus-cappadox-003,Monac. gr. 72,162v,44516,162v-192v,Same start,False,(0330),0,False,False,https://www.digitale-sammlungen.de/en/view/bsb00068443?page=330
+d55fe5cd1beb2272,aretaeus-cappadox-004,Monac. gr. 72,193,44516,193-209v,Same start,False,(0391),0,False,False,https://www.digitale-sammlungen.de/en/view/bsb00068443?page=391
+e8f7f0c25850012e,galenus-030,Pap. graec. mon. 329 (=P.Münch. II 43),,,,No witness,False,,,False,False,http://bildsuche.digitale-sammlungen.de/index.html?c=viewer&bandnummer=bsb00006064&pimage=1&v=100&nav=&l=de
+5a4667d0b23830fe,meletius-monachus-001,Yale Med. Libr. 33,1,,,No witness,False,,,False,False,https://archive.org/details/4725697.med.yale.edu/page/n3
+a6df98ce0b3bdaa4,galenus-068,Par. Coisl. gr. 228,105,49369,105-106v,Same start,True,NP,0,False,False,https://gallica.bnf.fr/ark:/12148/btv1b110048204/f109.item
+b64e30d475b4588f,galenus-042,Par. Coislin 228,108v,49369,108v-114,Same start,True,NP,0,False,False,https://gallica.bnf.fr/ark:/12148/btv1b110048204/f113.item
+aa5d87698c570310,galenus-049,Par. Suppl. gr. 35,177v,52806,177v-185v,Same start,True,NP,0,False,False,https://gallica.bnf.fr/ark:/12148/btv1b110047038/f182.image
+34548430ee236cc4,anonymus-003,Par. Suppl. gr. 36,21,,,No witness,False,NP,0,False,False,https://gallica.bnf.fr/ark:/12148/btv1b11004190c/f22.image
+208597d028debb6a,galenus-053,Par. Suppl. gr. 446,95,53179,095-105v,Same start,True,NP,0,False,False,https://gallica.bnf.fr/ark:/12148/btv1b11004080k/f97.item
+e9b70feb43fff39f,galenus-062,Par. Suppl. gr. 446,1,53179,001-31v*,Same start,True,NP,0,False,False,http://gallica.bnf.fr/ark:/12148/btv1b11004080k/f3.image
+fe18dbfa36a8efb3,hippocrates-003,Par. Suppl. gr. 446,60r,53179,060-69v,Same start,True,NP,0,False,False,https://gallica.bnf.fr/ark:/12148/btv1b11004080k/f62.item
+0b4146cb693ec7c1,hippocrates-012,Par. Suppl. gr. 446,45r,53179,045-60*,Same start,True,NP,0,False,False,https://gallica.bnf.fr/ark:/12148/btv1b11004080k/f47.item
+b2a360c3af8c1be3,galenus-062,Par. Suppl. gr. 764,121,53479,121-151*,Same start,True,NP,0,False,False,http://gallica.bnf.fr/ark:/12148/btv1b110042236/f246.image
+114ee34ca5174b52,galenus-011,Par. Suppl. gr. 765,1,53480,,Unclear,True,NP,0,False,False,https://gallica.bnf.fr/ark:/12148/btv1b11004693m/f5.item
+9a66bd75e04a7cb1,ps-alexander-aphrodisiensis-001,Par. Suppl. gr. 836,91,53534,091-103*,Same start,True,NP,0,False,False,https://gallica.bnf.fr/ark:/12148/btv1b11004486s/f100.image
+2f4910351cf47bc1,alexander-trallianus-001,Par. gr. 1831,121v,51457,121v-126v,Same start,True,NP,0,False,False,https://gallica.bnf.fr/ark:/12148/btv1b107230098/f128.item
+da50e195ee1e463d,galenus-062,Par. gr. 1831,119,51457,119-121v,Same start,True,NP,0,False,False,https://gallica.bnf.fr/ark:/12148/btv1b107230098/f126.item
+a7a9e092c1bdd074,galenus-010,Par. gr. 1849,9,51475,009-95*,Same start,True,NP,0,False,False,https://gallica.bnf.fr/ark:/12148/btv1b10721651b/f23.image
+56a59a8922841f59,galenus-011,Par. gr. 1849,9,,,No witness,False,NP,0,False,False,https://gallica.bnf.fr/ark:/12148/btv1b10721651b/f23.image
+22e42a9ff38bfd1c,galenus-084,Par. gr. 1849,147v,51475,148-175,Different start,True,NP,0,False,False,https://gallica.bnf.fr/ark:/12148/btv1b10721651b/f300.item
+67cbae238da2d89a,galenus-085,Par. gr. 1849,175v,51475,175v-206v,Same start,True,NP,0,False,False,https://gallica.bnf.fr/ark:/12148/btv1b10721651b/f358.item
+40f2f39e60f6484f,galenus-007,Par. gr. 1883,35v,51509,035v--36v*,Same start,True,NP,0,False,False,http://gallica.bnf.fr/ark:/12148/btv1b110049963/f68.image.r=grec%201883
+e6254d81b4189cb7,galenus-034,Par. gr. 1883,156v,51509,156v-180v*,Same start,True,NP,0,False,False,https://gallica.bnf.fr/ark:/12148/btv1b110049963/f278.item.r
+185cad7596fd0b6c,galenus-079,Par. gr. 1884,158,51510,158--331*,Same start,True,NP,0,False,False,https://gallica.bnf.fr/ark:/12148/btv1b10724057s/f167.item
+a9ad4ed8fd7aa424,cassius-felix-001,Par. gr. 1943,43v,51570,043v--54v*,Same start,True,NP,0,False,False,https://gallica.bnf.fr/ark:/12148/btv1b107234033/f48.image
+401f158cd564d708,cassius-felix-001,Par. gr. 2047A,51,51675,051-76v*,Same start,True,NP,0,False,False,https://gallica.bnf.fr/ark:/12148/btv1b107238650/f56.image
+3817a4aaca2aea03,meletius-monachus-001,Par. gr. 2047A,113v,51675,113v-120v*,Same start,True,NP,0,False,False,https://gallica.bnf.fr/ark:/12148/btv1b107238650/f120.image
+5e96caafd995483c,hippocrates-003,Par. gr. 2140,184r,51769,184-190v,Same start,True,NP,0,False,False,https://gallica.bnf.fr/ark:/12148/btv1b11000302x/f204.image
+6c28d0acea300b74,hippocrates-004,Par. gr. 2140,190v,51769,190v-206*,Same start,True,NP,0,False,False,https://gallica.bnf.fr/ark:/12148/btv1b11000302x/f211.image
+bbbc6f25fe8f4cdf,hippocrates-006,Par. gr. 2140,366v,51769,349-414*,Within range,True,NP,0,False,False,https://gallica.bnf.fr/ark:/12148/btv1b11000302x/f395.image
+9aef2aa7544a86ab,hippocrates-022,Par. gr. 2140,342v,51769,342v-349*,Same start,True,NP,0,False,False,https://gallica.bnf.fr/ark:/12148/btv1b11000302x/f371.image
+50057c2ecd9b4fbc,hippocrates-023,Par. gr. 2140,10v,,,No witness,False,NP,0,False,False,https://gallica.bnf.fr/ark:/12148/btv1b11000302x/f28.image
+d239ae9dedbc157a,hippocrates-032,Par. gr. 2140,340v,51769,340v-342v*,Same start,True,NP,0,False,False,https://gallica.bnf.fr/ark:/12148/btv1b11000302x/f368.image
+7e20e5b8a3860522,hippocrates-041,Par. gr. 2140,306r,51769,028-30*,Different start,True,NP,0,False,False,https://gallica.bnf.fr/ark:/12148/btv1b11000302x/f332.image
+6433b45fc283ee43,hippocrates-054,Par. gr. 2140,328v,51769,324v-338*,Within range,True,NP,0,False,False,https://gallica.bnf.fr/ark:/12148/btv1b11000302x/f355.image
+438172b02aa3b820,galenus-089,Par. gr. 2141,1,51770,001-8*,Same start,True,NP,0,False,False,https://gallica.bnf.fr/ark:/12148/btv1b10721650w/f7.item
+9828bab0dd8d9c7c,hippocrates-001,Par. gr. 2141,11v,51770,011v-16v*,Same start,True,NP,0,False,False,https://gallica.bnf.fr/ark:/12148/btv1b10721650w/f18.image
+c366545518dfe1e2,hippocrates-016,Par. gr. 2141,311r,51770,293v-339*,Within range,True,NP,0,False,False,https://gallica.bnf.fr/ark:/12148/btv1b10721650w/f317.image
+eaac1c152ed0a613,hippocrates-031,Par. gr. 2141,62r,51770,062-65v*,Same start,True,NP,0,False,False,https://gallica.bnf.fr/ark:/12148/btv1b10721650w/f68.image
+adc1a8877b520870,hippocrates-033,Par. gr. 2141,285v,51770,285v-287v*,Same start,True,NP,0,False,False,https://gallica.bnf.fr/ark:/12148/btv1b10721650w/f292.image
+4085913ce2b1c90f,hippocrates-037,Par. gr. 2141,117v,51770,117v-136*,Same start,True,NP,0,False,False,https://gallica.bnf.fr/ark:/12148/btv1b10721650w/f124.image
+e9f003bc7fd9ad2b,hippocrates-038,Par. gr. 2141,260v,51770,260v-274*,Same start,True,NP,0,False,False,https://gallica.bnf.fr/ark:/12148/btv1b10721650w/f267.image
+0cc0a9236037ecc7,hippocrates-042,Par. gr. 2141,25v,51770,027v-35*,Different start,True,NP,0,False,False,https://gallica.bnf.fr/ark:/12148/btv1b10721650w/f32.image
+a667cdb37906f33a,hippocrates-043,Par. gr. 2141,27v,51770,070v-109*,Different start,True,NP,0,False,False,https://gallica.bnf.fr/ark:/12148/btv1b10721650w/f34.image
+d1012540b8123625,hippocrates-046,Par. gr. 2141,248r,51770,260r-v*,Different start,True,NP,0,False,False,https://gallica.bnf.fr/ark:/12148/btv1b10721650w/f254.image
+a077159eeabfbf61,hippocrates-060,Par. gr. 2141,18r,51770,018-20*,Same start,True,NP,0,False,False,https://gallica.bnf.fr/ark:/12148/btv1b10721650w/f24.image
+e61a4def056ef37c,hippocrates-061,Par. gr. 2141,16v,51770,016v-18*,Same start,True,NP,0,False,False,https://gallica.bnf.fr/ark:/12148/btv1b10721650w/f23.image
+40b224575434984e,hippocrates-002,Par. gr. 2146,103v,51775,103v-110*,Same start,True,NP,0,False,False,https://gallica.bnf.fr/ark:/12148/btv1b107231101/f108.item
+8f140168e39c8fca,hippocrates-003,Par. gr. 2146,14v,51775,014v-22*,Same start,True,NP,0,False,False,https://gallica.bnf.fr/ark:/12148/btv1b107231101/f19.item
+d95331d8da8a1e43,hippocrates-004,Par. gr. 2146,22r,51775,022-41v*,Same start,True,NP,0,False,False,https://gallica.bnf.fr/ark:/12148/btv1b107231101/f26.item
+627462686e618a58,hippocrates-005,Par. gr. 2146,110r,51775,110-179v*,Same start,True,NP,0,False,False,https://gallica.bnf.fr/ark:/12148/btv1b107231101/f114.item
+7e79f52f82663f2b,hippocrates-006,Par. gr. 2146,128r,51775,110-179v*,Within range,True,NP,0,False,False,https://gallica.bnf.fr/ark:/12148/btv1b107231101/f132.item
+f57d664ec016fd5a,hippocrates-008,Par. gr. 2146,41v,51775,041v-44v*,Same start,True,NP,0,False,False,https://gallica.bnf.fr/ark:/12148/btv1b107231101/f46.item
+476b6dad027ab16b,hippocrates-009,Par. gr. 2146,44v,51775,044v-61*,Same start,True,NP,0,False,False,https://gallica.bnf.fr/ark:/12148/btv1b107231101/f49.item
+79585782abe8db65,hippocrates-012,Par. gr. 2146,2r,51775,002-14v*,Same start,True,NP,0,False,False,https://gallica.bnf.fr/ark:/12148/btv1b107231101/f6.item
+eaaa0c8a48b770bb,hippocrates-013,Par. gr. 2146,1r,51775,001r-v,Same start,True,NP,0,False,False,https://gallica.bnf.fr/ark:/12148/btv1b107231101/f5.item
+f7a89dd7e8ec86ca,hippocrates-014,Par. gr. 2146,1v,51775,001v-2*,Same start,True,NP,0,False,False,https://gallica.bnf.fr/ark:/12148/btv1b107231101/f6.item
+faadc9342c7c741c,hippocrates-016,Par. gr. 2146,139r,51775,110-179v*,Within range,True,NP,0,False,False,https://gallica.bnf.fr/ark:/12148/btv1b107231101/f143.item
+f583006dc8b4bb8d,hippocrates-017,Par. gr. 2146,146v,51775,110-179v*,Within range,True,NP,0,False,False,https://gallica.bnf.fr/ark:/12148/btv1b107231101/f151.item
+01e143688118e13a,hippocrates-018,Par. gr. 2146,155r,51775,110-179v*,Within range,True,NP,0,False,False,https://gallica.bnf.fr/ark:/12148/btv1b107231101/f160.item
+e1f379879a8a4443,hippocrates-029,Par. gr. 2146,228v,51775,228v-241v*,Same start,True,NP,0,False,False,https://gallica.bnf.fr/ark:/12148/btv1b107231101/f233.item
+fdfbc716f585bad7,hippocrates-038,Par. gr. 2146,211r,51775,211-227v*,Same start,True,NP,0,False,False,https://gallica.bnf.fr/ark:/12148/btv1b107231101/f215.item
+ebef55f13cab612c,hippocrates-039,Par. gr. 2146,206v,51775,206v-207v*,Same start,True,NP,0,False,False,https://gallica.bnf.fr/ark:/12148/btv1b107231101/f211.item
+5916a33a6641808f,hippocrates-040,Par. gr. 2146,206v,51775,207v-210v*,Different start,True,NP,0,False,False,https://gallica.bnf.fr/ark:/12148/btv1b107231101/f211.item
+e5796cf3831a9bd4,hippocrates-041,Par. gr. 2146,207v,51775,198v-201v*,Different start,True,NP,0,False,False,https://gallica.bnf.fr/ark:/12148/btv1b107231101/f212.item
+5275b51dc67ec54f,hippocrates-042,Par. gr. 2146,198v,51775,187-198v*,Within range,True,NP,0,False,False,https://gallica.bnf.fr/ark:/12148/btv1b107231101/f203.item
+16933466dce2a9fb,hippocrates-045,Par. gr. 2146,241v,,,No witness,False,NP,0,False,False,https://gallica.bnf.fr/ark:/12148/btv1b107231101/f246.item
+c8ae0660a189510e,hippocrates-046,Par. gr. 2146,307v,51775,210v-211*,Different start,True,NP,0,False,False,https://gallica.bnf.fr/ark:/12148/btv1b107231101/f314.item
+3067067b3ceeea92,hippocrates-047,Par. gr. 2146,210v,51775,201v-206v,Different start,True,NP,0,False,False,https://gallica.bnf.fr/ark:/12148/btv1b107231101/f215.item
+2cd27a1ff287552c,hippocrates-048,Par. gr. 2146,201v,51775,318r-v*,Different start,True,NP,0,False,False,https://gallica.bnf.fr/ark:/12148/btv1b107231101/f206.item
+70375eab61ca3e00,hippocrates-049,Par. gr. 2146,318r,51775,333v-334*,Different start,True,NP,0,False,False,https://gallica.bnf.fr/ark:/12148/btv1b107231101/f324.item
+bf8ffbd42316d021,hippocrates-051,Par. gr. 2146,227v,51775,331-333v*,Different start,True,NP,0,False,False,https://gallica.bnf.fr/ark:/12148/btv1b107231101/f232.item
+6c2515c1b1318801,hippocrates-052,Par. gr. 2146,331r,51775,326-331*,Within range,True,NP,0,False,False,https://gallica.bnf.fr/ark:/12148/btv1b107231101/f337.item
+0e3b9afe5a352462,hippocrates-055,Par. gr. 2146,324v,51775,324v-326*,Same start,True,NP,0,False,False,https://gallica.bnf.fr/ark:/12148/btv1b107231101/f331.item
+40a93fed1422f0aa,hippocrates-059,Par. gr. 2146,318v,51775,318v-321*,Same start,True,NP,0,False,False,https://gallica.bnf.fr/ark:/12148/btv1b107231101/f325.item
+a4c4f820b216e96e,hippocrates-063,Par. gr. 2146,321r,51775,321-324v*,Same start,True,NP,0,False,False,https://gallica.bnf.fr/ark:/12148/btv1b107231101/f327.item
+19406a4787e340a0,hippocrates-064,Par. gr. 2146,334r,51775,334-347*,Same start,True,NP,0,False,False,https://gallica.bnf.fr/ark:/12148/btv1b107231101/f340.item
+1bc05705b776fa4b,hippocrates-065,Par. gr. 2146,345r,51775,334-347*,Within range,True,NP,0,False,False,https://gallica.bnf.fr/ark:/12148/btv1b107231101/f351.item
+46b687c4fc82f6d6,hippocrates-066,Par. gr. 2146,347r,51775,334-347*,Within range,True,NP,0,False,False,https://gallica.bnf.fr/ark:/12148/btv1b107231101/f353.item
+7c57776156d154f9,galenus-104,Par. gr. 2147,39v,51776,039v--64v,Same start,True,NP,0,False,False,http://gallica.bnf.fr/ark:/12148/btv1b10723267m/f45.image.r=grec%202147
+d5b2137311d703f0,galenus-016,Par. gr. 2148,123,51777,123-404v,Same start,True,NP,0,False,False,https://gallica.bnf.fr/ark:/12148/btv1b107230956/f125.image
+247f70c592a4c05e,galenus-069,Par. gr. 2148,67,51777,067-122v*,Same start,True,NP,0,False,False,https://gallica.bnf.fr/ark:/12148/btv1b107230956/f70.image
+b7481998707c8a3b,erotianus-001,Par. gr. 2151,49,51780,049-65*,Same start,True,NP,0,False,False,https://gallica.bnf.fr/ark:/12148/btv1b107225519/f54.image
+412586bb63e7a47a,galenus-041,Par. gr. 2153,13,51782,013-27v,Same start,True,NP,0,False,False,https://gallica.bnf.fr/ark:/12148/btv1b107229115/f17.item
+e7a7fa15757b7d22,galenus-057,Par. gr. 2153,130,51782,130v-169,Different start,True,NP,0,False,False,https://gallica.bnf.fr/ark:/12148/btv1b107229115/f143.item
+5f0f579744684bfd,galenus-059,Par. gr. 2153,188,51782,188-216v,Same start,True,NP,0,False,False,https://gallica.bnf.fr/ark:/12148/btv1b107229115/f202.item
+2243b6f98cf4f2e3,galenus-016,Par. gr. 2154,1,51783,001-252*,Same start,True,NP,0,False,False,https://gallica.bnf.fr/ark:/12148/btv1b10723348m/f7.image
+a5dbb7aee73e381b,galenus-041,Par. gr. 2156,1,51785,001-14v*,Same start,True,NP,0,False,False,https://gallica.bnf.fr/ark:/12148/btv1b110000037/f7.item
+ddc86c95b3abb8e3,galenus-070,Par. gr. 2156,69,51785,069-176v* | 358v-414v*,Same start,True,NP,0,False,False,https://gallica.bnf.fr/ark:/12148/btv1b110000037/f78.item
+17cd3727a43c75b0,galenus-006,Par. gr. 2157,423v,51786,"423v, 424v",Same start,True,NP,0,False,False,https://gallica.bnf.fr/ark:/12148/btv1b10722568v/f432.image
+248a80c8529ecc7b,galenus-037,Par. gr. 2157,369,51786,369-376,Same start,True,NP,0,False,False,https://gallica.bnf.fr/ark:/12148/btv1b10722568v/f377.image
+62910be8863e549e,galenus-038,Par. gr. 2157,376,51786,376-383,Same start,True,NP,0,False,False,https://gallica.bnf.fr/ark:/12148/btv1b10722568v/f384.image
+42a04c0591ddf5b0,galenus-040,Par. gr. 2157,390v,51786,390v-424,Same start,True,NP,0,False,False,https://gallica.bnf.fr/ark:/12148/btv1b10722568v/f399.image
+9d5ad75b2d0e5f26,galenus-061,Par. gr. 2157,425,51786,425-462v,Same start,True,NP,0,False,False,https://gallica.bnf.fr/ark:/12148/btv1b10722568v/f433.image
+52bcd1ca6010daf4,galenus-041,Par. gr. 2158,1,51787,001-14*,Same start,True,NP,0,False,False,https://gallica.bnf.fr/ark:/12148/btv1b10723670d/f5.item
+633b0a5ab9d7435d,galenus-069,Par. gr. 2158,69,51787,069-312*,Same start,True,NP,0,False,False,https://gallica.bnf.fr/ark:/12148/btv1b10723670d/f73.item
+74e1293ccb89bea8,galenus-069,Par. gr. 2159,1,51788,001-237v*,Same start,True,NP,0,False,False,https://gallica.bnf.fr/ark:/12148/btv1b110042092/f3.item
+c48471b3be8529fb,galenus-061,Par. gr. 2160,1,51789,001-220*,Same start,True,NP,0,False,False,https://gallica.bnf.fr/ark:/12148/btv1b11004512g/f3.image
+8cf72bbb4db0c121,galenus-055,Par. gr. 2161,353v,51790,353v-406*,Same start,True,NP,0,False,False,https://gallica.bnf.fr/ark:/12148/btv1b107231855/f378.image
+f6af767bb3289bec,galenus-056,Par. gr. 2161,406,51790,406-460v*,Same start,True,NP,0,False,False,https://gallica.bnf.fr/ark:/12148/btv1b107231855/f432.image
+2575b3caa2d748cb,galenus-057,Par. gr. 2161,460v,51790,460v-521v*,Same start,True,NP,0,False,False,https://gallica.bnf.fr/ark:/12148/btv1b107231855/f489.image
+39c338e6f466ab80,galenus-003,Par. gr. 2164,35,51793,035-37v,Same start,True,NP,0,False,False,http://gallica.bnf.fr/ark:/12148/btv1b107222945/f38.item.r=grec%202164
+ab0270a1d3beb05d,galenus-012,Par. gr. 2164,76v,51793,076v-88*,Same start,True,NP,0,False,False,https://gallica.bnf.fr/ark:/12148/btv1b107222945/f81.image
+07855e3ff4bb5a49,galenus-013,Par. gr. 2164,88,51793,088-91*,Same start,True,NP,0,False,False,https://gallica.bnf.fr/ark:/12148/btv1b107222945/f92.image
+aee218cd023e1263,galenus-017,Par. gr. 2164,91,51793,091-111*,Same start,True,NP,0,False,False,https://gallica.bnf.fr/ark:/12148/btv1b107222945/f95.image
+3bb2d873c9a0da99,galenus-031,Par. gr. 2164,56,51793,056-76v,Same start,True,NP,0,False,False,https://gallica.bnf.fr/ark:/12148/btv1b107222945/f60.image
+fa14c05a515230fa,galenus-032,Par. gr. 2164,37v,51793,037v-40,Same start,True,NP,0,False,False,https://gallica.bnf.fr/ark:/12148/btv1b107222945/f41.image
+8634dce8b4b2fbf2,galenus-034,Par. gr. 2164,111,51793,111-167v,Same start,True,NP,0,False,False,https://gallica.bnf.fr/ark:/12148/btv1b107222945/f115.image
+dcf9fcf74d0575ee,galenus-049,Par. gr. 2164,185,51793,185-191,Same start,True,NP,0,False,False,https://gallica.bnf.fr/ark:/12148/btv1b107222945/f190.item
+40866d099966e208,galenus-070,Par. gr. 2164,259,51793,259-314v*,Same start,True,NP,0,False,False,https://gallica.bnf.fr/ark:/12148/btv1b107222945/f264.item
+b1f855e27dba0e0e,galenus-072,Par. gr. 2164,218,51793,218-259*,Same start,True,NP,0,False,False,https://gallica.bnf.fr/ark:/12148/btv1b107222945/f223.item
+b76c09a082811bf6,galenus-037,Par. gr. 2167,223,51796,223-234,Same start,True,NP,0,False,False,https://gallica.bnf.fr/ark:/12148/btv1b10723344t/f139.item
+7d4dd125e9bf5310,galenus-038,Par. gr. 2167,235v,51796,235v-249*,Same start,True,NP,0,False,False,https://gallica.bnf.fr/ark:/12148/btv1b10723344t/f152.item
+8d97e577e6c8c3b9,galenus-041,Par. gr. 2167,188,51796,188-219,Same start,True,NP,0,False,False,https://gallica.bnf.fr/ark:/12148/btv1b10723344t/f104.item
+a066d29e775aee54,galenus-054,Par. gr. 2167,287,51796,287-303*,Same start,True,NP,0,False,False,https://gallica.bnf.fr/ark:/12148/btv1b10723344t/f204.item
+149f122ec3ac9d38,galenus-055,Par. gr. 2167,303,51796,303-343*,Same start,True,NP,0,False,False,https://gallica.bnf.fr/ark:/12148/btv1b10723344t/f220.item
+9c64ee03298e986e,galenus-056,Par. gr. 2167,343,51796,343-387*,Same start,True,NP,0,False,False,https://gallica.bnf.fr/ark:/12148/btv1b10723344t/f260.item
+b89b5b20ae40b5c3,galenus-057,Par. gr. 2167,387,51796,387-446v*,Same start,True,NP,0,False,False,https://gallica.bnf.fr/ark:/12148/btv1b10723344t/f300.item
+026e381cb256f090,galenus-069,Par. gr. 2167,75,51796,075-187v,Same start,True,NP,0,False,False,https://gallica.bnf.fr/ark:/12148/btv1b10723344t/f35.item
+c4638f8b4d37f734,galenus-079,Par. gr. 2168,2,51797,002-167,Same start,True,NP,0,False,False,https://gallica.bnf.fr/ark:/12148/btv1b10722303c/f5.image
+308d1934331731c9,galenus-006,Par. gr. 2169,82v,51798,082v-83v,Same start,True,NP,0,False,False,https://gallica.bnf.fr/ark:/12148/btv1b10723725z/f88.image
+aa3db4fdd2543c93,galenus-037,Par. gr. 2169,1,51798,001-11v,Same start,True,NP,0,False,False,https://gallica.bnf.fr/ark:/12148/btv1b10723725z/f6.image
+9c262ed242075d5c,galenus-038,Par. gr. 2169,11v,51798,011v-21v,Same start,True,NP,0,False,False,https://gallica.bnf.fr/ark:/12148/btv1b10723725z/f17.image
+967ead009a8e1e9c,galenus-039,Par. gr. 2169,22,51798,022-32v,Same start,True,NP,0,False,False,http://gallica.bnf.fr/ark:/12148/btv1b10723725z/f27
+57d6d5d59e8e54f3,galenus-040,Par. gr. 2169,32v,51798,032v-82,Same start,True,NP,0,False,False,https://gallica.bnf.fr/ark:/12148/btv1b10723725z/f38.image
+555a3c8215804f42,galenus-061,Par. gr. 2169,83v,51798,083v-167v,Same start,True,NP,0,False,False,https://gallica.bnf.fr/ark:/12148/btv1b10723725z/f89.image
+76770674a6e78103,alexander-trallianus-001,Par. gr. 2178,11v,,,No witness,False,NP,0,False,False,https://gallica.bnf.fr/ark:/12148/btv1b107225608/f16.item
+68e464ad416cb401,dioscorides-001,Par. gr. 2182,147v,51811,007-147,Different start,True,NP,0,False,False,https://gallica.bnf.fr/ark:/12148/btv1b10723351w/f155.image
+6fc88ea1ab841670,aetius-amidenus-001,Par. gr. 2196 (libri IX-XII),1,51825,001-286v*,Same start,True,NP,0,False,False,https://gallica.bnf.fr/ark:/12148/btv1b10723697c/f5.image
+475875ce67abf71f,alexander-trallianus-003,Par. gr. 2201,1,51830,001-150*,Same start,True,NP,0,False,False,https://gallica.bnf.fr/ark:/12148/btv1b10723727v/f6.image
+c85e8efd925407a8,galenus-053,Par. gr. 2207,217,51836,217-219v,Same start,True,NP,0,False,False,https://gallica.bnf.fr/ark:/12148/btv1b107237378/f229.item
+9210f2163d37ee18,galenus-086,Par. gr. 2219,124v,51848,124v-140v*,Same start,True,NP,0,False,False,https://gallica.bnf.fr/ark:/12148/btv1b107226507/f128.image
+062b3e3e9988c1ac,meletius-monachus-001,Par. gr. 2225,1,51854,001-50*,Same start,True,NP,0,False,False,https://gallica.bnf.fr/ark:/12148/btv1b10723148v/f5.image
+028a6a105f7727f5,galenus-077,Par. gr. 2228,66,,,No witness,False,NP,0,False,False,https://gallica.bnf.fr/ark:/12148/btv1b107221527/f72.item
+33a771bd2738367a,galenus-083,Par. gr. 2228,66,51857,066-91v*,Same start,True,NP,0,False,False,https://gallica.bnf.fr/ark:/12148/btv1b107221527/f72.image
+753447e18b212a63,severus-iatrosophista-001,Par. gr. 2228,57,51857,057v-59*,Different start,True,NP,0,False,False,https://gallica.bnf.fr/ark:/12148/btv1b107221527/f62.item
+be322f46e31a54a1,galenus-041,Par. gr. 2246,71,51875,071-109v,Same start,True,NP,0,False,False,https://gallica.bnf.fr/ark:/12148/btv1b107229617/f76.item
+608a0d6588f8daaf,galenus-060,Par. gr. 2246,172,51875,172-222v | 223-229,Same start,True,NP,0,False,False,https://gallica.bnf.fr/ark:/12148/btv1b107229617/f177.item
+7476c8d774d74376,galenus-011,Par. gr. 2248,368v,51877,368v-384r,Same start,True,NP,0,False,False,https://gallica.bnf.fr/ark:/12148/btv1b10724082s/f391
+6f8bfc7398273f50,hippocrates-005,Par. gr. 2253,130v,51883,130v-145*,Same start,True,NP,0,False,False,https://gallica.bnf.fr/ark:/12148/btv1b107213946/f140.item
+ece549f799fa447c,hippocrates-022,Par. gr. 2253,1r,,,No witness,False,NP,0,False,False,https://gallica.bnf.fr/ark:/12148/btv1b107213946/f8.item
+231787164b1420c0,hippocrates-025,Par. gr. 2253,93v,51883,093v-100*,Same start,True,NP,0,False,False,https://gallica.bnf.fr/ark:/12148/btv1b107213946/f103.item
+a2cca87cb660221d,galenus-041,Par. gr. 2260,138,51890,138-162*,Same start,True,NP,0,False,False,https://gallica.bnf.fr/ark:/12148/btv1b107223325/f151.image
+5148ca72ddd97b1e,galenus-053,Par. gr. 2260,120v,51890,120v-130v,Same start,True,NP,0,False,False,https://gallica.bnf.fr/ark:/12148/btv1b107223325/f134.item
+4fa08ee8db2acfaf,galenus-062,Par. gr. 2260,386,51890,386-424*,Same start,True,NP,0,False,False,http://gallica.bnf.fr/ark:/12148/btv1b107223325/f442.image
+65bec120b803cbd0,galenus-006,Par. gr. 2265,1,51895,001-76v*,Same start,True,NP,0,False,False,https://gallica.bnf.fr/ark:/12148/btv1b107234480/f5.image
+ac47016c60e694a7,galenus-062,Par. gr. 2265,76v,51895,076v-152v*,Same start,True,NP,0,False,False,http://gallica.bnf.fr/ark:/12148/btv1b107234480/f83.image
+a2a7819bf05dbb78,galenus-077,Par. gr. 2266,1,,,No witness,False,NP,0,False,False,https://gallica.bnf.fr/ark:/12148/btv1b107225877/f5.item
+f5de441041572ca2,galenus-008,Par. gr. 2267,71v,51897,071v-150*,Same start,True,NP,0,False,False,https://gallica.bnf.fr/ark:/12148/btv1b10724059p/f81.image
+a79b8155dcd69012,galenus-041,Par. gr. 2267,1,51897,001-55v*,Same start,True,NP,0,False,False,https://gallica.bnf.fr/ark:/12148/btv1b10724059p/f6.image
+dbe5cb47a5ae3701,galenus-079,Par. gr. 2268,93,51898,001-208v*,Within range,True,NP,0,False,False,https://gallica.bnf.fr/ark:/12148/btv1b10722576c/f99.item
+efe9a7a5af3f2c14,galenus-028,Par. gr. 2270,104v,51900,104v-124*,Same start,True,NP,0,False,False,https://gallica.bnf.fr/ark:/12148/btv1b10721871x/f111.item
+82361627f35be082,galenus-028,Par. gr. 2271,142v,51901,142v-157v*,Same start,True,NP,0,False,False,https://gallica.bnf.fr/ark:/12148/btv1b107226185/f147.image
+b621fa35cb4482f2,galenus-046,Par. gr. 2271,107v,51901,107v-128*,Same start,True,NP,0,False,False,https://gallica.bnf.fr/ark:/12148/btv1b107226185/f112.image
+9cd03be83812bd38,galenus-068,Par. gr. 2271,135,51901,135-142v*,Same start,True,NP,0,False,False,https://gallica.bnf.fr/ark:/12148/btv1b107226185/f139.image
+7c1dfe90ae3571c4,galenus-041,Par. gr. 2272,1,51902,001-41*,Same start,True,NP,0,False,False,https://gallica.bnf.fr/ark:/12148/btv1b107225731/f5.item
+ec650d5eda26ffe4,galenus-060,Par. gr. 2272,101v,51902,101v-148v*,Same start,True,NP,0,False,False,https://gallica.bnf.fr/ark:/12148/btv1b107225731/f107.item
+716bc6c27d72a429,galenus-061,Par. gr. 2274,1,51904,001-653v*,Same start,True,NP,0,False,False,https://gallica.bnf.fr/ark:/12148/btv1b110002695/f3.image
+62272fbcf5d3522e,galenus-041,Par. gr. 2276,147,51906,147-191*,Same start,True,NP,0,False,False,https://gallica.bnf.fr/ark:/12148/btv1b10721866r/f152.image
+f92fb99481d00bc1,galenus-053,Par. gr. 2276,199,51906,199-209v*,Same start,True,NP,0,False,False,https://gallica.bnf.fr/ark:/12148/btv1b10721866r/f208.image
+a7a4abfa88e4d865,galenus-076,Par. gr. 2276,1,51906,001-139*,Same start,True,NP,0,False,False,http://gallica.bnf.fr/ark:/12148/btv1b10721866r/f6
+00ecb57c5c8a5a74,galenus-006,Par. gr. 2277,2,51907,002-34v*,Same start,True,NP,0,False,False,https://gallica.bnf.fr/ark:/12148/btv1b10722815k/f7.image
+45961d33f79b9f5c,galenus-017,Par. gr. 2278,1(2),51908,001-24*,Unclear,True,NP,0,False,False,https://gallica.bnf.fr/ark:/12148/btv1b10722306q/f186.item
+3c72800c6064c119,galenus-079,Par. gr. 2278,1,51908,001-177*,Same start,True,NP,0,False,False,https://gallica.bnf.fr/ark:/12148/btv1b10722306q/f5.item
+041a1472f51d14ef,galenus-067,Par. gr. 2279,1,,,No witness,False,NP,0,False,False,https://gallica.bnf.fr/ark:/12148/btv1b10722657c/f6.image
+d4f04d53aaa67f2f,galenus-061,Par. gr. 2280,1,51910,001-389*,Same start,True,NP,0,False,False,https://gallica.bnf.fr/ark:/12148/btv1b11000280z/f6.image
+a526d105f2339915,galenus-016,Par. gr. 2281,1,51911,001-390*,Same start,True,NP,0,False,False,https://gallica.bnf.fr/ark:/12148/btv1b10723292m/f421.image
+e9abd370b80d5bb5,galenus-039,Par. gr. 2284,1,51914,01-13,Same start,True,NP,0,False,False,http://gallica.bnf.fr/ark:/12148/btv1b107239030/f7
+9eda8c6e8c3822e4,galenus-040,Par. gr. 2284,13v,51914,13v-57v,Same start,True,NP,0,False,False,https://gallica.bnf.fr/ark:/12148/btv1b107239030/f20.image
+1fa2909f428b8e5f,dioscorides-001,Par. gr. 2287,181,51917,001-180v,Different start,True,NP,0,False,False,https://gallica.bnf.fr/ark:/12148/btv1b10724307v/f189.image
+38e1a98e96c69b03,palladius-001,Par. gr. 2295,1,51925,001-122v*,Same start,True,NP,0,False,False,https://gallica.bnf.fr/ark:/12148/btv1b107226630/f5.image
+3d58c08d81f6f2cc,meletius-monachus-001,Par. gr. 2299,1,51929,001-89v*,Same start,True,NP,0,False,False,https://gallica.bnf.fr/ark:/12148/btv1b10722142t/f5.image
+10a94ae8f7826236,meletius-monachus-002,Par. gr. 2299,89v,51929,089v-99v*,Same start,True,NP,0,False,False,https://gallica.bnf.fr/ark:/12148/btv1b10722142t/f96.image
+872e5a0c3c074fab,galenus-111,Par. gr. 2383,27,52015,027-34v,Same start,True,NP,0,False,False,https://gallica.bnf.fr/ark:/12148/btv1b10723866f/f61.image.r=2383%20grec
+e3acef9adc95db4b,erotianus-001,Par. gr. 2615,1,52250,001-9*,Same start,True,NP,0,False,False,https://gallica.bnf.fr/ark:/12148/btv1b107224402/f6.image
+7a4db6adec5dc69c,galenus-058,Par. gr. 3035,209,52680,209-219v*,Same start,True,NP,0,False,False,https://gallica.bnf.fr/ark:/12148/btv1b10723058w/f213.image
+4347df1a30cde014,stephanus-atheniensis-philosophus-003,Par. gr. 447,1,,,No witness,False,NP,0,False,False,https://gallica.bnf.fr/ark:/12148/btv1b11004125q/f3.image
+c32642f4c412ed49,galenus-016,Par. gr. 985,225,50576,225-297*,Same start,True,NP,0,False,False,https://gallica.bnf.fr/ark:/12148/btv1b10724313g/f241.item
+64a258f3b3bb9d39,galenus-041,Par. gr. 985,26,50576,026-71*,Same start,True,NP,0,False,False,https://gallica.bnf.fr/ark:/12148/btv1b10724313g/f35.image
+26a6464640ed7c5d,celsus-001,Par. lat. 7028,13,,,No witness,False,NP,0,False,False,https://gallica.bnf.fr/ark:/12148/btv1b9067090j/f14.item
+c2830e27d4ed5d59,galenus-020,Katharinenkloster gr. 1387,33,,,No witness,False,,,False,False,https://www.loc.gov/resource/amedmonastery.0027938247A-ms/?sp=37
+9c747e00411c8b16,meletius-monachus-001,Ottob. gr. 145,1,,,No witness,False,1r,3,False,False,https://digi.vatlib.it/view/MSS_Ott.gr.145/0007
+ac8fdab4896945a3,galenus-006,Pal. gr. 128,1,65860,001-26v,Same start,False,,,False,False,https://digi.ub.uni-heidelberg.de/diglit/bav_pal_gr_128/0007
+c5abeb10febf4945,galenus-061,Vat. Arch. Cap. S. Pietro H 45,1,64548,001-310v,Same start,True,1r,3,False,False,https://digi.vatlib.it/view/MSS_Arch.Cap.S.Pietro.H.45/0007
+2bff13754dd12e97,galenus-060,Vat. Barb. gr. 221,1,64767,"001-42v | 047-v, 049-54v",Same start,True,1r,2,False,False,https://digi.vatlib.it/view/MSS_Barb.gr.221/0007
+418eaa41e311da61,galenus-006,Vat. Barb. gr. 5,105,64553,105-236,Same start,True,105,0,False,False,https://digi.vatlib.it/view/MSS_Barb.gr.5/0109
+4e22510beef05637,galenus-031,Vat. Barb. gr. 5,248,64553,248,Same start,True,248,0,False,False,https://digi.vatlib.it/view/MSS_Barb.gr.5/0252
+39bb10120dae9a9f,galenus-079,Vat. Barb. gr. 5,1,64553,001--83 | p. 1--294*,Same start,True,1,0,False,False,https://digi.vatlib.it/view/MSS_Barb.gr.5/0005
+3a4fded72d122bb2,galenus-087,Vat. Barb. gr. 5,248,,,No witness,False,248,0,False,False,https://digi.vatlib.it/view/MSS_Barb.gr.5/0252
+1216a342bae47ea6,galenus-011,Vat. Barb. gr. 80,1,64628,001-42,Same start,True,1r,2,False,False,https://digi.vatlib.it/view/MSS_Barb.gr.80/0009
+743f69ebacf9e147,rufus-ephesius-003,Vat. Gr. 38,187v,66669,187v-188,Same start,True,197,0,False,False,https://digi.vatlib.it/view/MSS_Vat.gr.38/0197
+819a8a767b809f9c,alexander-trallianus-003,Vat. Ottob. gr. 89,1,,,No witness,False,1r,3,False,False,https://digi.vatlib.it/view/MSS_Ott.gr.89/0007
+f9113f2b2dc9be7a,galenus-079,Vat. Pal. gr. 128,26v,65860,026v-42v,Same start,False,,,False,False,https://digi.ub.uni-heidelberg.de/diglit/bav_pal_gr_128/0058
+7041bc783fcce2bc,galenus-059,Vat. Pal. gr. 157,110,65889,110-193v*,Same start,False,,,False,False,https://digi.ub.uni-heidelberg.de/diglit/bav_pal_gr_157/0225
+78bd356f2515f569,galenus-060,Vat. Pal. gr. 157,193v,65889,193v-252*,Same start,False,,,False,False,https://digi.ub.uni-heidelberg.de/diglit/bav_pal_gr_157/0392
+1c74e44925a6533c,galenus-077,Vat. Pal. gr. 157,2,,,No witness,False,,,False,False,https://digi.ub.uni-heidelberg.de/diglit/bav_pal_gr_157/0009
+c8cfdd13b402bdfa,galenus-041,Vat. Pal. gr. 199,11,65931,011-14v*,Same start,False,,,False,False,https://digi.ub.uni-heidelberg.de/diglit/bav_pal_gr_199/0027
+0a220bb235ed8a75,galenus-069,Vat. Pal. gr. 199,3rv,65931,003r-v*,Same start,False,,,False,False,https://digi.ub.uni-heidelberg.de/diglit/bav_pal_gr_199/0011
+a571574ba9b207ac,galenus-059,Vat. Pal. gr. 295,177,66027,177-187*,Same start,False,,,False,False,https://digi.ub.uni-heidelberg.de/diglit/bav_pal_gr_295/0341
+92d3d6f239ea27c2,galenus-004,Vat. Pal. gr. 297,50,66029,050-109*,Same start,False,,,False,False,https://digi.ub.uni-heidelberg.de/diglit/bav_pal_gr_297/0107
+b3aba9106bb82d74,galenus-069,Vat. Pal. gr. 31,40,65764,040-74v* | 075-185v,Same start,False,,,False,False,https://digi.ub.uni-heidelberg.de/diglit/bav_pal_gr_31/0029
+3e247a5f2d4881e6,galenus-079,Vat. Pal. gr. 385,1,66117,001-72,Same start,False,,,False,False,https://digi.ub.uni-heidelberg.de/diglit/bav_pal_gr_385/0009
+8be9ded2b26c6def,galenus-053,Vat. Pal. gr. 400,48,66132,048-60v,Same start,False,,,False,False,https://digi.ub.uni-heidelberg.de/diglit/bav_pal_gr_400/0105
+2229a85b5899d4ce,galenus-041,Vat. Pal. gr. 54,308,65787,308-341*,Same start,False,,,False,False,https://digi.ub.uni-heidelberg.de/diglit/bav_pal_gr_54/0629
+0255d0a3a051bf7d,galenus-062,Vat. Pal. gr. 54,1,,,No witness,False,,,False,False,https://digi.ub.uni-heidelberg.de/diglit/bav_pal_gr_54/0009
+2be3fe85326c1741,galenus-070,Vat. Pal. gr. 54,103v,65787,103v-308*,Same start,False,,,False,False,https://digi.ub.uni-heidelberg.de/diglit/bav_pal_gr_54/0213
+2a8667465662df6e,dioscorides-002,Vat. Pal. gr. 77,103,65810,103-107,Same start,False,,,False,False,https://digi.ub.uni-heidelberg.de/diglit/bav_pal_gr_77/0211
+7830bcf7f36380a0,dioscorides-003,Vat. Pal. gr. 77,107,65810,107-112,Same start,False,,,False,False,https://digi.ub.uni-heidelberg.de/diglit/bav_pal_gr_77/0219/image
+d9a55e4007e2193c,galenus-054,Vat. gr. 1064,1,67695,001-84*,Same start,True,1r.[02.fn.0000],4,False,False,https://digi.vatlib.it/view/MSS_Vat.gr.1064.pt.1/0009
+b854c71de3dae2d1,galenus-069,Vat. gr. 1066,168,67697,168-175,Same start,True,173,0,False,False,https://digi.vatlib.it/view/MSS_Vat.gr.1066/0173
+6219ae64379c3407,galenus-023,Vat. gr. 1700,27v,68329,027v-28v,Same start,True,35,0,False,False,https://digi.vatlib.it/view/MSS_Vat.gr.1700/0035
+b564364e1d1c63d5,erotianus-001,Vat. gr. 1878,271,68507,271-316,Same start,True,273,0,False,False,https://digi.vatlib.it/view/MSS_Vat.gr.1878/0273
+2bcfbfcf91b31862,hippocrates-003,Vat. gr. 276,9v,66907,009v-14v,Same start,True,20,0,False,False,https://digi.vatlib.it/view/MSS_Vat.gr.276/0020
+ecae50c9ecf05528,hippocrates-004,Vat. gr. 276,14v,,,No witness,False,30,0,False,False,https://digi.vatlib.it/view/MSS_Vat.gr.276/0030
+4c15687fdac3945b,hippocrates-005,Vat. gr. 276,67v,66907,067v-106v,Same start,True,136,0,False,False,https://digi.vatlib.it/view/MSS_Vat.gr.276/0136
+f10f96ec3b1ad0e5,hippocrates-006,Vat. gr. 276,77v,66907,067v-106v,Within range,True,156,0,False,False,https://digi.vatlib.it/view/MSS_Vat.gr.276/0156
+4e2963f8738b7bb1,hippocrates-008,Vat. gr. 276,26r,66907,026-27v,Same start,True,53,0,False,False,https://digi.vatlib.it/view/MSS_Vat.gr.276/0053
+fe48d00d66c2e363,hippocrates-009,Vat. gr. 276,27v,66907,027v-37v,Same start,True,56,0,False,False,https://digi.vatlib.it/view/MSS_Vat.gr.276/0056
+fc38e60ed78d0af9,hippocrates-010,Vat. gr. 276,37v,66907,037v-57,Same start,True,76,0,False,False,https://digi.vatlib.it/view/MSS_Vat.gr.276/0076
+f488d86589c4f489,hippocrates-012,Vat. gr. 276,1v,66907,001v-9v,Same start,True,4,0,False,False,https://digi.vatlib.it/view/MSS_Vat.gr.276/0004
+fa75cfe435fa0b62,hippocrates-013,Vat. gr. 276,1r,66907,001r-v,Same start,True,3,0,False,False,https://digi.vatlib.it/view/MSS_Vat.gr.276/0003
+75fc006ac97f69cc,hippocrates-014,Vat. gr. 276,1v,66907,001v,Same start,True,4,0,False,False,https://digi.vatlib.it/view/MSS_Vat.gr.276/0004
+ed98235de1e6ccbf,hippocrates-015,Vat. gr. 276,73r,66907,067v-106v,Within range,True,147,0,False,False,https://digi.vatlib.it/view/MSS_Vat.gr.276/0147
+68ad54dec078feb4,hippocrates-016,Vat. gr. 276,84r,66907,067v-106v,Within range,True,168,0,False,False,https://digi.vatlib.it/view/MSS_Vat.gr.276/0168
+3d0e0fa26f3e2d4b,hippocrates-017,Vat. gr. 276,88v,66907,067v-106v,Within range,True,177,0,False,False,https://digi.vatlib.it/view/MSS_Vat.gr.276/0177
+98afce7e8f0371fd,hippocrates-018,Vat. gr. 276,92v,66907,067v-106v,Within range,True,187,0,False,False,https://digi.vatlib.it/view/MSS_Vat.gr.276/0187
+8cd6b9dd5e2db2fa,hippocrates-019,Vat. gr. 276,97v,66907,067v-106v,Within range,True,197,0,False,False,https://digi.vatlib.it/view/MSS_Vat.gr.276/0197
+90a6ac14072d1387,hippocrates-029,Vat. gr. 276,134r,66907,134-141v,Same start,True,270,0,False,False,https://digi.vatlib.it/view/MSS_Vat.gr.276/0270
+5c9930f3870c9766,hippocrates-038,Vat. gr. 276,124v,66907,124v-133v,Same start,True,251,0,False,False,https://digi.vatlib.it/view/MSS_Vat.gr.276/0251
+e844cb9ad79f2961,hippocrates-041,Vat. gr. 276,122v,66907,117v-119,Different start,True,247,0,False,False,https://digi.vatlib.it/view/MSS_Vat.gr.276/0247
+ff683f80715dfe8f,hippocrates-042,Vat. gr. 276,117v,66907,111-117,Different start,True,237,0,False,False,https://digi.vatlib.it/view/MSS_Vat.gr.276/0237
+1c9327c87b4d4802,hippocrates-043,Vat. gr. 276,111r,,,No witness,False,225,0,False,False,https://digi.vatlib.it/view/MSS_Vat.gr.276/0225
+62332acccff0f0ad,hippocrates-045,Vat. gr. 276,141v,66907,178v-184v,Different start,True,285,0,False,False,https://digi.vatlib.it/view/MSS_Vat.gr.276/0285
+c681b8d0b7793630,hippocrates-046,Vat. gr. 276,178v,66907,124r-v,Different start,True,359,0,False,False,https://digi.vatlib.it/view/MSS_Vat.gr.276/0359
+3eba63bd4386787f,hippocrates-048,Vat. gr. 276,119r,66907,187v-188,Different start,True,240,0,False,False,https://digi.vatlib.it/view/MSS_Vat.gr.276/0240
+f13f0be7d607992d,hippocrates-048,Vat. gr. 276,184v,66907,187v-188,Different start,True,371,0,False,False,https://digi.vatlib.it/view/MSS_Vat.gr.276/0371
+041cf706d2ccf2a5,hippocrates-049,Vat. gr. 276,187v,66907,196v-197,Different start,True,377,0,False,False,https://digi.vatlib.it/view/MSS_Vat.gr.276/0377
+b01dd47077f6cfb5,hippocrates-050,Vat. gr. 276,196v,66907,133v-134,Different start,True,395,0,False,False,https://digi.vatlib.it/view/MSS_Vat.gr.276/0395
+56ee115ff57e8737,hippocrates-051,Vat. gr. 276,133v,66907,195-196v,Different start,True,269,0,False,False,https://digi.vatlib.it/view/MSS_Vat.gr.276/0269
+25d7c0dbe7d31785,hippocrates-052,Vat. gr. 276,195r,66907,192-195,Within range,True,392,0,False,False,https://digi.vatlib.it/view/MSS_Vat.gr.276/0392
+2607b172ada709e0,hippocrates-053,Vat. gr. 276,192r,,,No witness,False,386,0,False,False,https://digi.vatlib.it/view/MSS_Vat.gr.276/0386
+87a8c2a601d1421b,hippocrates-055,Vat. gr. 276,191r,66907,191-192,Same start,True,384,0,False,False,https://digi.vatlib.it/view/MSS_Vat.gr.276/0384
+86d3b9b0b152144d,hippocrates-059,Vat. gr. 276,188r,66907,188-189v,Same start,True,378,0,False,False,https://digi.vatlib.it/view/MSS_Vat.gr.276/0378
+2541a8d39fc1aa02,hippocrates-062,Vat. gr. 276,189v,66907,189v-191,Same start,True,381,0,False,False,https://digi.vatlib.it/view/MSS_Vat.gr.276/0381
+2aeb1c258e956d8a,hippocrates-064,Vat. gr. 276,196v,66907,197-205,Different start,True,395,0,False,False,https://digi.vatlib.it/view/MSS_Vat.gr.276/0395
+7481127d66a59c68,hippocrates-065,Vat. gr. 276,203v,66907,197-205,Within range,True,409,0,False,False,https://digi.vatlib.it/view/MSS_Vat.gr.276/0409
+b0c6b1734d5f91f3,hippocrates-066,Vat. gr. 276,205v,66907,197-205,Different start,True,413,0,False,False,https://digi.vatlib.it/view/MSS_Vat.gr.276/0413
+9204283c3d08f406,hippocrates-067,Vat. gr. 276,205v,66907,197-205,Different start,True,413,0,False,False,https://digi.vatlib.it/view/MSS_Vat.gr.276/0413
+66f4b10d5e51d81a,hippocrates-068,Vat. gr. 276,205v,66907,205-207,Within range,True,413,0,False,False,https://digi.vatlib.it/view/MSS_Vat.gr.276/0413
+f73c42fd308c8549,erotianus-001,Vat. gr. 277,2,66908,002-10,Same start,True,4,0,False,False,https://digi.vatlib.it/view/MSS_Vat.gr.277/0004
+6aee9ab08592bc87,galenus-089,Vat. gr. 278,3,66909,003-24v*,Same start,True,5,0,False,False,https://digi.vatlib.it/view/MSS_Vat.gr.278/0005
+c4c581313a8ce154,galenus-059,Vat. gr. 279,307,66910,307-310v*,Same start,True,312,0,False,False,https://digi.vatlib.it/view/MSS_Vat.gr.279/0312
+55727125143b60c7,galenus-070,Vat. gr. 279,277,66910,277-280*,Same start,True,284,0,False,False,https://digi.vatlib.it/view/MSS_Vat.gr.279/0284
+64f35c66cc4ba0c3,galenus-079,Vat. gr. 279,54,66910,054--189v,Same start,True,60,0,False,False,https://digi.vatlib.it/view/MSS_Vat.gr.279/0060
+23dbb2118512e6ca,stephanus-atheniensis-philosophus-002,Vat. gr. 279,292,66910,292--306,Same start,True,297,0,False,False,https://digi.vatlib.it/view/MSS_Vat.gr.279/0297
+fa22b80ee0b895fc,galenus-059,Vat. gr. 280,162,66911,162*,Same start,True,167,0,False,False,https://digi.vatlib.it/view/MSS_Vat.gr.280/0167
+c7fd8117e41c489b,galenus-079,Vat. gr. 280,1,66911,001-154,Same start,True,2,0,False,False,https://digi.vatlib.it/view/MSS_Vat.gr.280/0002
+3f301f7850a7da56,meletius-monachus-001,Vat. gr. 280,212,66911,212-220*,Same start,True,220,0,False,False,https://digi.vatlib.it/view/MSS_Vat.gr.280/0220
+a7aa033804d132bd,galenus-008,Vat. gr. 282,15,66913,015-46*,Same start,True,18,0,False,False,https://digi.vatlib.it/view/MSS_Vat.gr.282/0018
+2c9a25c189ec1df4,galenus-009,Vat. gr. 282,50,66913,050-86v*,Same start,True,53,0,False,False,https://digi.vatlib.it/view/MSS_Vat.gr.282/0053
+0bc1bdee3d71d1ea,galenus-050,Vat. gr. 282,201,66913,046v-50,Different start,True,210,0,False,False,https://digi.vatlib.it/view/MSS_Vat.gr.282/0210
+a4a5f90166249693,galenus-059,Vat. gr. 282,87,66913,087-120v*,Same start,True,90,0,False,False,https://digi.vatlib.it/view/MSS_Vat.gr.282/0090
+71853381b1fec056,galenus-060,Vat. gr. 282,121,66913,121-145*,Same start,True,127,0,False,False,https://digi.vatlib.it/view/MSS_Vat.gr.282/0127
+2eabe23338aafe69,galenus-066,Vat. gr. 283,2,66914,002,Same start,True,6,0,False,False,https://digi.vatlib.it/view/MSS_Vat.gr.283/0006
+0685d9f00eb94cb9,palladius-002,Vat. gr. 283,16v,66914,016v-19v,Same start,True,20,0,False,False,https://digi.vatlib.it/view/MSS_Vat.gr.283/0020
+62d65d0f294cbe6b,galenus-006,Vat. gr. 285,12,66916,012-48v*,Same start,True,14,0,False,False,https://digi.vatlib.it/view/MSS_Vat.gr.285/0014
+8a219c342b50a7a0,galenus-028,Vat. gr. 285,139,66916,139-150*,Same start,True,141,0,False,False,https://digi.vatlib.it/view/MSS_Vat.gr.285/0141
+be7809659a55b35a,galenus-041,Vat. gr. 285,153,66916,153-195v*,Same start,True,154,0,False,False,https://digi.vatlib.it/view/MSS_Vat.gr.285/0154
+4f6198fff786ac10,galenus-042,Vat. gr. 285,81,66916,081-91v*,Same start,True,83,0,False,False,https://digi.vatlib.it/view/MSS_Vat.gr.285/0083
+d232cc3c95f9ad13,galenus-046,Vat. gr. 285,110,66916,110-126v*,Same start,True,112,0,False,False,https://digi.vatlib.it/view/MSS_Vat.gr.285/0112
+0490823b09870e62,galenus-068,Vat. gr. 285,133,66916,133-138v*,Same start,True,135,0,False,False,https://digi.vatlib.it/view/MSS_Vat.gr.285/0135
+6d0a703ae80a2fbb,galenus-061,Vat. gr. 292,127rv,66923,127r-v*,Same start,True,138,0,False,False,https://digi.vatlib.it/view/MSS_Vat.gr.292/0138
+eb7408fcf2c74759,meletius-monachus-001,Vat. gr. 292,128,66923,128-179*,Same start,True,128,0,False,False,https://digi.vatlib.it/view/MSS_Vat.gr.292/0128
+17a11b10909f1bdc,galenus-034,Vat. lat. 5763,30rv,69313,30r-v,Same start,True,30r,2,False,False,https://digi.vatlib.it/view/MSS_Vat.lat.5763/0119
+edc87c220391cb25,celsus-001,Vat. lat. 5951,1,,,No witness,False,1r,3,False,False,https://digi.vatlib.it/view/MSS_Vat.lat.5951/0009
+774188cd6837a7ad,hippocrates-001,Marc. gr. 269,16v,69740,016v-23v,Same start,False,,,False,False,http://www.internetculturale.it/jmms/iccuviewer/iccu.jsp?id=oai:193.206.197.121:18:VE0049:CSTOR.240.9919&teca=marciana&viewType=onepage&mediaType=image&objectIndex=42
+1271c00722a985c3,hippocrates-003,Marc. gr. 269,228r,69740,228-236v,Same start,False,,,False,False,http://www.internetculturale.it/jmms/iccuviewer/iccu.jsp?id=oai:193.206.197.121:18:VE0049:CSTOR.240.9919&teca=marciana&viewType=onepage&mediaType=image&objectIndex=467
+19d916f3e6be52cb,hippocrates-004,Marc. gr. 269,237r,69740,237-256v,Same start,False,,,False,False,http://www.internetculturale.it/jmms/iccuviewer/iccu.jsp?id=oai:193.206.197.121:18:VE0049:CSTOR.240.9919&teca=marciana&viewType=onepage&mediaType=image&objectIndex=485
+2559a979d0e64e52,hippocrates-008,Marc. gr. 269,293v,69740,293bisv-297,Unclear,False,,,False,False,http://www.internetculturale.it/jmms/iccuviewer/iccu.jsp?id=oai:193.206.197.121:18:VE0049:CSTOR.240.9919&teca=marciana&viewType=onepage&mediaType=image&objectIndex=598
+3ab2630ceb0c27dc,hippocrates-009,Marc. gr. 269,275v,69740,275v-293bisv,Same start,False,,,False,False,http://www.internetculturale.it/jmms/iccuviewer/iccu.jsp?id=oai:193.206.197.121:18:VE0049:CSTOR.240.9919&teca=marciana&viewType=onepage&mediaType=image&objectIndex=562
+a05a32bc433c5568,hippocrates-010,Marc. gr. 269,47r,69740,"044, 47-74",Different start,False,,,False,False,http://www.internetculturale.it/jmms/iccuviewer/iccu.jsp?id=oai:193.206.197.121:18:VE0049:CSTOR.240.9919&teca=marciana&viewType=onepage&mediaType=image&objectIndex=103
+4c2e3157d142159b,hippocrates-011,Marc. gr. 269,261v,69740,261v-270,Same start,False,,,False,False,http://www.internetculturale.it/jmms/iccuviewer/iccu.jsp?id=oai:193.206.197.121:18:VE0049:CSTOR.240.9919&teca=marciana&viewType=onepage&mediaType=image&objectIndex=534
+4b8225b53ca779c6,hippocrates-012,Marc. gr. 269,215r,69740,215-228,Same start,False,,,False,False,http://www.internetculturale.it/jmms/iccuviewer/iccu.jsp?id=oai:193.206.197.121:18:VE0049:CSTOR.240.9919&teca=marciana&viewType=onepage&mediaType=image&objectIndex=441
+acd7bd944ecccf21,hippocrates-013,Marc. gr. 269,12r,69740,012,Same start,False,,,False,False,http://www.internetculturale.it/jmms/iccuviewer/iccu.jsp?id=oai:193.206.197.121:18:VE0049:CSTOR.240.9919&teca=marciana&viewType=onepage&mediaType=image&objectIndex=33
+594acca8cdd4070c,hippocrates-014,Marc. gr. 269,12r,69740,012r-v,Same start,False,,,False,False,http://www.internetculturale.it/jmms/iccuviewer/iccu.jsp?id=oai:193.206.197.121:18:VE0049:CSTOR.240.9919&teca=marciana&viewType=onepage&mediaType=image&objectIndex=33
+98e0c1b50ab294e5,hippocrates-017,Marc. gr. 269,409r,69740,409-445,Same start,False,,,False,False,http://www.internetculturale.it/jmms/iccuviewer/iccu.jsp?id=oai:193.206.197.121:18:VE0049:CSTOR.240.9919&teca=marciana&viewType=onepage&mediaType=image&objectIndex=829
+1c22d0ad04c06029,hippocrates-018,Marc. gr. 269,416v,69740,409-445,Within range,False,,,False,False,http://www.internetculturale.it/jmms/iccuviewer/iccu.jsp?id=oai:193.206.197.121:18:VE0049:CSTOR.240.9919&teca=marciana&viewType=onepage&mediaType=image&objectIndex=844
+a351f07aa27f7b3c,hippocrates-019,Marc. gr. 269,426r,69740,409-445,Within range,False,,,False,False,http://www.internetculturale.it/jmms/iccuviewer/iccu.jsp?id=oai:193.206.197.121:18:VE0049:CSTOR.240.9919&teca=marciana&viewType=onepage&mediaType=image&objectIndex=863
+96c36b4c8f481583,hippocrates-023,Marc. gr. 269,12v,69740,012-16,Within range,False,,,False,False,http://www.internetculturale.it/jmms/iccuviewer/iccu.jsp?id=oai:193.206.197.121:18:VE0049:CSTOR.240.9919&teca=marciana&viewType=onepage&mediaType=image&objectIndex=34
+4c8d3a1cc2d28e2a,hippocrates-025,Marc. gr. 269,257r,69740,257-261v,Same start,False,,,False,False,http://www.internetculturale.it/jmms/iccuviewer/iccu.jsp?id=oai:193.206.197.121:18:VE0049:CSTOR.240.9919&teca=marciana&viewType=onepage&mediaType=image&objectIndex=525
+b12bd516fea6d0c5,hippocrates-027,Marc. gr. 269,91r,69740,091-142v,Same start,False,,,False,False,http://www.internetculturale.it/jmms/iccuviewer/iccu.jsp?id=oai:193.206.197.121:18:VE0049:CSTOR.240.9919&teca=marciana&viewType=onepage&mediaType=image&objectIndex=193
+c61ecbaada3a5f1a,hippocrates-028,Marc. gr. 269,142v,69740,142v-154,Same start,False,,,False,False,http://www.internetculturale.it/jmms/iccuviewer/iccu.jsp?id=oai:193.206.197.121:18:VE0049:CSTOR.240.9919&teca=marciana&viewType=onepage&mediaType=image&objectIndex=296
+bd26e8706704377c,hippocrates-030,Marc. gr. 269,84v,69740,084v-91,Same start,False,,,False,False,http://www.internetculturale.it/jmms/iccuviewer/iccu.jsp?id=oai:193.206.197.121:18:VE0049:CSTOR.240.9919&teca=marciana&viewType=onepage&mediaType=image&objectIndex=180
+a6c45b49569545f8,hippocrates-031,Marc. gr. 269,79v,69740,079v-84v,Same start,False,,,False,False,http://www.internetculturale.it/jmms/iccuviewer/iccu.jsp?id=oai:193.206.197.121:18:VE0049:CSTOR.240.9919&teca=marciana&viewType=onepage&mediaType=image&objectIndex=170
+1886ca7c29f9aca4,hippocrates-035,Marc. gr. 269,102r,69740,091-142v,Within range,False,,,False,False,http://www.internetculturale.it/jmms/iccuviewer/iccu.jsp?id=oai:193.206.197.121:18:VE0049:CSTOR.240.9919&teca=marciana&viewType=onepage&mediaType=image&objectIndex=215
+7545ef9e9e3dcdd9,hippocrates-037,Marc. gr. 269,154r,69740,154-179,Same start,False,,,False,False,http://www.internetculturale.it/jmms/iccuviewer/iccu.jsp?id=oai:193.206.197.121:18:VE0049:CSTOR.240.9919&teca=marciana&viewType=onepage&mediaType=image&objectIndex=319
+762117f31e31a30a,hippocrates-038,Marc. gr. 269,390r,69740,390-408v,Same start,False,,,False,False,http://www.internetculturale.it/jmms/iccuviewer/iccu.jsp?id=oai:193.206.197.121:18:VE0049:CSTOR.240.9919&teca=marciana&viewType=onepage&mediaType=image&objectIndex=791
+e1978ae42eafad59,hippocrates-039,Marc. gr. 269,385r,69740,385-387v,Same start,False,,,False,False,http://www.internetculturale.it/jmms/iccuviewer/iccu.jsp?id=oai:193.206.197.121:18:VE0049:CSTOR.240.9919&teca=marciana&viewType=onepage&mediaType=image&objectIndex=781
+9a3c8d7eb4d98e6d,hippocrates-041,Marc. gr. 269,388r,69740,035v-37v,Different start,False,,,False,False,http://www.internetculturale.it/jmms/iccuviewer/iccu.jsp?id=oai:193.206.197.121:18:VE0049:CSTOR.240.9919&teca=marciana&viewType=onepage&mediaType=image&objectIndex=787
+fc14c7e3afc3d262,hippocrates-042,Marc. gr. 269,35v,69740,"038-43v, 45-47",Different start,False,,,False,False,http://www.internetculturale.it/jmms/iccuviewer/iccu.jsp?id=oai:193.206.197.121:18:VE0049:CSTOR.240.9919&teca=marciana&viewType=onepage&mediaType=image&objectIndex=80
+9598e33d1cb2d878,hippocrates-043,Marc. gr. 269,38r,69740,091-142v,Different start,False,,,False,False,http://www.internetculturale.it/jmms/iccuviewer/iccu.jsp?id=oai:193.206.197.121:18:VE0049:CSTOR.240.9919&teca=marciana&viewType=onepage&mediaType=image&objectIndex=85
+3496ce3af2fd1205,hippocrates-045,Marc. gr. 269,298r,69740,368v-379,Different start,False,,,False,False,http://www.internetculturale.it/jmms/iccuviewer/iccu.jsp?id=oai:193.206.197.121:18:VE0049:CSTOR.240.9919&teca=marciana&viewType=onepage&mediaType=image&objectIndex=609
+47ae687f6f3f3743,hippocrates-046,Marc. gr. 269,368v,69740,389-390,Different start,False,,,False,False,http://www.internetculturale.it/jmms/iccuviewer/iccu.jsp?id=oai:193.206.197.121:18:VE0049:CSTOR.240.9919&teca=marciana&viewType=onepage&mediaType=image&objectIndex=748
+e8f092704f590717,hippocrates-048,Marc. gr. 269,379v,69740,297-298,Different start,False,,,False,False,http://www.internetculturale.it/jmms/iccuviewer/iccu.jsp?id=oai:193.206.197.121:18:VE0049:CSTOR.240.9919&teca=marciana&viewType=onepage&mediaType=image&objectIndex=770
+cf03c86919f72721,hippocrates-049,Marc. gr. 269,297r,,,No witness,False,,,False,False,http://www.internetculturale.it/jmms/iccuviewer/iccu.jsp?id=oai:193.206.197.121:18:VE0049:CSTOR.240.9919&teca=marciana&viewType=onepage&mediaType=image&objectIndex=607
+528aea5e734c257a,hippocrates-056,Marc. gr. 269,77v,69740,077v-79v,Same start,False,,,False,False,http://www.internetculturale.it/jmms/iccuviewer/iccu.jsp?id=oai:193.206.197.121:18:VE0049:CSTOR.240.9919&teca=marciana&viewType=onepage&mediaType=image&objectIndex=166
+b1c9d857cc4ab7e9,hippocrates-057,Marc. gr. 269,211v,69740,211v-212v,Same start,False,,,False,False,http://www.internetculturale.it/jmms/iccuviewer/iccu.jsp?id=oai:193.206.197.121:18:VE0049:CSTOR.240.9919&teca=marciana&viewType=onepage&mediaType=image&objectIndex=434
+e03f1e47d30122b4,hippocrates-058,Marc. gr. 269,270r,69740,270-275v,Same start,False,,,False,False,http://www.internetculturale.it/jmms/iccuviewer/iccu.jsp?id=oai:193.206.197.121:18:VE0049:CSTOR.240.9919&teca=marciana&viewType=onepage&mediaType=image&objectIndex=551
+446334ce40831978,hippocrates-060,Marc. gr. 269,26r,69740,026-28,Same start,False,,,False,False,http://www.internetculturale.it/jmms/iccuviewer/iccu.jsp?id=oai:193.206.197.121:18:VE0049:CSTOR.240.9919&teca=marciana&viewType=onepage&mediaType=image&objectIndex=61
+1226dbdc8dfda631,hippocrates-061,Marc. gr. 269,24r,69740,024-26,Same start,False,,,False,False,http://www.internetculturale.it/jmms/iccuviewer/iccu.jsp?id=oai:193.206.197.121:18:VE0049:CSTOR.240.9919&teca=marciana&viewType=onepage&mediaType=image&objectIndex=57
+60d4545bf4f573bf,hippocrates-063,Marc. gr. 269,212v,69740,212v-214v,Same start,False,,,False,False,http://www.internetculturale.it/jmms/iccuviewer/iccu.jsp?id=oai:193.206.197.121:18:VE0049:CSTOR.240.9919&teca=marciana&viewType=onepage&mediaType=image&objectIndex=436
+8b39c2935be3cb0b,hippocrates-064,Marc. gr. 269,446r,69740,446-460 | 460r-v,Same start,False,,,False,False,http://www.internetculturale.it/jmms/iccuviewer/iccu.jsp?id=oai:193.206.197.121:18:VE0049:CSTOR.240.9919&teca=marciana&viewType=onepage&mediaType=image&objectIndex=903
+e482f966990cd7dc,hippocrates-065,Marc. gr. 269,458r,69740,446-460 | 460r-v,Within range,False,,,False,False,http://www.internetculturale.it/jmms/iccuviewer/iccu.jsp?id=oai:193.206.197.121:18:VE0049:CSTOR.240.9919&teca=marciana&viewType=onepage&mediaType=image&objectIndex=927
+bff71fc4c5a41230,hippocrates-066,Marc. gr. 269,460r,69740,446-460 | 460r-v,Same start,False,,,False,False,http://www.internetculturale.it/jmms/iccuviewer/iccu.jsp?id=oai:193.206.197.121:18:VE0049:CSTOR.240.9919&teca=marciana&viewType=onepage&mediaType=image&objectIndex=931
+5da8d6eeaf1a141d,hippocrates-067,Marc. gr. 269,460v,69740,446-460 | 460r-v,Different start,False,,,False,False,http://www.internetculturale.it/jmms/iccuviewer/iccu.jsp?id=oai:193.206.197.121:18:VE0049:CSTOR.240.9919&teca=marciana&viewType=onepage&mediaType=image&objectIndex=932
+9d5ba1bd07175020,hippocrates-068,Marc. gr. 269,461r,69740,461r-v,Same start,False,,,False,False,http://www.internetculturale.it/jmms/iccuviewer/iccu.jsp?id=oai:193.206.197.121:18:VE0049:CSTOR.240.9919&teca=marciana&viewType=onepage&mediaType=image&objectIndex=933
+078cbe5a63dece4c,cassius-felix-001,Marc. gr. Z. 257 (=622),49v,69728,049v-56v,Same start,False,,,False,False,http://www.internetculturale.it/jmms/iccuviewer/iccu.jsp?id=oai:193.206.197.121:18:VE0049:CSTOR.240.9902&teca=marciana&viewType=onepage&mediaType=image&objectIndex=108
+9c58b9c48d3fcc8d,galenus-062,Boz. Cim. 155,619,,,No witness,False,,,False,False,http://polona.pl/item/8638897/636/
+8f6c3d0948e4a227,galenus-053,Gud. gr. 11,1,72055,001-10,Same start,False,,,False,False,http://diglib.hab.de/mss/11-gud-graec/start.htm?image=00007
+e04d750201c51d0a,galenus-054,Gud. gr. 11,12,72055,012-21v,Same start,False,,,False,False,http://diglib.hab.de/mss/11-gud-graec/start.htm?image=00029
+29659f9c9445c440,caelius-aurelianus-002,Lauresh. fragm. CL a+b,129r,,,No witness,False,,,False,False,https://bibliotheca-laureshamensis-digital.de/view/rsbzw_fragmCLab/0001/image
+fc5a721245d711d8,dioscorides-002,Par. gr. 2183,147,51812,147-155,Same start,True,147r,1,False,True,https://gallica.bnf.fr/ark:/12148/btv1b10521259v/f319.item

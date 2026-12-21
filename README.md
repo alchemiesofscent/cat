@@ -99,3 +99,7 @@ the cited start leaf, without independently identifying the text on it.
 Unchecked folios need further review. Held rows remain in the data but are omitted
 from the public indexes under the direct-link rule. Changes are keyed by original
 URL and start folio in `data/relocations.csv`.
+
+## Editorial folio review
+
+See the [review instructions](editorial/README.md) and [Pinakes comparison](editorial/pinakes-review.csv).
