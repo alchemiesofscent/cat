@@ -52,36 +52,111 @@
   const lookup = document.getElementById("lookup");
   if (lookup) {
     const matches = document.getElementById("matches");
-    lookup.hidden = false;
-    lookup.addEventListener("input", () => matches.replaceChildren());
-    lookup.addEventListener("submit", event => {
-      event.preventDefault();
-      const volume = lookup.querySelector("option:checked");
-      const page = lookup.querySelector("input").valueAsNumber;
-      const scan = document.createElement("a");
-      const run = JSON.parse(volume.dataset.runs).find(([start, end]) => page >= start && page <= end);
-      if (!run) {
-        matches.textContent = "No mapped scan for this page. Check the volume and printed page number.";
+    const edition = lookup.elements.edition;
+    const volume = lookup.elements.volume;
+    const number = lookup.elements.page;
+    const standalone = location.pathname.endsWith("/finder.html");
+    let index, request = 0;
+    function setVolumes() {
+      const lit = edition.value === "littre";
+      const copies = lookup.parentElement.querySelector("details");
+      if (copies) copies.hidden = lit;
+      Array.from(volume.options).forEach((opt, i) => {
+        opt.disabled = opt.hidden = lit && i >= 9;
+      });
+      if (volume.selectedOptions[0]?.disabled) volume.selectedIndex = 0;
+    }
+    function addLink(parent, url, text, external = false) {
+      const a = document.createElement("a");
+      a.href = url;
+      a.textContent = text;
+      if (external) { a.target = "_blank"; a.rel = "noopener"; }
+      parent.append(a);
+    }
+    function note(text) {
+      const p = document.createElement("p");
+      p.textContent = text;
+      matches.append(p);
+    }
+    async function findPage() {
+      const token = ++request;
+      const lit = edition.value === "littre";
+      const author = lit ? "hippocrates" : "galenus";
+      const opt = volume.selectedOptions[0], v = opt.value, n = number.valueAsNumber;
+      const q = new URLSearchParams(new FormData(lookup));
+      const href = root + "finder.html?" + q;
+      if (standalone) history.replaceState(null, "", href);
+      matches.textContent = "Looking up page…";
+      try {
+        index ??= await (await fetch(root + "passages.json")).json();
+      } catch {
+        if (token === request) matches.textContent = "Could not load the index. Please retry.";
         return;
       }
-      const [start, , firstScan] = run;
-      scan.href = volume.dataset.url + "&seq=" + (firstScan + page - start);
-      scan.target = "_blank";
-      scan.rel = "noopener";
-      scan.textContent = "Open " + volume.text + " " + page + " in HathiTrust ↗";
-      matches.replaceChildren(scan);
-      for (const row of document.querySelectorAll("[data-range]")) {
-        const [v, start, end] = row.dataset.range.split(" ");
-        if (v !== volume.text || page < +start || page > +end) continue;
-        const link = document.createElement("a");
-        link.href = "#" + row.id;
-        const book = row.id.match(/-b(\d+)-/);
-        link.textContent = [row.closest(".work").querySelector("h3").textContent,
-          book && "Book " + book[1], row.firstChild.textContent].filter(Boolean).join(" · ");
-        matches.append(link);
+      if (token !== request) return;
+      matches.replaceChildren();
+      addLink(matches, href, (lit ? "Littré " : "Kühn ") + v + " " + n + " · permanent link");
+      if (!lit) {
+        const run = JSON.parse(opt.dataset.runs).find(([a,b]) => a <= n && n <= b);
+        if (run) addLink(matches, opt.dataset.url + "&seq=" + (run[2] + n - run[0]), "Open scan in HathiTrust", true);
       }
-      if (matches.childElementCount === 1) matches.append("No indexed chapter on this page.");
-    });
+      const page = lit && n % 2 ? n - 1 : n;
+      const covers = ([vol, a, b]) => v === vol && a <= page && page <= b;
+      let found = false;
+      for (const [id, work] of Object.entries(index.works)) {
+        if (!id.startsWith(author + "-") || !work.pages.some(r => covers(r) || (r[0] === v && r[1] <= n && n <= r[2]))) continue;
+        if (!found && n !== page) note("Facing Greek page " + page + " shown as a guide for p. " + n + ". French divisions may differ.");
+        found = true;
+        const result = document.createElement("section");
+        const heading = document.createElement("strong");
+        const base = root + "authors/" + author + ".html#" + id;
+        addLink(heading, base, work.title);
+        result.append(heading);
+        const parts = work.parts.filter(covers);
+        const groups = new Map();
+        for (const [,, ,source,book,ch,aph,sec] of parts) {
+          const key = [source,book,ch,aph].join("/");
+          if (!groups.has(key)) groups.set(key, []);
+          if (sec) groups.get(key).push(sec);
+        }
+        for (const [key, sections] of groups) {
+          const [source,book,ch,aph] = key.split("/");
+          if (book && !ch && !aph && !sections.length && parts.some(r => r[3] === source && r[4] === book && (r[5] || r[6] || r[7]))) continue;
+          const labels = [];
+          if (id === "hippocrates-004" && source === "tlg005") labels.push("Appendix");
+          if (id === "hippocrates-024") labels.push(source === "tlg019" ? "De natura hominis" : "De salubri victus ratione");
+          if (id === "galenus-078") labels.push("Epidemics " + ({tlg089:"I",tlg090:"III",tlg091:"VI"})[source]);
+          if (book) labels.push("Book " + book);
+          if (ch) labels.push(/^\d/.test(ch) ? (id === "hippocrates-064" ? "Letter " : lit && source === "tlg055" ? "First1KGreek division " : "Chapter ") + ch : ch.replace(/^case/, "Case "));
+          if (aph) labels.push("Aphorism " + aph);
+          if (sections.length) labels.push((sections.length > 1 ? "Sections " : "Section ") + sections.join(", "));
+          const label = labels.join(" · ");
+          if (!lit && ch) addLink(result, base + "-" + source + (book ? "-b" + book : "") + "-c" + ch, label);
+          else {
+            const line = document.createElement("div");
+            line.textContent = label;
+            result.append(line);
+          }
+        }
+        if (!parts.length) result.append("No numbered division verified for this page.");
+        matches.append(result);
+      }
+      if (!found) note("No catalogue work indexed for this page. Check the edition, volume and page.");
+    }
+    lookup.hidden = false;
+    lookup.addEventListener("input", () => { ++request; matches.replaceChildren(); setVolumes(); });
+    lookup.addEventListener("submit", e => { e.preventDefault(); findPage(); });
+    if (standalone) {
+      const q = new URLSearchParams(location.search);
+      if (q.get("edition") === "littre") edition.value = "littre";
+      const input = q.get("volume")?.toUpperCase();
+      const v = Array.from(volume.options).find(o => o.dataset.number === input)?.value || input;
+      if (v) volume.value = v;
+      number.value = q.get("page") || "";
+      setVolumes();
+      if (v && volume.value === v && number.value && lookup.checkValidity()) findPage();
+      else if (v && volume.value !== v) { volume.selectedIndex = 0; note("Choose a volume for this edition."); }
+    } else setVolumes();
 
     function revealChapter() {
       const row = document.getElementById(location.hash.slice(1));

@@ -27,19 +27,28 @@ def pages(spans):
                       for v, a, b in spans)
 
 
-def locator():
+def locator(littre=False, standalone=False):
     options, copies = [], []
-    for v, scans in VOLUMES.items():
-        options.append(f'<option data-url="{escape(scan_url(v))}" data-runs="{json.dumps(SCANS[v][1])}">{v}</option>')
+    numbers = "1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17A 17B 18A 18B 19 20".split()
+    for number, (v, scans) in zip(numbers, VOLUMES.items(), strict=True):
+        options.append(f'<option value="{v}" data-number="{number}" data-url="{escape(scan_url(v))}" data-runs="{json.dumps(SCANS[v][1])}">{number} · {v}</option>')
         links = ' · '.join(f'<a href="{escape(url)}">{escape(name)}</a>' for name, url in scans)
         copies.append(f'<div><strong>{v}</strong> {links}</div>')
-    return f"""<aside id="kuhn">
-<h2>Kühn’s <i>Opera omnia</i></h2>
-<form hidden id="lookup"><label>Volume <select>{''.join(options)}</select></label>
-<label>Printed page <input type="number" required min="1" placeholder="1"></label>
+    selected = 'selected' if littre else ''
+    here = '' if standalone else '../'
+    heading = '' if standalone else f'<h2><a href="{here}finder.html">Page finder</a></h2>'
+    form = f"""<aside id="kuhn">{heading}
+<form hidden id="lookup" action="{here}finder.html">
+<label>Edition<select name="edition"><option value="kuhn">Galen · Kühn</option>
+<option value="littre" {selected}>Hippocrates · Littré</option></select></label>
+<label>Volume<select name="volume">{''.join(options)}</select></label>
+<label>Printed page<input name="page" type="number" required min="1" placeholder="1"></label>
 <button>Find page</button></form>
-<div id="matches" aria-live="polite"></div>
-<details><summary>All 22 volumes and parts · HathiTrust</summary>
+<noscript>Enable JavaScript for page lookup.</noscript>
+<div id="matches" aria-live="polite"></div>"""
+    if littre:
+        return form + '</aside>'
+    return form + f"""<details><summary>All 22 volumes and parts · HathiTrust</summary>
 <p>Page links open HathiTrust scans from Princeton for II, IV and VIII and Chicago for the other volumes. <a href="https://catalog.hathitrust.org/Record/008881627">Catalogue record</a></p>
 {''.join(copies)}</details></aside>"""
 

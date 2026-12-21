@@ -4,6 +4,13 @@ Each version is published as a release on GitHub. Corrections to the source tabl
 [CORRECTIONS.md](CORRECTIONS.md); shelfmarks and links checked against Pinakes in [PINAKES-CHECK.md](PINAKES-CHECK.md);
 the sigla review list is [SIGLA-CHECK.md](SIGLA-CHECK.md). The manuscript data from MediManus are refreshed every week.
 
+## v0.3 · 21 Dec 2026
+Page finder and manuscript links
+- Look up a volume and printed page in Kühn or Littré. Results include all matching catalogue works and the books, chapters, aphorisms and sections available in the source texts. Share a result by copying its permanent link.
+- The index covers 89 Galen works and 68 Hippocratic works. Seven have work ranges only. Odd Littré pages use the facing Greek page as a guide.
+- Open Kühn scans by HathiTrust image sequence and Vienna manuscripts in the current ÖNB viewer.
+- Download the manuscript audit from the Manuscripts page. Of 1,073 witnesses reviewed, 95 links changed and 23 without usable direct links were set aside. The audit identifies 438 remaining links whose exact folio still needs checking.
+
 ## v0.2 · 20 Dec 2026
 Galen’s works in Kühn’s Opera omnia
 - Browse 42 HathiTrust scans covering all 22 volumes and parts, including alternative copies where available.

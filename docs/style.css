@@ -121,3 +121,9 @@ td.dt{white-space:nowrap}
   #kuhn~#works .refs span{white-space:normal}
   .lookup-link{margin:0;width:100%}
 }
+#lookup select[name=edition]{width:14rem;max-width:100%}
+#matches section{background:var(--bg);margin:.65rem 0;padding:.6rem 1rem;border:1px solid var(--rule)}
+#matches section strong a{color:var(--ink)}
+#matches p{margin:.5rem 0}
+#matches>a{display:inline-block;margin-right:1rem}
+header.site nav{flex-wrap:wrap}

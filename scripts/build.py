@@ -519,8 +519,8 @@ def page(title, body, depth=0):
 <link rel="stylesheet" href="{up}style.css">
 </head><body>
 <header class="site"><a class="brand" href="{up}index.html">Ancient Greek Medical Authors</a>
-<nav><a href="{up}index.html">Authors</a><a href="{up}manuscripts.html">Manuscripts</a><a href="{up}about.html">About</a></nav>
-<form class="filter" action="{up}index.html" role="search"><input id="filter" name="q" type="search" placeholder="Filter this page · Enter searches everything" autocomplete="off" aria-label="Filter"></form>
+<nav><a href="{up}index.html">Authors</a><a href="{up}finder.html">Page finder</a><a href="{up}manuscripts.html">Manuscripts</a><a href="{up}about.html">About</a></nav>
+<form class="filter" action="{up}index.html" role="search"><input id="filter" name="q" type="search" placeholder="{'Search the catalogue' if title == 'Page finder' else 'Filter this page · Enter searches everything'}" autocomplete="off" aria-label="Filter"></form>
 </header>
 <main>{body}</main>
 <script src="{up}site.js" data-root="{up}"></script>
@@ -830,6 +830,23 @@ def main():
     (OUT / ".nojekyll").write_text("")
     shutil.copy(ROOT / "data" / "catalogue.json", OUT / "catalogue.json")
 
+    shutil.copy(ROOT / "data" / "passages.json", OUT / "passages.json")
+    shutil.copy(ROOT / "data" / "ms-audit.csv", OUT / "ms-audit.csv")
+    finder = ('<h1>Page finder</h1><p>Look up a printed page in Kühn’s Galen or Littré’s Hippocrates.</p>'
+              + kuhn_html.locator(standalone=True)
+              + '<h2>Reading the results</h2><p>A page may contain several passages. '
+              'The finder lists each numbered division that touches the page, including sections where recorded. '
+              'A work can still be identified when the source gives no finer division.</p>'
+              '<p>Littré prints Greek on even pages. For a facing odd page the finder shows the preceding '
+              'Greek page as a guide. Translation boundaries can differ. '
+              'The index covers works in this catalogue, excluding editorial material and indexes.</p>'
+              '<p class="meta">Page and division data adapted from '
+              '<a href="https://github.com/galenus-verbatim/galenus_cts">Galenus Verbatim</a> and '
+              '<a href="https://github.com/OpenGreekAndLatin/First1KGreek/tree/master/data/tlg0627">First1KGreek</a> '
+              'under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. '
+              '<a href="passages.json">Download the index</a>.</p>')
+    (OUT / "finder.html").write_text(page("Page finder", finder))
+
     authors = DATA["authors"]
     search, by_ms = [], defaultdict(list)
     for a in authors:
@@ -861,7 +878,7 @@ def main():
                    + '</p>' if _lab else "")
                 + f'<p class="meta">{len(a["works"])} works · {sum(len(w["mss"]) for w in a["works"])} manuscript witnesses'
                 f' · catalogue state {esc(a["source_date"][:4])}-{esc(a["source_date"][4:6])}-{esc(a["source_date"][6:])}</p>'
-                + (kuhn_html.locator() if a["name"] == "Galenus" else "")
+                + (kuhn_html.locator(a["name"] == "Hippocrates") if a["name"] in ED_ORDER else "")
                 + (f'<p class="sortsw" data-target="works">Order: <button data-mode="cat" class="on">catalogue</button>'
                    + (f'<button data-mode="chron">chronological</button>' if dated else "")
                    + (f'<button data-mode="ed">{ED_ORDER[a["name"]]}</button>' if a["name"] in ED_ORDER else "")
@@ -927,6 +944,8 @@ def main():
                         for c in sorted(by_city, key=lambda x: (x == "—", x)))
     body = (f'<h1>Manuscripts</h1><p class="lede">Each shelfmark opens to show the works it contains, in folio order, '
             f'with links to digitized leaf images. Dates are taken from Pinakes, otherwise MediManus. {len(by_ms)} shelfmarks.</p>'
+            '<p class="meta"><a href="ms-audit.csv" download>Manuscript link audit (CSV)</a> · 21 December 2026. '
+            'The audit distinguishes confirmed folio labels from scans that still need visual review.</p>'
             '<p class="sortsw" data-target="mslist">Order: <button data-mode="city" class="on">by city</button>'
             '<button data-mode="date">by date</button></p>'
             f'<p class="cities">{cities}</p><div id="mslist">' + "".join(sections) + "</div>")

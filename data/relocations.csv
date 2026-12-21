@@ -225,3 +225,120 @@ http://data.onb.ac.at/rep/10022B9C,7,Vind. med. gr. 20,https://viewer.onb.ac.at/
 https://digital.onb.ac.at/RepViewer/viewer.faces?doc=DTL_5691714&order=211&view=SINGLE,101,Vind. med. gr. 15,https://viewer.onb.ac.at/10008041,https://viewer.onb.ac.at/10008041/211,visual,yes,Folio marking checked on scan; https://api.onb.ac.at/iiif/presentation/v3/manifest/10008041/canvas/211
 http://data.onb.ac.at/rep/1001E8A2,1,Med. gr. 45,https://viewer.onb.ac.at/1001E8A2,https://viewer.onb.ac.at/1001E8A2/7,visual,yes,Folio marking checked on scan; https://api.onb.ac.at/iiif/presentation/v3/manifest/1001E8A2/canvas/7
 http://data.onb.ac.at/rep/10008041,182,Med. gr. 15,https://viewer.onb.ac.at/10008041,https://viewer.onb.ac.at/10008041/373,visual,yes,Folio marking checked on scan; https://api.onb.ac.at/iiif/presentation/v3/manifest/10008041/canvas/373
+https://digi.vatlib.it/view/MSS_Vat.gr.299/0478,473,Vat. gr. 299,,https://digi.vatlib.it/view/MSS_Vat.gr.299/0945,iiif-label,yes,473r
+https://tecabml.contentdm.oclc.org/digital/collection/plutei/id/925811,1,Laur. Plut. 75.12 (libri I--III),,https://tecabml.contentdm.oclc.org/digital/collection/plutei/id/925598,iiif-label,yes,Carta: 1r (child 925598)
+https://gallica.bnf.fr/ark:/12148/btv1b10723362r,3,Par. gr. 2194 (libri V--XIV),,https://gallica.bnf.fr/ark:/12148/btv1b10723362r/f7.item,visual,no,Scan header or adjoining foliation
+https://digi.vatlib.it/view/MSS_Vat.gr.1911/0002,1,Vat. gr. 1911,,https://digi.vatlib.it/view/MSS_Vat.gr.1911/0005,iiif-label,yes,1r
+https://nbn-resolving.org/urn:nbn:de:bvb:22-dtl-0000003730$0149,72,Bamb. L III 8,,https://nbn-resolving.org/urn:nbn:de:bvb:22-dtl-0000003730#0149,redirect,no,Preserves original scan identifier; folio unverified
+http://daten.digitale-sammlungen.de/bsb00073638/image_519,254,Monac. gr. 70,,https://www.digitale-sammlungen.de/en/view/bsb00073638?page=519,redirect,no,Preserves original scan identifier; folio unverified
+http://daten.digitale-sammlungen.de/bsb00068443/image_231,113,Monac. gr. 72,,https://www.digitale-sammlungen.de/en/view/bsb00068443?page=231,redirect,no,Preserves original scan identifier; folio unverified
+http://daten.digitale-sammlungen.de/bsb00073638/image_555,272,Monac. gr. 70,,https://www.digitale-sammlungen.de/en/view/bsb00073638?page=555,redirect,no,Preserves original scan identifier; folio unverified
+http://daten.digitale-sammlungen.de/bsb00068443/image_264,129,Monac. gr. 72,,https://www.digitale-sammlungen.de/en/view/bsb00068443?page=264,redirect,no,Preserves original scan identifier; folio unverified
+https://gallica.bnf.fr/ark:/12148/btv1b52501013f/f9.image,18,Par. gr. 2186,,https://gallica.bnf.fr/ark:/12148/btv1b52501013f/f43.item,iiif-label,yes,18r
+http://daten.digitale-sammlungen.de/bsb00073638/image_621,305,Monac. gr. 70,,https://www.digitale-sammlungen.de/en/view/bsb00073638?page=621,redirect,no,Preserves original scan identifier; folio unverified
+http://daten.digitale-sammlungen.de/bsb00068443/image_330,162v,Monac. gr. 72,,https://www.digitale-sammlungen.de/en/view/bsb00068443?page=330,redirect,no,Preserves original scan identifier; folio unverified
+http://daten.digitale-sammlungen.de/bsb00068443/image_391,193,Monac. gr. 72,,https://www.digitale-sammlungen.de/en/view/bsb00068443?page=391,redirect,no,Preserves original scan identifier; folio unverified
+https://digi.vatlib.it/view/MSS_Barb.gr.147/0007,49v,Vat. Barb. gr. 147,,https://digi.vatlib.it/view/MSS_Barb.gr.147/0104,iiif-label,yes,49v
+%20https:/gallica.bnf.fr/ark:/12148/btv1b10521259v/f319.image,147,Par. gr. 2183,,https://gallica.bnf.fr/ark:/12148/btv1b10521259v/f319.item,redirect,no,Preserves original scan identifier; folio unverified
+%20https:/digi.ub.uni-heidelberg.de/diglit/bav_pal_gr_77/0211,103,Vat. Pal. gr. 77,,https://digi.ub.uni-heidelberg.de/diglit/bav_pal_gr_77/0211,redirect,no,Preserves original scan identifier; folio unverified
+http://daten.digitale-sammlungen.de/bsb00109077/image_13,4,Monac. gr. 389,,https://www.digitale-sammlungen.de/en/view/bsb00109077?page=13,redirect,no,Preserves original scan identifier; folio unverified
+https://edl.beniculturali.it/beu/850010869,63v,"Estense universitaria alpha,P,05,20",https://edl.beniculturali.it/beu/850010869,,redirect,no,Manuscript or catalogue URL
+https://gallica.bnf.fr/ark:/12148/btv1b107226185.image,1,Par. gr. 2271,,https://gallica.bnf.fr/ark:/12148/btv1b107226185/f5.item,visual,no,Scan header or adjoining foliation
+https://gallica.bnf.fr/ark:/12148/btv1b10723227z,1,Par. gr. 2285,,https://gallica.bnf.fr/ark:/12148/btv1b10723227z/f5.item,visual,no,Scan header or adjoining foliation
+https://gallica.bnf.fr/ark:/12148/btv1b110052045/,2,Par. Suppl. gr. 542,,https://gallica.bnf.fr/ark:/12148/btv1b110052045/f5.item,visual,no,Scan header or adjoining foliation
+http://digi.vatlib.it/view/MSS_Barb.gr.5/0109?sid=0df145e7bc5f424eb619e98861010676,105,Vat. Barb. gr. 5,,https://digi.vatlib.it/view/MSS_Barb.gr.5/0109,redirect,no,Preserves original scan identifier; folio unverified
+https://digi.vatlib.it/view/MSS_Vat.gr.1845/0002,1,Vat. gr. 1845,,https://digi.vatlib.it/view/MSS_Vat.gr.1845/0005,iiif-label,yes,1r
+http://hdl.handle.net/1887.1/item:1597352,2,Scal. cod. gr. 18,http://hdl.handle.net/1887.1/item:1597352,,redirect,no,Manuscript or catalogue URL
+http://hdl.handle.net/1887.1/item:1597336,13,Scal. cod. gr. 18,http://hdl.handle.net/1887.1/item:1597336,,redirect,no,Manuscript or catalogue URL
+http://brbl-zoom.library.yale.edu/viewer/10540761,1,Beinecke Ms. 1121,,https://collections.library.yale.edu/catalog/2111169?child_oid=10540761,iiif-label,yes,1r
+https://digi.vatlib.it/view/MSS_Vat.gr.1908/0013,12,Vat. gr. 1908,,https://digi.vatlib.it/view/MSS_Vat.gr.1908/0027,iiif-label,yes,12r
+http://brbl-zoom.library.yale.edu/viewer/10540790,15v,Beinecke Ms. 1121,,https://collections.library.yale.edu/catalog/2111169?child_oid=10540790,iiif-label,yes,15v
+http://gallica.bnf.fr/ark:/12148/btv1b110047038,129,Par. Suppl. gr. 35,,https://gallica.bnf.fr/ark:/12148/btv1b110047038/f133.item,visual,no,Scan header or adjoining foliation
+https://digi.vatlib.it/view/MSS_Vat.gr.1845/0134,133,Vat. gr. 1845,,https://digi.vatlib.it/view/MSS_Vat.gr.1845/0269,iiif-label,yes,133r
+https://digi.vatlib.it/view/MSS_Ross.982/0002,1,Vat. Ross. 982,,https://digi.vatlib.it/view/MSS_Ross.982/0013,iiif-label,yes,1r
+https://digi.vatlib.it/view/MSS_Urb.gr.69/0002,1,Vat. Urb. gr. 69,,https://digi.vatlib.it/view/MSS_Urb.gr.69/0007,iiif-label,yes,1r
+https://digi.vatlib.it/view/MSS_Reg.gr.175/0243,242,Vat. Reg. gr. 175,,https://digi.vatlib.it/view/MSS_Reg.gr.175/0489,iiif-label,yes,242r
+https://digi.vatlib.it/view/MSS_Reg.gr.175/0242,240v,Vat. Reg. gr. 175,,https://digi.vatlib.it/view/MSS_Reg.gr.175/0486,iiif-label,yes,240v
+https://n2t.net/ark:/65666/v1/10869,69,"Estense universitaria alpha,P,05,20",https://n2t.net/ark:/65666/v1/10869,,redirect,no,Manuscript or catalogue URL
+http://brbl-zoom.library.yale.edu/viewer/10540872,57v,Beinecke Ms. 1121,,https://collections.library.yale.edu/catalog/2111169?child_oid=10540872,iiif-label,yes,57v
+https://n2t.net/ark:/65666/v1/10869,71v,"Estense universitaria alpha,P,05,20",https://n2t.net/ark:/65666/v1/10869,,redirect,no,Manuscript or catalogue URL
+http://brbl-zoom.library.yale.edu/viewer/10540877,60,Beinecke Ms. 1121,,https://collections.library.yale.edu/catalog/2111169?child_oid=10540877,iiif-label,yes,60r
+http://daten.digitale-sammlungen.de/0011/bsb00110098/images/index.html?id=00110098&groesser=&fip=eayayztssdasyztsweayaqrsqrsw&no=17&seite=104,50,Monac. gr. 109,,https://www.digitale-sammlungen.de/en/view/bsb00110098?page=104,redirect,no,Preserves original scan identifier; folio unverified
+http://www.internetculturale.it/jmms/iccuviewer/iccu.jsp?id=oai%3Awww.internetculturale.sbn.it%2FTeca%3A20%3ANT0000%3ARM0281_Vall_B_93&mode=all&teca=MagTeca+-+ICCU,65v,Vallic. B 93,http://www.internetculturale.it/jmms/iccuviewer/iccu.jsp?id=oai%3Awww.internetculturale.sbn.it%2FTeca%3A20%3ANT0000%3ARM0281_Vall_B_93&mode=all&teca=MagTeca+-+ICCU,,redirect,no,Manuscript or catalogue URL
+https://gallica.bnf.fr/ark:/12148/btv1b107221544/f224.image,201v,Par. gr. 2269,,https://gallica.bnf.fr/ark:/12148/btv1b107221544/f208.item,visual,no,Scan header or adjoining foliation
+https://digi.vatlib.it/view/MSS_Vat.gr.1845/0154,152v,Vat. gr. 1845,,https://digi.vatlib.it/view/MSS_Vat.gr.1845/0308,iiif-label,yes,152v
+https://digi.vatlib.it/view/MSS_Urb.gr.70/0109,107v,Vat. Urb. gr. 70,,https://digi.vatlib.it/view/MSS_Urb.gr.70/0218,iiif-label,yes,107v
+http://beta.teuchos.uni-hamburg.de/resolver?ham270:images,,Ham. 270,http://beta.teuchos.uni-hamburg.de/resolver?ham270:images,,redirect,no,Service interruption
+http://ww2.smb.museum/berlpap/index.php/00221/,,P. 21141,,https://berlpap.smb.museum/00221/,redirect,no,Preserves original scan identifier; folio unverified
+http://gallica.bnf.fr/ark:/12148/btv1b107240602?rk=21459;2,108,Par. gr. 2283,,https://gallica.bnf.fr/ark:/12148/btv1b107240602/f117.item,visual,no,Scan header or adjoining foliation
+http://gallica.bnf.fr/ark:/12148/btv1b52501352s/f33.image,19,Par. Suppl. gr. 634,,https://gallica.bnf.fr/ark:/12148/btv1b52501352s/f65.item,iiif-label,yes,19r
+https://daten.digitale-sammlungen.de/bsb00069246/image_246,121v,Monac. gr. 39,,https://www.digitale-sammlungen.de/en/view/bsb00069246?page=246,redirect,no,Preserves original scan identifier; folio unverified
+https://daten.digitale-sammlungen.de/bsb00077176/image_620,296,Monac. gr. 551,,https://www.digitale-sammlungen.de/en/view/bsb00077176?page=620,redirect,no,Preserves original scan identifier; folio unverified
+http://brbl-zoom.library.yale.edu/viewer/1346957,141,Beinecke Ms. 1121,,https://collections.library.yale.edu/catalog/2111169?child_oid=1346957,iiif-label,yes,141r
+"https://digital.bodleian.ox.ac.uk/inquire/Discover/Search/$/?p=c+0,t+,rsrs+0,rsps+10,fa+,so+ox%3Asort%5Easc,scids+,pid+d46d77fb-4db4-4f10-97bc-c1d13d591683,vi+d73d7126-5ae8-42b2-890b-293bc6343cfe",51v,Barocc. 224,,https://digital.bodleian.ox.ac.uk/objects/d46d77fb-4db4-4f10-97bc-c1d13d591683/surfaces/d73d7126-5ae8-42b2-890b-293bc6343cfe/,iiif-label,yes,fol. 51v
+http://gallica.bnf.fr/ark:/12148/btv1b10723344t,1,Par. gr. 2167,http://gallica.bnf.fr/ark:/12148/btv1b10723344t,,redirect,no,Manuscript or catalogue URL
+https://digi.vatlib.it/view/MSS_Pal.gr.199/0096,84,Vat. Pal. gr. 199,,https://digi.vatlib.it/view/MSS_Pal.gr.199/0173,iiif-label,yes,84r
+https://digi.vatlib.it/view/MSS_Urb.gr.70/0002,1,Vat. Urb. gr. 70,,https://digi.vatlib.it/view/MSS_Urb.gr.70/0005,iiif-label,yes,1r
+http://dbs.hab.de/mss/?db=mss&list=ms&id=64-weiss&image=00101,43,Guelf. Weissenb. 64,,https://diglib.hab.de/mss/64-weiss/start.htm?image=00101,redirect,no,Preserves original scan identifier; folio unverified
+http://gallica.bnf.fr/ark:/12148/btv1b10724059p,63,Par. gr. 2267,,https://gallica.bnf.fr/ark:/12148/btv1b10724059p/f71.item,visual,no,Scan header or adjoining foliation
+https://digitalcollections.universiteitleiden.nl/view/item/1597296,60,Scal. cod. 18,https://digitalcollections.universiteitleiden.nl/view/item/1597296,,redirect,no,Manuscript or catalogue URL
+https://digitalcollections.universiteitleiden.nl/view/item/1597296,65,Scal. cod. 18,https://digitalcollections.universiteitleiden.nl/view/item/1597296,,redirect,no,Manuscript or catalogue URL
+"https://digital.bodleian.ox.ac.uk/inquire/Discover/Search/$/?p=c+0,t+,rsrs+0,rsps+10,fa+,so+ox%3Asort%5Easc,scids+,pid+8f71e031-ea60-436f-937b-81275c271527,vi+266423aa-0e27-4e4c-b261-d5bdf0149d66",341rv,Barocc. 131,,https://digital.bodleian.ox.ac.uk/objects/8f71e031-ea60-436f-937b-81275c271527/surfaces/266423aa-0e27-4e4c-b261-d5bdf0149d66/,iiif-label,yes,341r
+https://digitalcollections.universiteitleiden.nl/view/item/1597296,70,Scal. cod. 18,https://digitalcollections.universiteitleiden.nl/view/item/1597296,,redirect,no,Manuscript or catalogue URL
+https://digitalcollections.universiteitleiden.nl/view/item/1597296,75,Scal. cod. 18,https://digitalcollections.universiteitleiden.nl/view/item/1597296,,redirect,no,Manuscript or catalogue URL
+https://digi.vatlib.it/view/MSS_Vat.gr.1845/0107,106,Vat. gr. 1845,,https://digi.vatlib.it/view/MSS_Vat.gr.1845/0215,iiif-label,yes,106r
+https://digi.vatlib.it/view/MSS_Vat.gr.1845/0172,171v,Vat. gr. 1845,,https://digi.vatlib.it/view/MSS_Vat.gr.1845/0346,iiif-label,yes,171v
+https://edl.beniculturali.it/beu/850010869,73v,"Estense universitaria alpha,P,05,20",https://edl.beniculturali.it/beu/850010869,,redirect,no,Manuscript or catalogue URL
+http://brbl-zoom.library.yale.edu/viewer/10540866,54v,Beinecke Ms. 1121,,https://collections.library.yale.edu/catalog/2111169?child_oid=10540866,iiif-label,yes,54v
+http://brbl-zoom.library.yale.edu/viewer/10540881,62,Beinecke Ms. 1121,,https://collections.library.yale.edu/catalog/2111169?child_oid=10540881,iiif-label,yes,62r
+"https://digital.bodleian.ox.ac.uk/inquire/Discover/Search/$/?p=c+11,t+220,rsrs+0,rsps+10,fa+ox%3AdisplayLanguage%5EGreek,so+ox%3Asort%5Easc,scids+,pid+71e4b799-4be5-42d3-9c02-8ad32c39defc,vi+535c20a8-023a-4b79-af2f-613c10f3677f",1,Barocc. 220,,https://digital.bodleian.ox.ac.uk/objects/71e4b799-4be5-42d3-9c02-8ad32c39defc/surfaces/535c20a8-023a-4b79-af2f-613c10f3677f/,iiif-label,yes,fol. 1r
+https://digi.vatlib.it/view/MSS_Reg.gr.175/0181,179v,Vat. Reg. gr. 175,,https://digi.vatlib.it/view/MSS_Reg.gr.175/0364,iiif-label,yes,179v
+https://digitalcollections.universiteitleiden.nl/view/item/1613252$page/8/mode/1up,4,Vulc. gr. 43,https://digitalcollections.universiteitleiden.nl/view/item/1613252$page/8/mode/1up,,redirect,no,Manuscript or catalogue URL
+https://digitalcollections.universiteitleiden.nl/view/item/1613252$page/22/mode/1up,17,Vulc. gr. 43,https://digitalcollections.universiteitleiden.nl/view/item/1613252$page/22/mode/1up,,redirect,no,Manuscript or catalogue URL
+https://digital2.bodleian.ox.ac.uk/objects/8f71e031-ea60-436f-937b-81275c271527/surfaces/f947f2fe-5478-4d00-896d-a246b0ccf3a7/,477v,Barocc. 131,,https://digital.bodleian.ox.ac.uk/objects/8f71e031-ea60-436f-937b-81275c271527/surfaces/f947f2fe-5478-4d00-896d-a246b0ccf3a7/,iiif-label,yes,477v
+https://digitalcollections.universiteitleiden.nl/view/item/1613252$page/62/mode/1up,57,Vulc. gr. 43,https://digitalcollections.universiteitleiden.nl/view/item/1613252$page/62/mode/1up,,redirect,no,Manuscript or catalogue URL
+https://digitalcollections.universiteitleiden.nl/view/item/1613252$page/103/mode/1up,98,Vulc. gr. 43,https://digitalcollections.universiteitleiden.nl/view/item/1613252$page/103/mode/1up,,redirect,no,Manuscript or catalogue URL
+https://daten.digitale-sammlungen.de/bsb00069139/image_51,21,Monac. gr. 384,,https://www.digitale-sammlungen.de/en/view/bsb00069139?page=51,redirect,no,Preserves original scan identifier; folio unverified
+https://digitalcollections.universiteitleiden.nl/view/item/1602402$page/9/mode/1up,1,BPG 2A,https://digitalcollections.universiteitleiden.nl/view/item/1602402$page/9/mode/1up,,redirect,no,Manuscript or catalogue URL
+http://daten.digitale-sammlungen.de/~db/0009/bsb00096057/images/index.html,1rv,Monac. gr. 610,http://daten.digitale-sammlungen.de/~db/0009/bsb00096057/images/index.html,,redirect,no,Manuscript or catalogue URL
+http://gallica.bnf.fr/ark:/12148/btv1b10723087p,1,Par. gr. 2162,,https://gallica.bnf.fr/ark:/12148/btv1b10723087p/f5.item,visual,no,Scan header or adjoining foliation
+https://n2t.net/ark:/65666/v1/10869,38v,Puntoni 109,https://n2t.net/ark:/65666/v1/10869,,redirect,no,Manuscript or catalogue URL
+http://daten.digitale-sammlungen.de/~db/0006/bsb00066635/images/index.html?id=00066635&fip=eayayztssdasyztsweayaqrsqrsw&no=15&seite=7,1,Monac. gr. 236,,https://www.digitale-sammlungen.de/en/view/bsb00066635?page=7,redirect,no,Preserves original scan identifier; folio unverified
+http://brbl-zoom.library.yale.edu/viewer/1346889,107,Beinecke Ms. 1121,,https://collections.library.yale.edu/catalog/2111169?child_oid=1346889,iiif-label,yes,107r
+http://gallica.bnf.fr/ark:/12148/btv1b107221544,2,Par. gr. 2269,,https://gallica.bnf.fr/ark:/12148/btv1b107221544/f7.item,visual,no,Scan header or adjoining foliation
+https://digi.vatlib.it/view/MSS_Urb.gr.70/0081,80,Vat. Urb. gr. 70,,https://digi.vatlib.it/view/MSS_Urb.gr.70/0163,iiif-label,yes,80r
+http://daten.digitale-sammlungen.de/~db/0006/bsb00069246/images/index.html?id=00069246&groesser=&fip=eayayztssdasyztsweayaqrsqrsw&no=39&seite=166,81v,Monac. gr. 39,,https://www.digitale-sammlungen.de/en/view/bsb00069246?page=166,redirect,no,Preserves original scan identifier; folio unverified
+https://digi.vatlib.it/view/MSS_Urb.gr.70/0091,90,Vat. Urb. gr. 70,,https://digi.vatlib.it/view/MSS_Urb.gr.70/0183,iiif-label,yes,90r
+https://digi.vatlib.it/view/MSS_Vat.gr.1845/0143,142v,Vat. gr. 1845,,https://digi.vatlib.it/view/MSS_Vat.gr.1845/0288,iiif-label,yes,142v
+https://daten.digitale-sammlungen.de/bsb00108703/image_175,87,Monac. gr. 469,,https://www.digitale-sammlungen.de/en/view/bsb00108703?page=175,redirect,no,Preserves original scan identifier; folio unverified
+https://gallica.bnf.fr/ark:/12148/btv1b10722568v.image,1,Par. gr. 2157,,https://gallica.bnf.fr/ark:/12148/btv1b10722568v/f6.item,visual,no,Scan header or adjoining foliation
+http://gallica.bnf.fr/ark:/12148/btv1b10721783v/f12.image,198v,Par. gr. 2332,,https://gallica.bnf.fr/ark:/12148/btv1b10721783v/f207.item,visual,no,Scan header or adjoining foliation
+https://digi.vatlib.it/view/MSS_Vat.gr.1845/0199,197v,Vat. gr. 1845,,https://digi.vatlib.it/view/MSS_Vat.gr.1845/0398,iiif-label,yes,197v
+http://daten.digitale-sammlungen.de/0010/bsb00108703/images/index.html?id=00108703&seite=3&fip=193.174.98.30&nativeno=%2F&groesser=150%25,1,Monac. gr. 469,,https://www.digitale-sammlungen.de/en/view/bsb00108703?page=3,redirect,no,Preserves original scan identifier; folio unverified
+https://digi.vatlib.it/view/MSS_Reg.gr.175/0090,89,Vat. Reg. gr. 175,,https://digi.vatlib.it/view/MSS_Reg.gr.175/0183,iiif-label,yes,89r
+https://digi.vatlib.it/view/MSS_Urb.gr.68/0030,26v,Vat. Urb. gr. 68,,https://digi.vatlib.it/view/MSS_Urb.gr.68/0069,iiif-label,yes,26v
+https://n2t.net/ark:/65666/v1/10808,1,"Estense universitaria alpha,G,3,11",https://n2t.net/ark:/65666/v1/10808,,redirect,no,Manuscript or catalogue URL
+http://daten.digitale-sammlungen.de/~db/0006/bsb00066634/images/index.html?id=00066634&groesser=&fip=eayayztssdasyztsweayaqrsqrsw&no=19&seite=17,1,Monac. gr. 231,,https://www.digitale-sammlungen.de/en/view/bsb00066634?page=17,redirect,no,Preserves original scan identifier; folio unverified
+https://digi.vatlib.it/view/MSS_Urb.gr.64/0051,48v,Vat. Urb. gr. 64,,https://digi.vatlib.it/view/MSS_Urb.gr.64/0104,iiif-label,yes,48v
+https://gallica.bnf.fr/ark:/12148/btv1b107231855/,1,Par. gr. 2161,,https://gallica.bnf.fr/ark:/12148/btv1b107231855/f5.item,visual,no,Scan header or adjoining foliation
+https://digi.vatlib.it/view/MSS_Barb.gr.272/0006,6,Vat. Barb. gr. 272,,https://digi.vatlib.it/view/MSS_Barb.gr.272/0015,iiif-label,yes,6r
+https://digi.vatlib.it/view/MSS_Urb.gr.65/0002,1,Vat. Urb. gr. 65,,https://digi.vatlib.it/view/MSS_Urb.gr.65/0005,iiif-label,yes,1r.[01.fx.0000]
+http://gallica.bnf.fr/ark:/12148/btv1b107225877,1,Par. gr. 2266,,https://gallica.bnf.fr/ark:/12148/btv1b107225877/f6.item,visual,no,Scan header or adjoining foliation
+https://digi.vatlib.it/view/MSS_Pal.gr.157/0004,2,Vat. Pal. gr. 157,,https://digi.vatlib.it/view/MSS_Pal.gr.157/0009,iiif-label,yes,2r
+https://digi.vatlib.it/view/MSS_Reg.gr.175/0002,1,Vat. Reg. gr. 175,,https://digi.vatlib.it/view/MSS_Reg.gr.175/0007,iiif-label,yes,1r
+http://daten.digitale-sammlungen.de/~db/0001/bsb00014960/images/index.html?id=00014960&groesser=&fip=eayayztssdasyztsweayaqrsqrsw&no=13&seite=7,1v,Monac. gr. 71,,https://www.digitale-sammlungen.de/en/view/bsb00014960?page=7,redirect,no,Preserves original scan identifier; folio unverified
+"https://digital.bodleian.ox.ac.uk/inquire/Discover/Search/$/?p=c+0,t+,rsrs+0,rsps+10,fa+,so+ox%3Asort%5Easc,scids+,pid+9a09027b-4dff-4150-b03b-8bc28fc90b85,vi+c8b3922c-810f-4b74-b396-73617a8bae35",1,Barocc. 204,,https://digital.bodleian.ox.ac.uk/objects/9a09027b-4dff-4150-b03b-8bc28fc90b85/surfaces/c8b3922c-810f-4b74-b396-73617a8bae35/,iiif-label,yes,fol. 1r
+https://gallica.bnf.fr/ark:/12148/btv1b52501352s/f133.item,133,Par. Suppl. gr. 634,,https://gallica.bnf.fr/ark:/12148/btv1b52501352s/f303.item,iiif-label,yes,133r
+https://gallica.bnf.fr/ark:/12148/btv1b107223325/f148.item,130v,Par. gr. 2260,,https://gallica.bnf.fr/ark:/12148/btv1b107223325/f144.item,visual,no,Scan header or adjoining foliation
+http://daten.digitale-sammlungen.de/bsb00069246/image_5,1,BSB Cod. gr. 39,,https://www.digitale-sammlungen.de/en/view/bsb00069246?page=5,redirect,no,Preserves original scan identifier; folio unverified
+https://digital.bodleian.ox.ac.uk/inquire/p/b715cfd2-9989-4eca-93e2-82b7bb7bde74,1,Baroc. 131,,https://digital.bodleian.ox.ac.uk/objects/8f71e031-ea60-436f-937b-81275c271527/surfaces/650edf38-fbad-4534-8d39-09f8b933b51f/,iiif-label,yes,1r
+http://www.internetculturale.it/jmms/iccuviewer/iccu.jsp?id=oai%3Awww.internetculturale.sbn.it%2FTeca%3A20%3ANT0000%3ACNMD%5C%5C0000116596&mode=all&teca=MagTeca+-+ICCU&viewType=onepage&mediaType=image&objectIndex=299,141,Bibl. Ang. gr. 17,http://www.internetculturale.it/jmms/iccuviewer/iccu.jsp?id=oai%3Awww.internetculturale.sbn.it%2FTeca%3A20%3ANT0000%3ACNMD%5C%5C0000116596&mode=all&teca=MagTeca+-+ICCU&viewType=onepage&mediaType=image&objectIndex=299,,redirect,no,Manuscript or catalogue URL
+http://daten.digitale-sammlungen.de/bsb00069246/image_164,1,BSB Cod. gr. 39,,https://www.digitale-sammlungen.de/en/view/bsb00069246?page=164,redirect,no,Preserves original scan identifier; folio unverified
+https://digi.vatlib.it/view/MSS_Vat.gr.284/0541,264,Vat. gr. 284,,https://digi.vatlib.it/view/MSS_Vat.gr.284/0539,iiif-label,yes,264r
+https://nbn-resolving.org/urn:nbn:de:bvb:22-dtl-0000003730$0051,23,Bamb. Med. 1,,https://nbn-resolving.org/urn:nbn:de:bvb:22-dtl-0000003730#0051,redirect,no,Preserves original scan identifier; folio unverified
+https://nbn-resolving.org/urn:nbn:de:bvb:22-dtl-0000087124$0188,93v,Bamb. Med. 2,,https://nbn-resolving.org/urn:nbn:de:bvb:22-dtl-0000087124#0188,redirect,no,Preserves original scan identifier; folio unverified
+http://daten.digitale-sammlungen.de/bsb00108703/image_351,148,Monac. gr. 469,,https://www.digitale-sammlungen.de/en/view/bsb00108703?page=351,redirect,no,Preserves original scan identifier; folio unverified
+http://daten.digitale-sammlungen.de/bsb00108703/image_384,164v,Monac. gr. 469,,https://www.digitale-sammlungen.de/en/view/bsb00108703?page=384,redirect,no,Preserves original scan identifier; folio unverified
+https://gallica.bnf.fr/ark:/12148/btv1b107225519,1,Par. gr. 2151,,https://gallica.bnf.fr/ark:/12148/btv1b107225519/f6.item,visual,no,Scan header or adjoining foliation
+file:///C:\Users\coughlin\Desktop\13%20CMG\Other%20Authors\165https:\gallica.bnf.fr\ark:\12148\btv1b110000645\f125.image,65v,Par. gr. Suppl. 637,,https://gallica.bnf.fr/ark:/12148/btv1b110000645/f127.item,visual,no,Scan header or adjoining foliation
+https://digi.vatlib.it/view/MSS_Urb.gr.68/0019,15v,Vat. Urb. gr. 68,,https://digi.vatlib.it/view/MSS_Urb.gr.68/0047,iiif-label,yes,15v

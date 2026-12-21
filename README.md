@@ -65,3 +65,37 @@ Princeton has continuous labels for II, IV and VIII where Chicago has repeats or
 In Chicago III, scans 639–645 show pp. 627–633, scans 646–647 repeat 632–633, and
 648 resumes at 634. In XIX, scan 786 shows 772 and labels resume at 773 on scan 791.
 The build and page finder use the same copy IDs and runs. Keep alternative volume links intact.
+
+## Printed page finder
+
+The static site reads `data/passages.json`. To regenerate it, use the Galenus Verbatim
+checkout described above and the reviewed Greek TEI files for Hippocrates.
+
+```sh
+git clone --filter=blob:none --sparse https://github.com/OpenGreekAndLatin/First1KGreek.git cache/first
+git -C cache/first sparse-checkout set data/tlg0627
+git -C cache/first checkout 7e515cb79f2a3cab7ee9789c27ba7bd08ebb7888
+python3 scripts/passages.py cache/galenus_cts cache/first
+python3 scripts/build.py
+python3 scripts/test_passages.py
+```
+
+Each part stores volume, inclusive first and last pages, TLG work, book, chapter,
+aphorism and section. Multiple parts can touch the same page. Littré ranges come
+from the catalogue. The Greek transcription supplies numbered divisions at even
+page breaks. Odd pages refer to the facing Greek page, so French boundaries may
+differ. The importer skips uncertain breaks and leaves gaps in numbering visible.
+The index adapts Galenus Verbatim and First1KGreek data under CC BY-SA 4.0.
+
+## Manuscript audit of 21 December 2026
+
+`data/ms-audit.csv` records each previously displayed witness. The response column
+reports the HTTP status, a viewer challenge, or the available library image or
+manifest evidence. 000 means no HTTP response. A successful response alone cannot
+confirm a folio. A label comes from library metadata or the viewer title.
+Image sequence indicates a reading of the scan, sometimes inferred from a facing or
+neighbouring leaf. Visual refers to the earlier Vienna checks. These checks concern
+the cited start leaf, without independently identifying the text on it.
+Unchecked folios need further review. Held rows remain in the data but are omitted
+from the public indexes under the direct-link rule. Changes are keyed by original
+URL and start folio in `data/relocations.csv`.
