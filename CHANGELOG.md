@@ -4,6 +4,12 @@ Each version is published as a release on GitHub. Corrections to the source tabl
 [CORRECTIONS.md](CORRECTIONS.md); shelfmarks and links checked against Pinakes in [PINAKES-CHECK.md](PINAKES-CHECK.md);
 the sigla review list is [SIGLA-CHECK.md](SIGLA-CHECK.md). The manuscript data from MediManus are refreshed every week.
 
+## v0.6 · 21 Dec 2026
+One-step folio review
+- Find the requested folio and select its scan. Cat records a confirmation or proposed correction, applies it to untouched duplicate entries for the same scan and folio, and advances. Undo reverses the group.
+- The mobile view puts the scan and answer together. Pinakes and editorial notes are in Details. Filters and exports are in Menu.
+- The Bamberg library index confirms scan links to 72r, 23r and 93v. Together with the earlier Pinakes and IIIF match, four of the original 438 are now resolved automatically. The catalogue URLs remain unchanged.
+
 ## v0.5 · 21 Dec 2026
 AoS Reader for folio review
 - Browse IIIF manifests by scan or folio, zoom into images and compare candidates against the linked scan. Share a comparison with a permalink.

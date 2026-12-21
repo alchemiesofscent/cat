@@ -23,7 +23,10 @@ class ReviewTest(unittest.TestCase):
         self.assertEqual(len(set(r['id'] for r in records)), 438)
         self.assertEqual(Counter(r['status'] for r in records), {
             'Same start':308, 'Within range':32, 'No witness':43, 'Unclear':6, 'Different start':49})
-        self.assertEqual([r['work'] for r in records if r['verified']], ['dioscorides-002'])
+        self.assertEqual([r['work'] for r in records if r['verified'] and not r.get('libraryIndex')], ['dioscorides-002'])
+        self.assertEqual({r['url'].split('#')[1]:r['label'] for r in records
+                          if r['verified'] and r.get('libraryIndex')},
+                         {'0149':'72r', '0051':'23r', '0188':'93v'})
         self.assertEqual(sum(r['conflict'] for r in records), 5)
         self.assertEqual(sum('images' in r for r in records), 351)
         for r in records:
@@ -32,7 +35,7 @@ class ReviewTest(unittest.TestCase):
                 self.assertTrue(r['images'][1].startswith('https://'))
             if r['conflict']:
                 self.assertTrue(r['alternatives'])
-            if r.get('occurrences') != 1 or r['conflict']:
+            if (not r.get('libraryIndex') and r.get('occurrences') != 1) or r['conflict']:
                 self.assertFalse(r['verified'])
 
 

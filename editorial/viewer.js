@@ -15,11 +15,12 @@ function closeReader(){
   choices[0].disabled=false;
 }
 
-function pane(where,src,name){
+function pane(where,src,name,ready=()=>{}){
   const el=add(where,'div','');el.className='pane';
   const tools=add(el,'div','');tools.className='bar';
   add(tools,'span',name);
-  const stage=add(el,'div','');stage.className='stage';
+  const stage=add(el,'div','');stage.className='stage loading';
+  const loaded=()=>{stage.classList.remove('loading');ready()};
   let viewer, timer, stopped=false;
   function dispose(){
     clearTimeout(timer);
@@ -35,7 +36,15 @@ function pane(where,src,name){
     const img=new Image();
     img.alt=name;
     img.onclick=()=>img.classList.toggle('zoom');
-    img.onerror=()=>img.replaceWith('Image unavailable. Open the library viewer.');
+    img.onload=()=>{if(stage.contains(img))loaded()};
+    img.onerror=()=>{if(stage.contains(img)){
+      stage.classList.remove('loading');
+      img.replaceWith('Image unavailable. Open the library from Details or skip this scan.');
+      if(!el.dataset.fixed&&session?.index===session?.home){
+        $('reader').hidden=true;$('external').hidden=false;
+        session=null;updateAction();$('hint').textContent='Check the scan the library link opens.';
+      }
+    }};
     img.src=src;stage.replaceChildren(img);
     link(tools,src,'Open image');
   }
@@ -49,7 +58,7 @@ function pane(where,src,name){
       b.onclick=()=>factor?viewer.viewport.zoomBy(factor):viewer.viewport.goHome();
     }
     viewer.addOnceHandler('open-failed',()=>setTimeout(fallback,0));
-    viewer.addOnceHandler('tile-loaded',()=>clearTimeout(timer));
+    viewer.addOnceHandler('tile-loaded',()=>{clearTimeout(timer);if(!stopped)loaded()});
     timer=setTimeout(fallback,16000);
     viewer.open(serviceOf(src)+'/info.json');
   }catch{fallback()}
@@ -75,6 +84,22 @@ function drawScan(index,compare=false){
   const s=session, {r,pages,home}=s, pg=pages[index];
   if(!pg)return say('That scan is unavailable.');
   s.index=index;s.compare=compare;
+  s.ready=false;updateAction();
+  $('navigation').close();
+  $('compare').textContent=compare?'Single scan':'Compare';
+  $('scanName').textContent='Scan '+(index+1)+' ▾';
+  $('candidates').replaceChildren();
+  if(r.alternatives?.length){
+    add($('candidates'),'span','Try');
+    for(const [pos] of r.alternatives){
+      const b=add($('candidates'),'button','Scan '+pos);
+      b.disabled=!pages[pos-1];b.dataset.pos=pos;
+      b.setAttribute('aria-pressed',String(index+1===pos));
+      b.onclick=()=>drawScan(pos-1);
+    }
+  }
+  if(index!==home)add($('candidates'),'button','Original').onclick=()=>drawScan(home);
+  $('candidates').hidden=!$('candidates').children.length;
   const linked=index===home;
   choices[0].disabled=!linked;
   $('backScan').disabled=!pages[index-1];
@@ -84,8 +109,13 @@ function drawScan(index,compare=false){
   $('scan').value='Scan '+(index+1);
   $('canvas').textContent='Linked scan '+r.position+' · Library label '+r.label+
     (r.occurrences>1?' · repeated '+r.occurrences+' times':'');
-  const label=pg.label && pg.label!=='NP'?' · '+AoSReader.pageLabel(pg.label):'';
-  const caption=(linked?'Linked ':'Preview ')+(index+1)+label;
+  const label=pg.label && !/^(NP|\(?\d+\)?)$/.test(pg.label)?' · '+AoSReader.pageLabel(pg.label):'';
+  const caption=(linked?'Original':'Scan '+(index+1))+label;
+  $('answer').textContent=(compare?'Second scan is ':folio(r)?'This is ':'This is the fragment')+folio(r);
+  if(!r.verified)$('hint').textContent=compare?'Check the second scan. The original stays in the first pane.':
+    linked?'Turn pages with the arrows. Tap below when you find it.':
+      pg.dest?'Choosing this scan saves its link as a correction.':
+      'No page link available yet. Try the library in Details.';
   const frames=$('frames');
   for(const [el,destroy] of readers){
     if(compare&&el.dataset.fixed)continue;
@@ -95,7 +125,9 @@ function drawScan(index,compare=false){
     pane(frames,r.images[1],'Linked '+r.position);
     frames.firstChild.dataset.fixed='yes';
   }
-  pane(frames,pg.src,caption);
+  pane(frames,pg.src,caption,()=>{
+    if(s===session&&index===s.index){s.ready=true;updateAction()}
+  });
   $('strip').replaceChildren();
   for(const j of [index-1,index,index+1]){
     const b=add($('strip'),'button',pages[j]?(j===home?'Linked ':'Scan ')+(j+1):'—');
@@ -108,21 +140,15 @@ function drawScan(index,compare=false){
   $('library').replaceChildren();
   const url=pg.dest;
   link($('library'),url||pg.src,url?'Open scan '+(index+1):'Open image');
-  if(!linked&&url&&url!==r.url){
-    add($('library'),'button','Use as replacement').onclick=()=>{
-      if($('url').value&&$('url').value!==url&&!confirm('Replace the proposed correction?'))return;
-      $('url').value=url;edit('');$('saved').textContent='Proposed link saved. Choose Correct to record it.';
-    };
-  }
   const hash=new URLSearchParams({witness:r.id,scan:index+1,compare:compare?1:0});
   history.replaceState(null,'','#'+hash);
   link($('library'),location.href,'Permalink');
-  say((s.loaded?pages.length+' scans':'Neighbouring scans')+(linked?'':' · Preview only. Return to Linked to confirm.'));
+  say((s.loaded?pages.length+' scans':'Neighbouring scans')+(linked?'':' · Selecting this scan proposes a correction.'));
 }
 
 function compareCandidate(pos,url){
   if(session?.pages[pos-1])drawScan(pos-1,true);
-  else say('Scan not available yet. Open the candidate link or retry when the manifest loads.');
+  else flash('Scan unavailable. Use the library link in Details.');
 }
 
 async function openReader(r){
@@ -133,6 +159,7 @@ async function openReader(r){
   const requested=params.get('witness')===r.id&&params.has('scan')?Number(params.get('scan'))-1:home;
   const pair=params.get('witness')===r.id&&params.get('compare')==='1';
   params.delete('witness');
+  s.pending=requested!==home;
   drawScan(home);
   say('Loading the manuscript…');
   try{
@@ -147,8 +174,15 @@ async function openReader(r){
     }
     if(!all[home]?.src || serviceOf(all[home].src)!==serviceOf(r.images[1]))throw Error('Linked scan changed');
     s.pages=all.map(p=>p.src?p:null);
-    if(!s.pages[s.index])s.index=home;
+    if(!s.pages[s.index]){
+      s.pending=false;
+      drawScan(home);
+      return;
+    }
     s.loaded=true;
+    s.pending=false;
+    for(const b of $('candidates').querySelectorAll('[data-pos]'))b.disabled=!s.pages[b.dataset.pos-1];
+    updateAction();
     if(s.index===home && !s.compare && (requested!==home||pair) && s.pages[requested])
       drawScan(requested,pair);
     else {
@@ -159,6 +193,7 @@ async function openReader(r){
     }
   }catch{
     if(session===s){
+      s.pending=false;updateAction();
       if(s.index===home&&!s.compare&&pages[requested]&&(requested!==home||pair))drawScan(requested,pair);
       say('Full sequence unavailable or changed. Showing saved neighbours only.');
     }
@@ -185,6 +220,6 @@ window.addEventListener('DOMContentLoaded',()=>{
     drawScan(!s.compare&&s.index===s.home?next:s.index,!s.compare);
   };
   $('expand').hidden=!document.fullscreenEnabled;
-  $('expand').onclick=()=>document.fullscreenElement?document.exitFullscreen():$('reader').requestFullscreen();
+  $('expand').onclick=()=>{$('navigation').close();document.fullscreenElement?document.exitFullscreen():$('reader').requestFullscreen()};
   document.addEventListener('fullscreenchange',()=>{$('expand').textContent=document.fullscreenElement?'Exit':'Expand'});
 });

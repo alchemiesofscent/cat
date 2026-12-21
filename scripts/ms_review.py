@@ -107,6 +107,8 @@ def reconcile(rows, scans):
             k = b.ms_key(x['city'], x['fonds']+' '+x['cote'])
             if k:
                 shelf_index[k].add(x['cote_id'])
+    bamberg = {(x['work'], x['shelf'], x['url']): x
+               for x in json.loads((HERE/'bamberg.json').read_text())}
     seen = set()
     for r in rows:
         wid, shelf, target, url = (r[n] for n in ('work','shelfmark','start','url'))
@@ -123,6 +125,17 @@ def reconcile(rows, scans):
                     for cid in ids for d in b.PKDIG.get(cid, []))
         verified = bool(status == 'Same start' and linked and item.get('occurrences') == 1
                         and list(start(target)) == item['leaf'])
+        verification = 'Pinakes and IIIF' if verified else ''
+        source = bamberg.get((wid, shelf, url))
+        if source:
+            entry = source['entry']
+            # The BVB viewer selects a tree node by exact fragment, not by ordinal.
+            if (entry['li_attr']['fr'] == urlparse(url).fragment and start(target)
+                    and start(entry['text']) == start(target)):
+                verified = True
+                verification = 'Bamberg structural index'
+                item = dict(label=entry['text'], libraryIndex=source['source'],
+                            heading=source['path'][-1], leaf=start(target))
         other = sorted(shelf_index[key]) if not ids and len(shelf_index[key]) == 1 else []
         lab = item.get('label', '')
         conflict = bool(target and lab and lab != 'NP' and not lab.strip('()').isdigit()
@@ -138,7 +151,7 @@ def reconcile(rows, scans):
         seen.add(uid)
         yield dict(id=uid, work=wid, title=work['title_lat'], city=witness['city'], shelf=shelf,
                    target=target, folios=witness['folios'], url=url, metadata=r['metadata'],
-                   cotes=ids, other=other, conflict=conflict, ranges=ranges, status=status, linked=linked, verified=verified,
+                   cotes=ids, other=other, conflict=conflict, ranges=ranges, status=status, linked=linked, verified=verified, verification=verification,
                    sigla=sigla, **item)
 
 
@@ -159,11 +172,11 @@ def main():
     print('Verified', sum(r['verified'] for r in records), 'with images', sum('images' in r for r in records))
     with (HERE/'pinakes-review.csv').open('w', newline='') as f:
         writer = csv.writer(f, lineterminator='\n')
-        writer.writerow('id work shelf target cotes ranges status same_digital_object canvas_label occurrences check_label verified url'.split())
+        writer.writerow('id work shelf target cotes ranges status same_digital_object canvas_label occurrences check_label verified url verification'.split())
         for r in records:
             writer.writerow([r['id'],r['work'],r['shelf'],r['target'],' | '.join(r['cotes']),
                              ' | '.join(r['ranges']),r['status'],r['linked'],r.get('label',''),
-                             r.get('occurrences',''),r['conflict'],r['verified'],r['url']])
+                             r.get('occurrences',''),r['conflict'],r['verified'],r['url'],r['verification']])
     data = json.dumps(dict(records=records, retrieved=b.PK['retrieved']),ensure_ascii=False).replace('<','\\u003c')
     output = b.ROOT/'cache'/'folio-review.html'
     output.parent.mkdir(exist_ok=True)

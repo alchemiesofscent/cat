@@ -5,21 +5,23 @@ require an internet connection. If a browser blocks local files, serve the file
 from its own directory with `python3 -m http.server 8125 --bind 127.0.0.1` and
 visit http://127.0.0.1:8125/folio-review.html.
 
-Start with **Check scan label** in the evidence menu. Compare the linked leaf
-with its neighbours and the Pinakes cote. Candidate links use library labels
-and can include duplicates. Check the original viewer before deciding.
-Use J/K to move forward/back and 1/2/3/4 to confirm, correct, mark uncertain
-or mark a wrong manuscript. Enter the replacement URL before pressing 2.
-If a scan fails to load, use the library viewer. The queue prioritises witnesses
-with critical sigla. Search by work ID, title, shelfmark, city or Pinakes cote.
+Find the requested folio. Use the arrows to turn scans and tap **This is 72r**
+(or the number shown) when you see it. Cat compares the selected scan to
+the original link and records a confirmation or a proposed correction.
+It reuses the result only for untouched entries with the same city, shelfmark,
+scan and folio side. It never extrapolates an offset. **Undo** reverses the last
+answer including those related entries. **Skip** leaves an entry open.
 
-The split view, filters and JSON workflow adapt the extraction-pipeline
-transcription review. The shortcuts and TSV decisions follow the Berendes
-review tool in edition-workbench. Decisions stay in browser storage, tied to
-the file location or local server. **Export JSON** before moving the file or
-switching devices. Import merges by ID and prompts before replacing overlapping
-decisions. TSV is for reading in a spreadsheet. Neither export edits the public
-catalogue. Check corrections before recording them in the catalogue link tables.
+The queue puts embedded scans first. For external links open the library and
+check the page it lands on. If a different page is correct, paste its URL under
+**Details → Notes and manual corrections**. Use **Details** for Pinakes and sigla.
+Tap the scan number to jump to a folio, compare scans or copy a permalink.
+The arrows move between scans. J/K move between witnesses.
+
+**Menu → Save and transfer reviews** exports JSON for backup or import
+and TSV for spreadsheet review. Decisions stay in browser storage, tied to the
+file location or local server. Import merges by ID and prompts before replacing
+overlapping decisions. Nothing is published automatically.
 
 ## Evidence and rebuilding
 
@@ -38,13 +40,19 @@ Different start calls for review, particularly for composite works.
 No witness means no match in this snapshot. Shelfmark-only suggestions
 come from other works and cannot count towards verification.
 
-Automatic verification requires the same start, the same digital object
+Pinakes-based automatic verification requires the same start, the same digital object
 identified by a BnF ARK or Vatican manuscript ID, and a unique explicit recto
 or verso label on the exact linked canvas. False in same_digital_object
 means that match was not established. Scan numbers, repeated labels and
 unlabelled images cannot establish a leaf. The test verifies the start
 link only, without identifying the text or certifying the end folio.
 The original audit is retained as a historical baseline.
+
+For three Bamberg entries, bamberg.json preserves the library's structural
+index nodes. The library viewer matches the URN fragment to li_attr.fr.
+An exact match on work, shelfmark, URL, fragment and the target leaf in the
+saved library record resolves these separately from Pinakes. The CSV's
+verification column identifies the source.
 
 ## AoS Reader
 
@@ -54,14 +62,13 @@ nearest occurrence. Compare keeps the linked scan on the left (above on
 phones) while the other pane moves. Use the candidate buttons to inspect
 each occurrence, or enter another number. Drag to pan, pinch or use the
 zoom buttons, and choose Fit to reset. Linked returns to the catalogue scan.
-Use as replacement fills the correction field. Review the URL and press 2
-to record the correction. The permalink records the witness and comparison
+Select the second scan to record its URL as a correction. The permalink records the witness and comparison
 position without sharing notes or decisions.
 
 The reader loads the full IIIF sequence on demand for the 351 witnesses
 with saved image references. If the manifest is unavailable or the linked
 image no longer matches, the saved neighbours remain available. Failed tile
-loads fall back to a single image. The other 87 entries use library links.
+loads fall back to a single image. The other 87 entries use library links, including three already resolved at Bamberg.
 
 The Cat adapter in viewer.js uses the manifest, label and page-entry helpers
 in aos-reader.js adapted from the AoS Library Recipe Reader, aos-site

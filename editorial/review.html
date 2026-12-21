@@ -1,98 +1,137 @@
 <!doctype html>
 <html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex,nofollow"><title>Folio review · Ancient Greek Medical Authors</title>
+<meta name="robots" content="noindex,nofollow"><title>Find the folio · Ancient Greek Medical Authors</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#f8f6ef;color:#202e32;font:16px/1.45 system-ui,sans-serif}
-header,nav,.bar{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap}
-header,nav{padding:.8rem 2vw;border-bottom:1px solid #d5d4cb}
-header{background:#183c3b;color:white}header strong{font:1.55rem Georgia,serif;margin-right:auto}
-button,select,input,textarea,.file{font:inherit;background:white;color:#1b4444;border:1px solid #b9c5be;border-radius:5px;padding:.5rem .7rem;max-width:100%}
-button,select,.file{cursor:pointer}button:hover,.file:hover{background:#e5eee9}
-button:disabled{opacity:.4;cursor:default}input[type=search]{flex:1;min-width:12rem}
-input[type=url],textarea,#jump{width:100%}
-a{color:#126565;text-underline-offset:.18em}main{display:grid;grid-template-columns:55% 45%}
-article,aside{padding:1.4rem 2vw;min-width:0}aside{background:#203030;color:#faf8ed;align-self:start;position:sticky;top:0}
-aside a{color:#b6e4db}aside .bar{justify-content:space-between}
-#reader{margin-top:.7rem;font-size:.86rem}
-#frames{display:flex;gap:.45rem;margin:.5rem 0}
-.pane{min-width:0;flex:1;background:#101918;position:relative}
-.stage{height:clamp(260px,43vh,690px);overflow:auto}
+:root{--ink:#193533;--green:#14594d;--paper:#faf8f1;--rule:#d8d9cf}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.4 system-ui,sans-serif}
+button,select,input,textarea,.file{font:inherit;border:1px solid var(--rule);border-radius:9px;padding:.56rem .8rem;max-width:100%;background:white;color:var(--ink)}
+button,.file{touch-action:manipulation;cursor:pointer;font-weight:550;min-height:44px}
+button:disabled{opacity:.42;cursor:default}
+button:enabled:hover,.file:hover{filter:brightness(.93)}
+button:focus-visible,a:focus-visible{outline:3px solid #ca8738;outline-offset:2px}
+a{color:var(--green);text-underline-offset:.18em}
+[hidden]{display:none!important}
+.bar,header,footer,.row{display:flex;align-items:center;gap:.55rem}
+header{height:54px;border-bottom:1px solid var(--rule);padding:0 max(12px,calc((100vw - 1060px)/2));font-size:.92rem}
+header strong{font:1.2rem Georgia,serif}header button,.plain{border:0;background:transparent;color:var(--green);padding:.45rem}
+#prog{font-variant-numeric:tabular-nums;margin-right:auto;color:#53655f;font-size:.86rem}
+main{width:min(1060px,100%);margin:auto;height:calc(100vh - 54px);height:calc(100dvh - 54px);min-height:465px;display:flex;flex-direction:column;padding:0 12px}
+#task{text-align:center;padding:clamp(7px,1.8vh,19px) 0}
+#shelf{font-weight:550;font-size:.94rem;color:#48625b}
+h1,h2{font:normal clamp(1.7rem,4vh,2.4rem)/1.16 Georgia,serif;margin:.15rem 0}
+h1 b{color:var(--green)}
+#hint,.hint,small{font-size:.88rem;color:#566760}
+#hint{margin:.35rem 0 0}
+#reader,#external{flex:1;min-height:0;display:flex;flex-direction:column}
+#frames{display:flex;flex:1;min-height:0;gap:4px;overflow:hidden;border-radius:12px;background:#1a2828;color:white}
+.pane{display:flex;flex:1;min-width:0;min-height:0;flex-direction:column;position:relative}
+.stage{flex:1;min-height:0;overflow:auto;position:relative}
 .stage>img{width:100%;cursor:zoom-in}
 .stage>img.zoom{width:210%;max-width:none;cursor:zoom-out}
-.pane .bar{padding:.35rem .5rem;background:#304341}
+.stage.loading:after{content:"Loading image…";position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;background:#172626d9}
+.pane .bar{background:#263b39;min-height:39px;font-size:.85rem;padding:0 .6rem;gap:.25rem}
 .pane span{flex:1}
-aside button,#scan{font-size:.875rem;padding:.38rem .55rem}
-aside button[aria-pressed=true]{background:#f8da9f;color:#203030}
-#scan{width:8rem;flex:1}
-#reader .bar{gap:.35rem}
-#reader .controls{justify-content:flex-start}
-#readerStatus{min-height:1.6em;display:block;margin:.25rem 0;color:#ffdea3}
-#strip button{font-size:.8rem}
-#library{font-size:.85rem}
-#frames.dual .stage{height:40vh}
-aside{max-height:100vh;overflow:auto;scrollbar-width:thin}
-@media(max-width:850px){aside{max-height:none}.stage,#frames.dual .stage{height:36vh}}
-@media(max-width:520px){#frames.dual{flex-direction:column}#frames.dual .stage{height:27vh}}
-#reader:fullscreen{background:#203030;padding:1rem;overflow:auto}
-#reader:fullscreen .stage{height:62vh}
-#strip{display:grid;grid-template-columns:repeat(3,1fr);gap:.6rem;margin-top:.7rem}
-#strip button{padding:.25rem;background:#364948;color:white;border:2px solid transparent}
-#strip button[aria-pressed=true]{border-color:#f7d28f}
-#strip img{display:block;width:100%;height:9vh;object-fit:cover;object-position:top}
-h1,h2{font:1.8rem/1.18 Georgia,serif;margin:.45rem 0}h2{font-size:1.25rem}
-p{margin:.65rem 0}small,.hint,footer{font-size:.86rem}small,.hint{color:#546560}aside small{color:#d5e0dc}
-.panel{padding:.8rem 1rem;border-left:4px solid #368075;background:#e6eeea;margin:1rem 0}
-.warn{background:#fff0d3;border-color:#ad7532}
-label{display:block;margin:.7rem 0 .25rem;font-size:.9rem;font-weight:600}
-#actions{display:grid;grid-template-columns:1fr 1fr;gap:.5rem}
-#actions button[aria-pressed=true]{background:#12615b;color:white;border-color:#12615b}
-#actions button[data-v=wrong][aria-pressed=true]{background:#953c2d}
-footer{padding:1rem 2vw;border-top:1px solid #d5d4cb}
-#message{background:#ffe5b2;color:#662e14;margin:0;padding:0 2vw}
-[hidden]{display:none!important}
-@media(max-width:850px){main{display:flex;flex-direction:column}aside{width:100%;position:static}article{width:100%}article,aside{padding:1rem}header strong{width:100%}nav>*{flex:1}#strip img{height:60px}}
+.pane button{color:white;min-width:42px;min-height:39px;border:0;background:transparent;padding:.1rem .35rem;font-size:1rem}
+.pane a{color:white}
+#scans{justify-content:center;gap:1rem;padding:7px 0}
+#scans button{min-width:48px}
+#scanName{min-width:9rem;font-variant-numeric:tabular-nums}
+#candidates{display:flex;gap:.4rem;justify-content:center;align-items:center;font-size:.87rem;flex-wrap:wrap;margin-bottom:6px}
+#candidates button{min-height:38px;padding:.3rem .6rem}
+#candidates button[aria-pressed=true]{background:#e2eee8;border-color:var(--green)}
+footer{justify-content:center;gap:.7rem;padding:4px 0 calc(10px + env(safe-area-inset-bottom))}
+footer button{min-height:50px}
+.primary{color:white;background:var(--green);border:0;border-radius:10px;font-weight:600;display:inline-block;text-decoration:none;padding:.75rem 1rem}
+#answer{flex:1;max-width:370px;font-size:1.08rem}
+#external,#finished{align-items:center;text-align:center;justify-content:center;padding:1rem;background:#efeee5;border-radius:12px}
+#external p{max-width:27rem}
+#finished{margin:auto;max-width:36rem}
+#message{position:fixed;top:3px;left:50%;transform:translateX(-50%);background:#173e38;color:white;padding:.6rem 1rem;border-radius:8px;z-index:5;max-width:94%;width:max-content;text-align:center}
+#message:empty{display:none}
+dialog{background:var(--paper);color:inherit;border:none;border-radius:16px;width:min(94vw,540px);max-height:88dvh;padding:1.1rem;box-shadow:0 16px 70px #11292240}
+dialog::backdrop{background:#0b211f88}
+dialog h2{font-size:1.5rem;margin-right:auto}
+dialog .row{flex-wrap:wrap;margin:.6rem 0}
+dialog select,dialog input,dialog textarea{width:100%;margin:.2rem 0}
+dialog label{font-size:.92rem;font-weight:600}
+dialog details{padding:.75rem 0;border-top:1px solid var(--rule)}
+summary{cursor:pointer;font-weight:600}
+#strip{display:flex;gap:.4rem;margin:1rem 0}#strip button{flex:1;padding:.25rem;font-size:.8rem}
+#strip img{width:100%;height:65px;object-fit:cover;display:block}
+#strip button[aria-pressed=true]{border:2px solid var(--green)}
+#seek input{flex:1;min-width:7rem}
+#evidence{border-left:3px solid #81a293;padding:.3rem .8rem;background:#edf1ea;margin:.7rem 0}
+#actions{display:flex;flex-wrap:wrap;gap:.35rem}
+#actions button[aria-pressed=true]{background:#d5e7db}
+#reader:fullscreen{background:var(--paper);padding:.5rem}
+@media(max-width:600px){
+ header{gap:.3rem}header strong{font-size:1.08rem}header button{padding:.35rem}
+ #frames.dual{flex-direction:column}
+ #task{padding:.5rem 0}main{padding:0 9px}
+ #hint{font-size:.84rem}#prog{font-size:.78rem}
+ #scans{gap:.5rem}footer{gap:.35rem}
+ #shelf{font-size:.88rem}
+}
+@media(max-height:590px){main{min-height:460px}#hint{display:none}}
 </style>
 <header><strong>Folio review</strong><span id="prog"></span>
-<button id="json">Export JSON</button><button id="tsv">TSV</button>
-<label class="file" style="margin:0">Import JSON<input hidden id="load" type="file" accept=".json"></label></header>
-<p id="message" role="alert"></p>
-<nav>
+<button id="undo" disabled>Undo</button><button id="menu">Menu ☰</button></header>
+<div id="message" role="status"></div>
+<main id="card">
+<section id="task"><div id="shelf"></div><h1 id="question"></h1><p id="hint"></p></section>
+<section id="reader" aria-label="AoS manuscript reader" hidden>
+<div id="frames"></div>
+<div class="bar" id="scans">
+<button id="backScan" aria-label="Previous scan">←</button>
+<button class="plain" id="scanName" aria-label="Scan navigation and comparison"></button>
+<button id="forwardScan" aria-label="Next scan">→</button>
+</div>
+<div id="candidates"></div>
+</section>
+<section id="external" hidden>
+<strong id="extTitle">View this scan at the library</strong>
+<p id="extHelp">Open the link, check the page it lands on, then return here.</p>
+<a id="extLink" class="primary" target="_blank" rel="noopener noreferrer">Open library scan</a>
+<button id="otherLink" class="plain">I found it on a different scan</button>
+</section>
+<footer><button id="details" class="plain">Details</button><button class="primary" id="answer"></button><button id="skip">Skip</button></footer>
+</main>
+<section id="finished" hidden><h1 id="finishTitle"></h1><p id="finishInfo"></p><button id="restart">Review skipped scans</button> <button class="primary" id="exportEnd">Export JSON</button></section>
+<dialog id="tools">
+<div class="row"><h2>Review menu</h2><button class="close">Close</button></div>
+<p class="hint">Find the requested side of the leaf. The front is recto (r) and the back is verso (v). On a two-page scan either side can be the answer.</p>
+<label for="jump">Jump to a witness</label><select id="jump"></select>
+<div class="row"><button id="prev">Previous witness</button><button id="next">Next witness</button></div>
+<details><summary>Search and filter</summary>
 <input id="search" type="search" placeholder="Shelfmark, work, author or cote" aria-label="Search">
 <select id="filter" aria-label="Review status"><option value="open">Manual queue</option><option value="todo">Unreviewed</option><option value="done">Reviewed</option><option value="correct">Corrected</option><option value="flag">Uncertain</option><option value="wrong">Wrong manuscript</option><option value="auto">Auto-verified</option><option value="all">All entries</option></select>
 <select id="pk" aria-label="Pinakes comparison"><option value="">All Pinakes results</option></select>
 <select id="mode" aria-label="Evidence"><option value="">All evidence</option><option value="conflict">Check scan label</option><option value="image">With images</option><option value="external">Viewer only</option><option value="siglum">With sigla</option></select>
-</nav>
-<main>
-<aside>
-<div class="bar"><button id="prev">← Previous</button><span id="count" aria-live="polite"></span><button id="next">Next →</button></div>
-<section id="reader" aria-label="AoS manuscript reader" hidden>
-<form id="seek" class="bar controls">
-<button type="button" id="backScan" aria-label="Previous scan">−1</button>
-<input id="scan" aria-label="Scan or folio" placeholder="Scan 12 or 4v" autocomplete="off">
-<button>Go</button><button type="button" id="forwardScan" aria-label="Next scan">+1</button>
-<button type="button" id="homeScan">Linked</button>
-<button type="button" id="compare" aria-pressed="false">Compare</button>
-<button type="button" id="expand">Expand</button>
-</form>
-<div id="frames"></div><div id="strip"></div>
-<small id="readerStatus" role="status"></small>
-<div class="bar" id="library"></div>
-</section>
-<p class="bar" id="viewer"></p><small id="canvas"></small>
-</aside>
-<article id="card">
-<select id="jump" aria-label="Jump to witness"></select>
-<p id="author"></p><h1 id="title"></h1><h2 id="shelf"></h2>
-<p id="sigla"></p><div class="panel" id="evidence"></div>
-<div id="actions"><button data-v="confirm">1 · Confirm</button><button data-v="correct">2 · Correct</button><button data-v="flag">3 · Uncertain</button><button data-v="wrong">4 · Wrong manuscript</button></div>
+<p id="count"></p>
+</details>
+<details><summary>Save and transfer reviews</summary>
+<p>Changes stay in this browser. Export JSON to keep a backup or move to another device. Nothing is published automatically.</p>
+<div class="row"><button id="json">Export JSON</button><button id="tsv">TSV</button>
+<label class="file">Import JSON<input hidden id="load" type="file" accept=".json"></label></div></details>
+<p id="storage" role="status"></p></dialog>
+<dialog id="navigation">
+<div class="row"><h2>Browse scans</h2><button class="close">Close</button></div>
+<form id="seek" class="row"><input id="scan" aria-label="Scan number or folio" placeholder="Scan 12 or 4v"><button>Go</button></form>
+<div id="strip"></div><div class="row"><button id="homeScan">Original scan</button><button id="compare">Compare</button><button id="expand">Expand</button></div>
+<small id="readerStatus" role="status"></small><p class="row" id="library"></p></dialog>
+<dialog id="info">
+<div class="row"><h2>Witness details</h2><button class="close">Close</button></div>
+<p id="author"></p><strong id="title"></strong><p id="sigla"></p>
+<p class="row" id="viewer"></p><small id="canvas"></small><div id="evidence"></div>
+<small>Pinakes (IRHT) snapshot <span id="date"></span></small>
+<p id="decision"></p>
+<details id="manual"><summary>Notes and manual corrections</summary>
+<div id="actions"><button data-v="confirm">Confirm original</button><button data-v="correct">Save corrected URL</button><button data-v="flag">Uncertain</button><button data-v="wrong">Wrong manuscript</button></div>
 <label for="url">Replacement link</label><input id="url" type="url" placeholder="https://…">
 <label for="note">Editorial note</label><textarea rows="3" id="note" placeholder="Record the correction, visible number or reason for doubt."></textarea>
 <div class="bar"><button id="clear">Clear decision</button><span id="saved" role="status"></span></div>
-<p class="hint">J / K · next / previous witness. Drag to pan. Pinch or use + and − to zoom. Type scan 12 or a folio such as 4v. Confirm only after checking the linked leaf. A matching Pinakes entry alone cannot establish the scan number.</p>
-</article></main>
-<footer>Ancient Greek Medical Authors · Editorial copy · Pinakes (IRHT) snapshot <span id="date"></span>.
-Decisions stay in this browser. Export JSON before moving or replacing this file. Import restores decisions by witness ID. No edits are published.</footer>
+</details></dialog>
 <script>
 /* __vendor/LICENSE.txt__ */
 __vendor/openseadragon.min.js__
@@ -118,6 +157,7 @@ function link(where,url,text){
 function add(parent,tag,text){
   const el=document.createElement(tag);el.textContent=text;parent.append(el);return el;
 }
+let fault=false;
 function restore(rows){
   const batch=new Map();
   for(const d of rows){
@@ -128,23 +168,136 @@ function restore(rows){
   }
   for(const [id,d] of batch)decisions.set(id,d);
 }
-try{restore(JSON.parse(localStorage.getItem(key)||'[]'))}catch{$('message').textContent='Local decisions unavailable. Export before closing.'}
+try{restore(JSON.parse(localStorage.getItem(key)||'[]'))}catch{fault=true;$('message').textContent='Local decisions unavailable. Export before closing.'}
 function snapshot(){
   return [...decisions].map(([id,d])=>({id,...d}));
 }
 function save(){
   try{localStorage.setItem(key,JSON.stringify(snapshot()));$('saved').textContent='Saved locally'}
-  catch{$('message').textContent='Browser storage unavailable. Export JSON to keep this session.'}
+  catch{fault=true;$('message').textContent='Browser storage unavailable. Export JSON to keep this session.'}
   progress();
 }
-function progress(){
-  const done=records.filter(r=>!r.verified&&decisions.get(r.id)?.status).length;
-  const auto=records.filter(r=>r.verified).length;
-  $('prog').textContent=done+' / '+(records.length-auto)+' reviewed · '+auto+' automatic';
-  for(const b of choices)b.setAttribute('aria-pressed',decisions.get(current?.id)?.status===b.dataset.v);
+const skipped=new Set();
+let previous=null, temporary, opened=false;
+function flash(text){
+  if(fault)return;
+  clearTimeout(temporary);$('message').textContent=text;
+  temporary=setTimeout(()=>$('message').textContent='',2400);
 }
+function folio(r){
+  if(/^\d+$/.test(r.target))return r.target+'r';
+  return r.target.replace(/rv$/,'r');
+}
+function progress(){
+  const pending=records.filter(r=>!r.verified&&!decisions.get(r.id)?.status);
+  $('prog').textContent=pending.length+' left';
+  $('undo').disabled=!previous;
+  const d=decisions.get(current?.id);
+  $('decision').textContent=({confirm:'Original link confirmed.',correct:'Replacement link recorded.',flag:'Marked uncertain.',wrong:'Marked as a different manuscript.'})[d?.status]||'No decision recorded.';
+  for(const b of choices)b.setAttribute('aria-pressed',d?.status===b.dataset.v);
+}
+function showTask(r){
+  const f=folio(r);
+  $('shelf').textContent=r.shelf;
+  $('question').textContent=f?'Find folio '+f:'Find the fragment';
+  $('hint').textContent=f?(r.images?'Use the arrows to turn pages. Tap below when you find it.':'Check the scan the library link opens.'):'Check the fragment against the shelfmark.';
+  $('answer').textContent=f?'This is '+f:'This is the fragment';
+  $('answer').disabled=true;
+  $('manual').open=false;
+  $('external').hidden=!!r.images;
+  opened=false;
+  $('extLink').href=r.url;
+  $('extTitle').textContent=r.libraryIndex?r.heading:'View this scan at the library';
+  $('answer').hidden=r.verified;
+  $('skip').textContent=r.verified?'Review next':'Skip';
+  $('otherLink').hidden=true;
+  $('manual').hidden=r.verified;
+  $('extHelp').textContent='The scan opens in a new tab. Come back here to record what you found.';
+  if(r.verified){
+    $('question').textContent='Folio '+f+' confirmed';
+    $('hint').textContent=r.verification+' · No action needed.';
+    if(r.libraryIndex)$('extHelp').textContent='Bamberg lists scan '+r.url.split('#')[1]+' as '+r.label+'.';
+  }
+  if(!r.images){
+    $('canvas').textContent='Library viewer only';
+    history.replaceState(null,'','#witness='+r.id);
+  }else openReader(r);
+}
+function activeScan(){
+  if(!current)return null;
+  if(!session)return opened?current.url:null;
+  if(!session.ready || session.pending)return null;
+  const p=session.pages[session.index];
+  return session.home===session.index?current.url:p?.dest;
+}
+function updateAction(){
+  $('answer').disabled=!activeScan();
+}
+function related(r){
+  const f=folio(r), image=r.images?.[1]||r.url;
+  if(!/^\d+[rv]$/.test(f))return [r];
+  return records.filter(x=>x===r||(!x.verified&&x.shelf===r.shelf&&x.city===r.city&&
+    folio(x)===f&&(x.images?.[1]||x.url)===image&&!decisions.has(x.id)));
+}
+function accept(){
+  const url=activeScan();
+  if(!url||current.verified)return;
+  const corrected=url!==current.url, group=related(current);
+  const old=decisions.get(current.id);
+  if(old&&(old.status||old.url)&&!confirm('Replace your earlier decision for this witness?'))return;
+  previous={id:current.id,entries:group.map(r=>[r.id,decisions.get(r.id)])};
+  for(const r of group){
+    decisions.set(r.id,{status:corrected?'correct':'confirm',url:corrected?url:'',note:decisions.get(r.id)?.note||''});
+    skipped.delete(r.id);
+  }
+  save();
+  advance();
+  flash((corrected?'Correction saved':'Link confirmed')+(group.length>1?' for '+group.length+' entries':''));
+}
+function advance(){
+  const next=[...list.slice(cursor+1),...list.slice(0,cursor)].find(r=>!skipped.has(r.id)&&!decisions.get(r.id)?.status&&!r.verified);
+  if(next){refresh(next.id);return}
+  finish();
+}
+function finish(){
+  closeReader();
+  $('card').hidden=true;$('finished').hidden=false;
+  $('count').textContent=list.length+' entries';
+  const left=list.filter(r=>!r.verified&&!decisions.get(r.id)?.status).length;
+  $('finishTitle').textContent=!list.length?'No matches':left?'End of this pass':'No more scans in this selection';
+  $('finishInfo').textContent=left?left+' skipped. These are still open.':'Use Menu to choose another selection or export your work.';
+  $('restart').hidden=!left;
+}
+function resetFilters(){
+  $('search').value='';$('mode').value='';$('pk').value='';$('filter').value='open';
+}
+$('answer').onclick=accept;
+$('skip').onclick=()=>{
+  if(current.verified){resetFilters();refresh();return}
+  skipped.add(current.id);advance();
+};
+$('undo').onclick=()=>{
+  if(!previous)return;
+  const {id,entries}=previous;previous=null;
+  for(const [k,v] of entries)v?decisions.set(k,v):decisions.delete(k);
+  save();resetFilters();if(byId.get(id).verified)$('filter').value='auto';
+  refresh(id);flash('Undone');
+};
+$('restart').onclick=()=>{skipped.clear();refresh(list.find(r=>!decisions.get(r.id)?.status)?.id)};
+$('details').onclick=()=>$('info').showModal();
+$('menu').onclick=()=>$('tools').showModal();
+$('scanName').onclick=()=>$('navigation').showModal();
+$('extLink').onclick=()=>{
+  if(current.verified)return;
+  opened=true;updateAction();$('otherLink').hidden=false;
+  $('extHelp').textContent='If the original link opened the requested page, tap the green button below.';
+};
+$('otherLink').onclick=()=>{$('info').showModal();$('manual').open=true;$('url').focus()};
+for(const b of document.querySelectorAll('.close'))b.onclick=()=>b.closest('dialog').close();
+$('exportEnd').onclick=()=>download(false);
 function valid(value){try{return ['http:','https:'].includes(new URL(value).protocol)}catch{return false}}
 function edit(status){
+  previous=null;
   const note=$('note').value,url=$('url').value.trim();
   if(status==='correct'&&!valid(url)){
     if(document.activeElement!==$('url')){$('url').focus();$('saved').textContent='Enter the corrected URL first.';return}
@@ -156,29 +309,25 @@ function edit(status){
 }
 function show(index){
   cursor=index;current=list[index];const r=current;
-  $('card').hidden=!r;
+  $('finished').hidden=!!r; $('card').hidden=!r;
   $('count').textContent=r?(index+1)+' / '+list.length:'No matches';
   $('prev').disabled=!r||index===0;$('next').disabled=!r||index===list.length-1;
   closeReader();
   for(const id of ['viewer','canvas','author','sigla','evidence','saved'])$(id).replaceChildren();
-  progress();if(!r)return;
+  progress();if(!r){finish();return}
   $('jump').value=r.id;
   try{localStorage.setItem(key+'.last',r.id)}catch{}
   link($('viewer'),r.url,'Open library viewer');
   if(r.metadata)link($('viewer'),r.metadata,'Manifest');
 
-  if(r.images)openReader(r);
-  else {
-    $('canvas').textContent='Open the library viewer to inspect this witness.';
-    history.replaceState(null,'','#witness='+r.id);
-  }
+  showTask(r);
   link($('author'),'https://alchemiesofscent.github.io/cat/authors/'+r.work.replace(/-\d+$/,'')+'.html#'+r.work,r.work);
   $('title').textContent=r.title;
-  $('shelf').textContent=r.city+' · '+r.shelf+' · '+(r.target?'f. '+r.target:'No start recorded');
   for(const [sig,ed,url] of r.sigla)link($('sigla'),url,sig+' ('+ed+')');
   const panel=$('evidence');
   panel.className='panel'+(r.status==='Same start'&&!r.conflict?'':' warn');
-  add(panel,'strong',r.verified?'Auto-verified · unique folio label': 'Pinakes · '+r.status);
+  add(panel,'strong',r.verified?r.verification+' · '+r.label: 'Pinakes · '+r.status);
+  if(r.libraryIndex){add(panel,'p',r.heading);link(panel,r.libraryIndex,'Library index')}
   add(panel,'p','Catalogue '+(r.folios||'—')+' · Pinakes '+(r.ranges.filter(Boolean).join(' / ')||'—'));
   for(const id of r.cotes)link(panel,'https://pinakes.irht.cnrs.fr/notices/cote/'+id+'/','Cote '+id);
   if(r.conflict)add(panel,'p','Check the linked scan. Its library label is “'+r.label+'”.');
@@ -187,7 +336,7 @@ function show(index){
     for(const [pos,label,url] of r.alternatives){
       link(panel,url,'Scan '+pos+' · '+label);
       const preview=add(panel,'button','Compare '+pos);
-      preview.onclick=()=>compareCandidate(pos,url);
+      preview.onclick=()=>{$('info').close();compareCandidate(pos,url)};
       add(panel,'br','');
     }
     add(panel,'br','');
@@ -208,23 +357,33 @@ function refresh(keep){
       &&(!mode||(mode==='conflict'&&r.conflict)||(mode==='external'&&!r.images)||(mode==='image'&&r.images)||(mode==='siglum'&&r.sigla.length))
       &&[r.work,r.title,r.shelf,r.city,...r.cotes].join(' ').toLowerCase().includes(q);
   });
+  list.sort((a,b)=>Number(!!b.images)-Number(!!a.images));
   $('jump').replaceChildren(...list.map(r=>new Option(r.shelf+' · '+r.target+' · '+r.work,r.id)));
-  show(Math.max(0,list.findIndex(r=>r.id===keep)));
+  const i=list.findIndex(r=>r.id===keep);
+  if(i<0&&filter==='open'&&list.length&&list.every(r=>decisions.get(r.id)?.status)){finish();return}
+  show(i>=0?i:Math.max(0,list.findIndex(r=>!decisions.get(r.id)?.status)));
 }
 function move(step){
-  const dest=list[cursor+step];if(dest)refresh(dest.id);
+  const dest=list[cursor+step];if(dest){refresh(dest.id);$('tools').close()}
 }
 for(const s of new Set(records.map(r=>r.status)))$('pk').add(new Option(s+' ('+records.filter(r=>r.status===s).length+')',s));
 for(const id of ['search','filter','mode','pk'])$(id).oninput=()=>refresh();
-$('jump').onchange=()=>show($('jump').selectedIndex);
+$('jump').onchange=()=>{show($('jump').selectedIndex);$('tools').close()};
 $('prev').onclick=()=>move(-1);$('next').onclick=()=>move(1);
-for(const b of choices)b.onclick=()=>edit(b.dataset.v);
+for(const b of choices)b.onclick=()=>{
+  if(b.dataset.v==='confirm'&&session?.home!==session?.index)return;
+  edit(b.dataset.v);
+  if(decisions.get(current.id)?.status===b.dataset.v){
+    $('info').close();advance();flash('Decision saved');
+  }
+};
 for(const id of ['note','url'])$(id).oninput=()=>edit(decisions.get(current.id)?.status||'');
 $('clear').onclick=()=>edit('');
 document.addEventListener('keydown',e=>{
-  if(!current||e.ctrlKey||e.altKey||e.metaKey||e.repeat||e.target.matches('input,textarea,select'))return;
+  if(!current||$('card').hidden||document.querySelector('dialog[open]')||e.ctrlKey||e.altKey||e.metaKey||e.repeat||e.target.matches('input,textarea,select'))return;
   if(e.key==='j'||e.key==='k')move(e.key==='j'?1:-1);
-  if(/^[1-4]$/.test(e.key))choices[Number(e.key)-1].click();
+  if(session&&e.key==='ArrowLeft')$('backScan').click();
+  if(session&&e.key==='ArrowRight')$('forwardScan').click();
 });
 function download(tsv){
   const rows=snapshot().map(d=>{
@@ -243,7 +402,7 @@ $('load').onchange=async e=>{
     const pack=JSON.parse(await e.target.files[0].text());
     if(pack.format!==key||!Array.isArray(pack.records))throw Error('Use an exported review JSON file.');
     if(pack.records.some(d=>decisions.has(d.id))&&!confirm('Replace overlapping decisions with the imported ones?'))return;
-    restore(pack.records);save();refresh(current?.id);$('saved').textContent='Imported '+pack.records.length+' entries';
+    restore(pack.records);previous=null;save();refresh();$('storage').textContent='Imported '+pack.records.length+' entries';
   }catch(err){$('message').textContent='Import failed. '+err.message}
   finally{e.target.value=''}
 };
@@ -252,5 +411,5 @@ try{last=localStorage.getItem(key+'.last')}catch{}
 const params=new URLSearchParams(location.hash.slice(1));
 const shared=byId.get(params.get('witness'));
 if(shared?.verified)$('filter').value='auto';
-refresh(shared?.id||last);
+refresh(shared?.id||(!decisions.get(last)?.status?last:null));
 </script></html>

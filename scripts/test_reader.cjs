@@ -27,3 +27,15 @@ assert.equal(resolvePageEntry('147r',paris,0),0);
 assert.equal(context.libraryUrl({url:'https://gallica.bnf.fr/ark:/12148/test/f1.item'},paris[0]),
   'https://gallica.bnf.fr/ark:/12148/test/f319.item');
 console.log('Reader checks passed');
+
+// A shared scan may contain two different sides. Reuse an answer only for the same side.
+const template=fs.readFileSync('editorial/review.html','utf8');
+const witness={id:'a',city:'Paris',shelf:'Grec 1',target:'72',url:'https://example.org/a'};
+const records=[witness, ...[{target:'72r'},{target:'72v'},{shelf:'Grec 2'},{verified:true},
+  {url:'https://example.org/b'},{id:'protected'}].map((x,i)=>({...witness,id:String(i),...x}))];
+const test={records,decisions:new Map([['protected',{status:'wrong'}]])};
+for(const name of ['folio','related']){
+  vm.runInNewContext(template.match(new RegExp('function '+name+'\\([^]*?\\n}'))[0],test);
+}
+assert.deepEqual(test.related(witness).map(x=>x.id),['a','0']);
+console.log('Shared-scan checks passed');

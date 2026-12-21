@@ -1,0 +1,60 @@
+[
+  {
+    "url": "https://nbn-resolving.org/urn:nbn:de:bvb:22-dtl-0000003730#0149",
+    "work": "anthimus-001",
+    "shelf": "Bamb. L III 8",
+    "source": "http://digital.bib-bvb.de/view/bvb_mets/getStructMap.jsp?pid=4685473&parta=DE-22&au=BAY01",
+    "retrieved": "2026-12-21",
+    "path": [
+      "Collectanea medica (sogenanntes Lorscher Arzneibuch) - Staatsbibliothek Bamberg Msc.Med.1",
+      "Epistula Anthimi ad Theodoricum regem"
+    ],
+    "entry": {
+      "text": "72r",
+      "id": "DTL548",
+      "li_attr": {
+        "pid": "4685622",
+        "fr": "0149"
+      }
+    }
+  },
+  {
+    "url": "https://nbn-resolving.org/urn:nbn:de:bvb:22-dtl-0000003730#0051",
+    "work": "plinius-secundus-iunior-001",
+    "shelf": "Bamb. Med. 1",
+    "source": "http://digital.bib-bvb.de/view/bvb_mets/getStructMap.jsp?pid=4685473&parta=DE-22&au=BAY01",
+    "retrieved": "2026-12-21",
+    "path": [
+      "Collectanea medica (sogenanntes Lorscher Arzneibuch) - Staatsbibliothek Bamberg Msc.Med.1",
+      "Curationes (Lorscher Arzneibuch)",
+      "Buch 2"
+    ],
+    "entry": {
+      "text": "23r",
+      "id": "DTL569",
+      "li_attr": {
+        "pid": "4685524",
+        "fr": "0051"
+      }
+    }
+  },
+  {
+    "url": "https://nbn-resolving.org/urn:nbn:de:bvb:22-dtl-0000087124#0188",
+    "work": "plinius-secundus-iunior-001",
+    "shelf": "Bamb. Med. 2",
+    "source": "http://digital.bib-bvb.de/view/bvb_mets/getStructMap.jsp?pid=13420628&parta=DE-22&au=BAY01",
+    "retrieved": "2026-12-21",
+    "path": [
+      "Medizinische Sammelhandschrift - Staatsbibliothek Bamberg Msc.Med.2",
+      "Plinius II., De physica"
+    ],
+    "entry": {
+      "text": "93v",
+      "id": "DTL2087",
+      "li_attr": {
+        "pid": "13421289",
+        "fr": "0188"
+      }
+    }
+  }
+]
