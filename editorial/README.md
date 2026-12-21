@@ -1,6 +1,6 @@
 # Folio review
 
-Open the [editorial page](https://alchemiesofscent.github.io/cat/folio-review.html) or save its HTML for local use. It is publicly accessible but omitted from site navigation. The file contains the queue. Images and catalogue links
+Open the [editorial page](https://alchemiesofscent.github.io/cat/folio-review.html) or [download the standalone file from v0.6](https://github.com/alchemiesofscent/cat/raw/refs/tags/v0.6/docs/folio-review.html) for local use. It is publicly accessible but omitted from site navigation. The file contains the queue. Images and catalogue links
 require an internet connection. If a browser blocks local files, serve the file
 from its own directory with `python3 -m http.server 8125 --bind 127.0.0.1` and
 visit http://127.0.0.1:8125/folio-review.html.
@@ -17,6 +17,8 @@ check the page it lands on. If a different page is correct, paste its URL under
 **Details → Notes and manual corrections**. Use **Details** for Pinakes and sigla.
 Tap the scan number to jump to a folio, compare scans or copy a permalink.
 The arrows move between scans. J/K move between witnesses.
+
+Opening a local copy starts a separate browser session. Export and import JSON to transfer previous decisions.
 
 **Menu → Save and transfer reviews** exports JSON for backup or import
 and TSV for spreadsheet review. Decisions stay in browser storage, tied to the
@@ -61,8 +63,8 @@ mean scans. When the library repeats a folio label, the reader selects its
 nearest occurrence. Compare keeps the linked scan on the left (above on
 phones) while the other pane moves. Use the candidate buttons to inspect
 each occurrence, or enter another number. Drag to pan, pinch or use the
-zoom buttons, and choose Fit to reset. Linked returns to the catalogue scan.
-Select the second scan to record its URL as a correction. The permalink records the witness and comparison
+zoom buttons, and choose Fit to reset. Original returns to the catalogue scan.
+In Compare mode, use the button below the images to select the second scan. The permalink records the witness and comparison
 position without sharing notes or decisions.
 
 The reader loads the full IIIF sequence on demand for the 351 witnesses
