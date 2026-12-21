@@ -4,6 +4,13 @@ Each version is published as a release on GitHub. Corrections to the source tabl
 [CORRECTIONS.md](CORRECTIONS.md); shelfmarks and links checked against Pinakes in [PINAKES-CHECK.md](PINAKES-CHECK.md);
 the sigla review list is [SIGLA-CHECK.md](SIGLA-CHECK.md). The manuscript data from MediManus are refreshed every week.
 
+## v0.8 · 21 Dec 2026
+Facing pages and visual folio checks
+- Confirm a folio whenever the requested side is visible. For example, a spread showing 2v–3r satisfies a request for 2v. To record both sides, choose Other folio and select the two-page spread option. Recording advances to the next witness.
+- The Vision matches queue contains 151 provisional matches supported by consecutive scans and Pinakes. In 102 cases the requested recto is visible. In 49 cases the preceding scan shows the recto and the requested verso likely faces the next recto.
+- Use Needs a human check to focus on the remaining cases. The full queue still includes every provisional match. No visual suggestion changes a catalogue link or counts as a verified folio.
+- Open the Scan menu for high-resolution views of the top and bottom right corners on supported BnF and Vatican scans.
+
 ## v0.7 · 21 Dec 2026
 Record the folio on an off-target scan
 - Other folio saves what is visible and suggests a scan to inspect. Single sides and facing openings use different counts. A suggestion never confirms or changes a catalogue link.
