@@ -45,3 +45,26 @@ means that match was not established. Scan numbers, repeated labels and
 unlabelled images cannot establish a leaf. The test verifies the start
 link only, without identifying the text or certifying the end folio.
 The original audit is retained as a historical baseline.
+
+## AoS Reader
+
+Enter a scan number or a labelled folio such as 147r. Bare numbers always
+mean scans. When the library repeats a folio label, the reader selects its
+nearest occurrence. Compare keeps the linked scan on the left (above on
+phones) while the other pane moves. Use the candidate buttons to inspect
+each occurrence, or enter another number. Drag to pan, pinch or use the
+zoom buttons, and choose Fit to reset. Linked returns to the catalogue scan.
+Use as replacement fills the correction field. Review the URL and press 2
+to record the correction. The permalink records the witness and comparison
+position without sharing notes or decisions.
+
+The reader loads the full IIIF sequence on demand for the 351 witnesses
+with saved image references. If the manifest is unavailable or the linked
+image no longer matches, the saved neighbours remain available. Failed tile
+loads fall back to a single image. The other 87 entries use library links.
+
+The Cat adapter in viewer.js uses the manifest, label and page-entry helpers
+in aos-reader.js adapted from the AoS Library Recipe Reader, aos-site
+website/recipe-reader-w73 at e7a241ce. CMG attribution is included in the
+source. OpenSeadragon 5.0.1 and its license are vendored from that branch.
+Run node scripts/test_reader.cjs for offline navigation tests.

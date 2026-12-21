@@ -167,7 +167,10 @@ def main():
     data = json.dumps(dict(records=records, retrieved=b.PK['retrieved']),ensure_ascii=False).replace('<','\\u003c')
     output = b.ROOT/'cache'/'folio-review.html'
     output.parent.mkdir(exist_ok=True)
-    output.write_text((HERE/'review.html').read_text().replace('__DATA__',data))
+    template = (HERE/'review.html').read_text()
+    for name in ('vendor/openseadragon.min.js', 'vendor/LICENSE.txt', 'aos-reader.js', 'viewer.js'):
+        template = template.replace('__' + name + '__', (HERE/name).read_text())
+    output.write_text(template.replace('__DATA__',data))
 
 
 if __name__ == '__main__':

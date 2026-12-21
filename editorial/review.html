@@ -14,8 +14,28 @@ input[type=url],textarea,#jump{width:100%}
 a{color:#126565;text-underline-offset:.18em}main{display:grid;grid-template-columns:55% 45%}
 article,aside{padding:1.4rem 2vw;min-width:0}aside{background:#203030;color:#faf8ed;align-self:start;position:sticky;top:0}
 aside a{color:#b6e4db}aside .bar{justify-content:space-between}
-#frame{overflow:auto;max-height:58vh;margin:1rem 0;text-align:center;background:#142424}
-#frame img{display:block;width:100%;cursor:zoom-in}#frame img.zoom{width:210%;max-width:none;cursor:zoom-out}
+#reader{margin-top:.7rem;font-size:.86rem}
+#frames{display:flex;gap:.45rem;margin:.5rem 0}
+.pane{min-width:0;flex:1;background:#101918;position:relative}
+.stage{height:clamp(260px,43vh,690px);overflow:auto}
+.stage>img{width:100%;cursor:zoom-in}
+.stage>img.zoom{width:210%;max-width:none;cursor:zoom-out}
+.pane .bar{padding:.35rem .5rem;background:#304341}
+.pane span{flex:1}
+aside button,#scan{font-size:.875rem;padding:.38rem .55rem}
+aside button[aria-pressed=true]{background:#f8da9f;color:#203030}
+#scan{width:8rem;flex:1}
+#reader .bar{gap:.35rem}
+#reader .controls{justify-content:flex-start}
+#readerStatus{min-height:1.6em;display:block;margin:.25rem 0;color:#ffdea3}
+#strip button{font-size:.8rem}
+#library{font-size:.85rem}
+#frames.dual .stage{height:40vh}
+aside{max-height:100vh;overflow:auto;scrollbar-width:thin}
+@media(max-width:850px){aside{max-height:none}.stage,#frames.dual .stage{height:36vh}}
+@media(max-width:520px){#frames.dual{flex-direction:column}#frames.dual .stage{height:27vh}}
+#reader:fullscreen{background:#203030;padding:1rem;overflow:auto}
+#reader:fullscreen .stage{height:62vh}
 #strip{display:grid;grid-template-columns:repeat(3,1fr);gap:.6rem;margin-top:.7rem}
 #strip button{padding:.25rem;background:#364948;color:white;border:2px solid transparent}
 #strip button[aria-pressed=true]{border-color:#f7d28f}
@@ -46,7 +66,19 @@ footer{padding:1rem 2vw;border-top:1px solid #d5d4cb}
 <main>
 <aside>
 <div class="bar"><button id="prev">← Previous</button><span id="count" aria-live="polite"></span><button id="next">Next →</button></div>
-<div id="frame"></div><div id="strip"></div>
+<section id="reader" aria-label="AoS manuscript reader" hidden>
+<form id="seek" class="bar controls">
+<button type="button" id="backScan" aria-label="Previous scan">−1</button>
+<input id="scan" aria-label="Scan or folio" placeholder="Scan 12 or 4v" autocomplete="off">
+<button>Go</button><button type="button" id="forwardScan" aria-label="Next scan">+1</button>
+<button type="button" id="homeScan">Linked</button>
+<button type="button" id="compare" aria-pressed="false">Compare</button>
+<button type="button" id="expand">Expand</button>
+</form>
+<div id="frames"></div><div id="strip"></div>
+<small id="readerStatus" role="status"></small>
+<div class="bar" id="library"></div>
+</section>
 <p class="bar" id="viewer"></p><small id="canvas"></small>
 </aside>
 <article id="card">
@@ -57,10 +89,18 @@ footer{padding:1rem 2vw;border-top:1px solid #d5d4cb}
 <label for="url">Replacement link</label><input id="url" type="url" placeholder="https://…">
 <label for="note">Editorial note</label><textarea rows="3" id="note" placeholder="Record the correction, visible number or reason for doubt."></textarea>
 <div class="bar"><button id="clear">Clear decision</button><span id="saved" role="status"></span></div>
-<p class="hint">J / K · next / previous witness. Click a scan to enlarge. Confirm only after checking the linked leaf. A matching Pinakes entry alone cannot establish the scan number.</p>
+<p class="hint">J / K · next / previous witness. Drag to pan. Pinch or use + and − to zoom. Type scan 12 or a folio such as 4v. Confirm only after checking the linked leaf. A matching Pinakes entry alone cannot establish the scan number.</p>
 </article></main>
 <footer>Ancient Greek Medical Authors · Editorial copy · Pinakes (IRHT) snapshot <span id="date"></span>.
 Decisions stay in this browser. Export JSON before moving or replacing this file. Import restores decisions by witness ID. No edits are published.</footer>
+<script>
+/* __vendor/LICENSE.txt__ */
+__vendor/openseadragon.min.js__
+</script>
+<script>
+__aos-reader.js__
+__viewer.js__
+</script>
 <script type="application/json" id="data">__DATA__</script>
 <script>
 'use strict';
@@ -114,37 +154,24 @@ function edit(status){
   else decisions.delete(current.id);
   save();
 }
-function image(r,i){
-  const frame=$('frame');frame.replaceChildren();frame.scrollTo(0,0);
-  choices[0].disabled=i!==1;
-  $('canvas').textContent=(i===1?'':'Preview only · return to Linked scan to confirm. ')+
-    (r.position?'Linked scan '+r.position+' · Library label '+r.label+(r.occurrences>1?' · repeated '+r.occurrences+' times':''):'No embedded image sequence');
-  [...$('strip').children].forEach((el,j)=>el.setAttribute('aria-pressed',i===j));
-  if(!r.images){add(frame,'p','Open the library viewer to inspect this witness.');return}
-  const img=new Image();img.alt=['Previous','Linked','Next'][i]+' scan';
-  img.onclick=()=>img.classList.toggle('zoom');
-  img.onerror=()=>{if(frame.contains(img))img.replaceWith('Image unavailable. Open the library viewer below.')};
-
-  link(frame,r.images[i],img.alt+' · open image');
-  img.src=r.images[i];frame.append(img);
-}
 function show(index){
   cursor=index;current=list[index];const r=current;
   $('card').hidden=!r;
   $('count').textContent=r?(index+1)+' / '+list.length:'No matches';
   $('prev').disabled=!r||index===0;$('next').disabled=!r||index===list.length-1;
-  for(const id of ['strip','frame','viewer','canvas','author','sigla','evidence','saved'])$(id).replaceChildren();
+  closeReader();
+  for(const id of ['viewer','canvas','author','sigla','evidence','saved'])$(id).replaceChildren();
   progress();if(!r)return;
   $('jump').value=r.id;
   try{localStorage.setItem(key+'.last',r.id)}catch{}
   link($('viewer'),r.url,'Open library viewer');
   if(r.metadata)link($('viewer'),r.metadata,'Manifest');
 
-  r.images?.forEach((src,i)=>{
-    const b=add($('strip'),'button',['Previous scan','Linked scan','Next scan'][i]);b.disabled=!src;
-    if(src){const img=new Image();img.alt='';img.onerror=()=>img.remove();img.src=src;b.prepend(img);b.onclick=()=>image(r,i)}
-  });
-  image(r,1);
+  if(r.images)openReader(r);
+  else {
+    $('canvas').textContent='Open the library viewer to inspect this witness.';
+    history.replaceState(null,'','#witness='+r.id);
+  }
   link($('author'),'https://alchemiesofscent.github.io/cat/authors/'+r.work.replace(/-\d+$/,'')+'.html#'+r.work,r.work);
   $('title').textContent=r.title;
   $('shelf').textContent=r.city+' · '+r.shelf+' · '+(r.target?'f. '+r.target:'No start recorded');
@@ -157,7 +184,12 @@ function show(index){
   if(r.conflict)add(panel,'p','Check the linked scan. Its library label is “'+r.label+'”.');
   if(r.alternatives?.length){
     add(panel,'p','Possible matches from the manifest. Check the surrounding leaves before correcting.');
-    for(const [pos,label,url] of r.alternatives)link(panel,url,'Scan '+pos+' · '+label);
+    for(const [pos,label,url] of r.alternatives){
+      link(panel,url,'Scan '+pos+' · '+label);
+      const preview=add(panel,'button','Compare '+pos);
+      preview.onclick=()=>compareCandidate(pos,url);
+      add(panel,'br','');
+    }
     add(panel,'br','');
   }
   for(const id of r.other)link(panel,'https://pinakes.irht.cnrs.fr/notices/cote/'+id+'/','Shelfmark only · cote '+id);
@@ -217,5 +249,8 @@ $('load').onchange=async e=>{
 };
 let last;
 try{last=localStorage.getItem(key+'.last')}catch{}
-refresh(last);
+const params=new URLSearchParams(location.hash.slice(1));
+const shared=byId.get(params.get('witness'));
+if(shared?.verified)$('filter').value='auto';
+refresh(shared?.id||last);
 </script></html>

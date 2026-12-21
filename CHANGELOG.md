@@ -4,6 +4,12 @@ Each version is published as a release on GitHub. Corrections to the source tabl
 [CORRECTIONS.md](CORRECTIONS.md); shelfmarks and links checked against Pinakes in [PINAKES-CHECK.md](PINAKES-CHECK.md);
 the sigla review list is [SIGLA-CHECK.md](SIGLA-CHECK.md). The manuscript data from MediManus are refreshed every week.
 
+## v0.5 · 21 Dec 2026
+AoS Reader for folio review
+- Browse IIIF manifests by scan or folio, zoom into images and compare candidates against the linked scan. Share a comparison with a permalink.
+- Propose a replacement link from the preview pane and record the decision separately. Browser storage and JSON exports remain compatible with v0.4.
+- The editorial page stays outside the catalogue navigation. This release leaves the catalogue links and verification counts unchanged.
+
 ## v0.4 · 21 Dec 2026
 Editorial folio review
 - Open the standalone folio review page linked in the release notes. Compare the catalogue with Pinakes, inspect neighbouring scans where available, and export review decisions as JSON or TSV.
