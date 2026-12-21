@@ -1,6 +1,6 @@
 # Folio review
 
-Open the [editorial page](https://alchemiesofscent.github.io/cat/folio-review.html) or [download the standalone file from v0.6](https://github.com/alchemiesofscent/cat/raw/refs/tags/v0.6/docs/folio-review.html) for local use. It is publicly accessible but omitted from site navigation. The file contains the queue. Images and catalogue links
+Open the [editorial page](https://alchemiesofscent.github.io/cat/folio-review.html) or [download the current standalone file](https://github.com/alchemiesofscent/cat/raw/refs/heads/main/docs/folio-review.html) for local use. It is publicly accessible but omitted from site navigation. The file contains the queue. Images and catalogue links
 require an internet connection. If a browser blocks local files, serve the file
 from its own directory with `python3 -m http.server 8125 --bind 127.0.0.1` and
 visit http://127.0.0.1:8125/folio-review.html.
@@ -27,14 +27,24 @@ overlapping decisions. Nothing is published automatically.
 
 ## Other folios and private sync
 
-Choose **Other folio** on any visible scan. Enter a side such as 72v and
-select one side per scan or two facing pages. **Record folio** saves the
-reading even if a jump is impossible. A unique library label takes precedence.
-Otherwise the viewer counts sides from the observation, pairing 72v with
+Choose **Other folio** and select **Single page** or **Two-page spread**.
+For a spread, enter the left and right sides (for example 1v and 2r) or paste
+1v–2r in the first field. Leave an unreadable side blank. You can switch
+the suggested layout for wide scans.
+
+**Record folio** saves the reading and moves to the next witness.
+If an entered side explicitly matches the requested numbered side and the
+scan has a link, this confirms the original or proposes the selected link
+as a correction. Existing decisions are preserved. **Undo** reverses the
+entire step. An unmatched reading stays open for a later pass.
+
+On returning to a witness, open **Menu → Witness details** to inspect or
+remove readings and try a suggested scan. A unique library label takes
+precedence. Otherwise Cat counts from the observation, pairing 72v with
 73r for an opening. It will only preview scans within the loaded sequence.
 Inserted or missing leaves can change the offset. Confirm only after inspection.
 Roman numerals and irregular foliation can be recorded without estimating an
-offset. Review or remove readings under **Menu → Witness details**.
+offset.
 
 The public GitHub Pages build stores decisions locally. **Menu → Private sync**
 opens the separate owner-only Site. On that Site, observations, notes, decisions

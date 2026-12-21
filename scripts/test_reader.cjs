@@ -52,3 +52,55 @@ assert.equal(jump('iiir','70v',10,2),null);
 assert.equal(jump('2bisr','4r',10,2),null);
 assert.equal(jump('2','3v',10,1),null);
 console.log('Folio suggestion checks passed');
+assert.equal(jump('1v-2r','3r',4,2),5);
+assert.equal(jump('1v–2r','1v',4,2),4);
+assert.equal(jump('1v-3r','5r',4,2),null);
+assert.equal(jump('1v-2r','5r',4,1),null);
+
+// Use the real submit, advance and undo paths with two synthetic witnesses.
+const nodes={};
+const $=id=>nodes[id]??={value:'',setCustomValidity(){},showModal(){},close(){},focus(){}};
+const first={...witness,target:'1v'},second={...witness,id:'b',target:'2r'};
+const queue=[first,second];
+const review={$,records:queue,list:queue,byId:new Map(queue.map(r=>[r.id,r])),decisions:new Map(),
+  skipped:new Set(),current:first,cursor:0,previous:null,save(){},flash(){},resetFilters(){},
+  refresh(id){review.current=review.byId.get(id);review.cursor=queue.indexOf(review.current)},
+  finish(){review.current=null},
+  session:{ready:true,index:3,home:3,pages:[null,null,null,{width:1200,height:800,src:'https://example.org/i',dest:first.url}]}};
+vm.runInNewContext(fs.readFileSync('editorial/observations.js','utf8'),review);
+for(const name of ['folio','activeScan','related','accept','advance']){
+  vm.runInNewContext(template.match(new RegExp('function '+name+'\\([^]*?\\n}'))[0],review);
+}
+vm.runInNewContext(template.slice(template.indexOf("$('undo').onclick="),template.indexOf("$('restart').onclick=")),review);
+function record(left,right=''){
+  $('actual').value=left;$('rightPage').value=right;
+  review.recordActual({preventDefault(){}});
+}
+review.beginObservation();
+assert.equal($('spread').checked,true);
+record('1v','2r');
+assert.equal(review.current,second);
+assert.equal(review.decisions.get('a').status,'confirm');
+assert.equal(review.decisions.get('a').observations[0].folio,'1v-2r');
+assert.equal(review.decisions.has('b'),false);
+$('undo').onclick();
+assert.equal(review.current,first);
+assert.equal(review.decisions.size,0);
+$('spread').checked=false;
+record('12V – 13R');
+assert.equal(review.current,second);
+assert.equal(review.decisions.get('a').status,'');
+assert.equal(review.decisions.get('a').observations[0].sides,2);
+assert.equal(review.skipped.has('a'),true);
+review.session.home=2;
+review.session.pages[3].dest='https://example.org/b';
+record('','2r');
+assert.equal(review.decisions.get('b').status,'correct');
+assert.equal(review.decisions.get('b').url,'https://example.org/b');
+assert.equal(review.current,null); // no looping back to skipped entries
+$('undo').onclick();
+assert.equal(review.current,second);
+record('1v'); // a plausible facing side cannot verify an unread side
+assert.equal(review.decisions.get('b').status,'');
+assert.equal(review.current,null);
+console.log('Spread, advance, exact matches and undo passed');

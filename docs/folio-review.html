@@ -76,7 +76,13 @@ summary{cursor:pointer;font-weight:600}
 @media(max-height:590px){main{min-height:460px}#hint{display:none}}
 #sync{font-size:.875rem;color:var(--green);padding:.2rem}
 #resolve pre{overflow:auto;max-height:9rem;font-size:.875rem}
-#actual{font-size:1.3rem}
+#layoutBox,#leaves{display:flex;gap:.45rem;margin:.75rem 0}
+#layoutBox label,#leaves label{flex:1;min-width:0}
+#layoutBox label{cursor:pointer;display:flex;align-items:center;justify-content:center;text-align:center;padding:.5rem .3rem;min-height:46px;background:white;border:1px solid var(--rule);border-radius:9px}
+#layoutBox label:has(:checked){background:#e2eee8;color:var(--green);border-color:var(--green)}
+#layoutBox input{width:1rem;height:1rem;margin:0 .4rem 0 0;accent-color:var(--green);flex:none}
+#leaves input{font-size:1.2rem;font-weight:400}
+#reading p{margin:.5rem 0}
 #observationForm button.primary{width:100%;margin-top:.7rem}
 #observe{font-size:1rem}
 @media(max-width:500px){
@@ -108,7 +114,7 @@ summary{cursor:pointer;font-weight:600}
 </section>
 <footer><button id="observe" disabled>Other folio</button><button class="primary" id="answer"></button><button id="skip">Skip</button></footer>
 </main>
-<section id="finished" hidden><h1 id="finishTitle"></h1><p id="finishInfo"></p><button id="restart">Review skipped scans</button> <button class="primary" id="exportEnd">Export JSON</button></section>
+<section id="finished" hidden><h1 id="finishTitle"></h1><p id="finishInfo"></p><button id="restart">Review remaining scans</button> <button class="primary" id="exportEnd">Export JSON</button></section>
 <dialog id="tools">
 <div class="row"><h2>Review menu</h2><button class="close">Close</button></div>
 <p class="hint">Find the requested side of the leaf. The front is recto (r) and the back is verso (v). On a two-page scan either side can be the answer.</p>
@@ -138,13 +144,17 @@ summary{cursor:pointer;font-weight:600}
 <form id="observationForm">
 <div class="row"><h2>Which folio is visible?</h2><button class="close" type="button">Close</button></div>
 <p id="observing"></p>
-<label for="actual">Folio and side</label>
-<input id="actual" required maxlength="24" autocapitalize="off" autocomplete="off" placeholder="e.g. 72v">
-<p class="hint">r is the front, v is the back. For an opening, enter either visible side.</p>
-<label id="layoutBox">Each scan shows
-<select id="layout"><option value="1">One side</option><option value="2">Two facing pages</option></select></label>
+<div id="layoutBox" role="radiogroup" aria-label="Scan layout">
+<label><input type="radio" name="layout" id="single" checked>Single page</label>
+<label><input type="radio" name="layout" id="spread">Two-page spread</label>
+</div>
+<div id="leaves">
+<label><span id="sideLabel">Folio and side</span><input id="actual" maxlength="24" autocapitalize="off" autocomplete="off" autocorrect="off" placeholder="e.g. 72v"></label>
+<label id="rightBox" hidden>Right page<input id="rightPage" maxlength="24" autocapitalize="off" autocomplete="off" autocorrect="off" placeholder="e.g. 2r"></label>
+</div>
+<p class="hint" id="sideHelp"></p>
 <button class="primary">Record folio</button>
-<p class="hint">Cat will suggest a scan if possible. Check it before confirming.</p>
+<p id="outcome" class="hint" aria-live="polite"></p>
 </form>
 </dialog>
 <dialog id="info">
@@ -534,7 +544,7 @@ async function openReader(r){
     s.pending=false;
     for(const b of $('candidates').querySelectorAll('[data-pos]'))b.disabled=!s.pages[b.dataset.pos-1];
     updateAction();
-    if(s.waiting && s.waiting.scan===s.index+1 && jumpFrom(s.waiting))return;
+    observationInfo();
     if(s.index===home && !s.compare && (requested!==home||pair) && s.pages[requested])
       drawScan(requested,pair);
     else {
@@ -588,7 +598,9 @@ function leafIndex(value){
   return m?2*(Number(m[1])-1)+(m[2].toLowerCase()==='v'?1:0):null;
 }
 function suggestedScan(from,to,scan,sides){
-  const a=leafIndex(from),b=leafIndex(to);
+  const [left,right]=splitReading(from);
+  const a=leafIndex(left),b=leafIndex(to);
+  if(right&&(sides!==2||a===null||a%2!==1||leafIndex(right)!==a+1))return null;
   if(a===null||b===null||!scan||![1,2].includes(sides))return null;
   // A normal opening pairs the verso of leaf n with the recto of n+1.
   const slot=n=>sides===2?Math.floor((n+1)/2):n;
@@ -612,6 +624,11 @@ function observationInfo(){
     const name=(entry.scan?'Scan '+entry.scan:'Library page')+' · '+entry.folio;
     if(entry.url||entry.image)link(row,entry.url||entry.image,name);
     else add(row,'span',name);
+    const candidate=scanSuggestion(entry);
+    if(candidate)add(row,'button','Try scan '+candidate).onclick=()=>{
+      $('info').close();drawScan(candidate-1);
+      $('hint').textContent='Suggested from '+entry.folio+'. Check this scan before confirming.';
+    };
     add(row,'button','Remove').onclick=()=>{
       setObservations(o.filter(v=>v!==entry));observationInfo();
     };
@@ -625,42 +642,81 @@ function setObservations(items){
   else decisions.set(current.id,d);
   save();
 }
+function splitReading(text){
+  const value=text.trim().toLowerCase().replace(/[–—−]/g,'-');
+  const pair=value.split(/\s*-\s*/);
+  return pair.length===2&&pair.every(Boolean)?pair:[value];
+}
 function beginObservation(){
   if(!canObserve())return;
-  const scan=session?session.index+1:null;
+  const scan=session?session.index+1:null, page=session?.pages[session.index];
   const prior=observationsOf(current).find(o=>o.scan===scan);
-  $('actual').value=prior?.folio||'';
+  const [left,right]=splitReading(prior?.folio||'');
+  const sides=prior?.sides||observationsOf(current).at(-1)?.sides;
+  const spread=!!right||(sides?sides===2:!!(page?.height&&page.width>page.height));
+  $('spread').checked=spread;$('single').checked=!spread;
+  const rightOnly=spread&&!right&&/r$/.test(left);
+  $('actual').value=rightOnly?'':left;
+  $('rightPage').value=rightOnly?left:right||'';
   $('observing').textContent=current.shelf+' · '+(scan?'Scan '+scan:'Original library link');
-  $('layout').value=String(prior?.sides||observationsOf(current).at(-1)?.sides||1);
-  $('layoutBox').hidden=!session;
+  updateReading();
   $('reading').showModal();$('actual').focus();
 }
-function jumpFrom(entry){
-  if(!session||!session.loaded)return false;
+function scanSuggestion(entry){
+  if(!session?.loaded||!entry.scan)return null;
   const t=folio(current), pages=session.pages;
+  if(!t)return null;
   const hits=pages.filter(p=>p&&AoSReader.pageLabel(p.label).toLowerCase()===t.toLowerCase());
-  let candidate=hits.length===1?hits[0].index+1:suggestedScan(entry.folio,t,entry.scan,entry.sides);
-  if(!candidate||candidate===entry.scan||!pages[candidate-1]?.dest)return false;
-  drawScan(candidate-1);
-  $('hint').textContent='From '+entry.folio+' on scan '+entry.scan+'. Check this suggestion before confirming.';
-  return true;
+  const candidate=hits.length===1?hits[0].index+1:suggestedScan(entry.folio,t,entry.scan,entry.sides);
+  return candidate&&candidate!==entry.scan&&pages[candidate-1]?.dest?candidate:null;
+}
+function updateReading(){
+  const left=$('actual'),right=$('rightPage');
+  left.setCustomValidity('');right.setCustomValidity('');
+  const [first,second]=splitReading(left.value);
+  if(second&&/[rv]$/.test(second)){
+    $('spread').checked=true;left.value=first;right.value=second;
+  }
+  const spread=$('spread').checked;
+  if(!spread&&!left.value&&right.value){left.value=right.value;right.value=''}
+  $('rightBox').hidden=!spread;
+  $('sideLabel').textContent=spread?'Left page':'Folio and side';
+  left.placeholder=spread?'e.g. 1v':'e.g. 72v';
+  $('sideHelp').textContent=spread?'Enter one or both visible sides. You can also paste 1v–2r.':'r is the front, v is the back.';
+  const sides=spread?2:1;
+  const parts=[left.value,spread?right.value:''].map(x=>x.trim().toLowerCase()).filter(Boolean);
+  const target=leafIndex(folio(current)),old=decisions.get(current.id);
+  const match=target!==null&&parts.some(p=>leafIndex(p)===target);
+  const url=activeScan();
+  const confirmLink=match&&url&&!old?.status&&!old?.url;
+  $('outcome').textContent=confirmLink?
+    (url===current.url?'Confirms this link':'Proposes this scan as a correction')+' and moves to the next witness.':
+    'Saves the reading and moves to the next witness.';
+  return {parts,sides,confirmLink};
 }
 function recordActual(e){
   e.preventDefault();
   if(!canObserve())return;
-  const value=$('actual').value.trim().toLowerCase();
-  if(!/^[a-z0-9 .()\[\]-]{1,24}$/i.test(value)){
-    $('actual').setCustomValidity('Enter a folio such as 72v, IIr or 3bisr.');$('actual').reportValidity();return;
+  const {parts,sides,confirmLink}=updateReading();
+  const value=parts.join('-');
+  if(!value||value.length>24||parts.some(p=>!/^[a-z0-9 .()\[\]]+$/i.test(p)||!/[a-z0-9]/i.test(p))){
+    const input=$('actual');
+    input.setCustomValidity('Enter a folio such as 72v, IIr or 3bisr. Use up to 24 characters in total.');
+    input.reportValidity();return;
   }
-  const entry={folio:value,scan:session?session.index+1:null,sides:Number($('layout').value),
+  const entry={folio:value,scan:session?session.index+1:null,sides,
                url:activeScan()||'',image:currentImage(),at:new Date().toISOString()};
   const others=observationsOf(current).filter(o=>o.scan!==entry.scan);
-  setObservations([...others,entry]);
-  $('reading').close();observationInfo();
-  if(!jumpFrom(entry)){
-    $('hint').textContent='Recorded '+value+'. '+(session?'Continue browsing or skip.':'The original link is still open for review.');
-    if(session&&!session.loaded)session.waiting=entry;
+  if(others.length>=100){
+    $('outcome').textContent='This witness has 100 readings. Remove one in Witness details before adding another.';
+    return;
   }
+  const items=[...others,entry];
+  $('reading').close();
+  if(confirmLink){accept(items);return}
+  setObservations(items);
+  skipped.add(current.id);
+  advance();
   flash('Recorded '+value);
 }
 
@@ -885,7 +941,7 @@ function related(r){
   return records.filter(x=>x===r||(!x.verified&&x.shelf===r.shelf&&x.city===r.city&&
     folio(x)===f&&(x.images?.[1]||x.url)===image&&!decisions.has(x.id)));
 }
-function accept(){
+function accept(observations=observationsOf(current)){
   const url=activeScan();
   if(!url||current.verified)return;
   const corrected=url!==current.url, group=related(current);
@@ -893,7 +949,7 @@ function accept(){
   if(old&&(old.status||old.url)&&!confirm('Replace your earlier decision for this witness?'))return;
   previous={id:current.id,entries:group.map(r=>[r.id,decisions.get(r.id)])};
   for(const r of group){
-    decisions.set(r.id,{status:corrected?'correct':'confirm',url:corrected?url:'',observations:observationsOf(r),note:decisions.get(r.id)?.note||''});
+    decisions.set(r.id,{status:corrected?'correct':'confirm',url:corrected?url:'',observations:r===current?observations:observationsOf(r),note:decisions.get(r.id)?.note||''});
     skipped.delete(r.id);
   }
   save();
@@ -911,20 +967,20 @@ function finish(){
   $('count').textContent=list.length+' entries';
   const left=list.filter(r=>!r.verified&&!decisions.get(r.id)?.status).length;
   $('finishTitle').textContent=!list.length?'No matches':left?'End of this pass':'No more scans in this selection';
-  $('finishInfo').textContent=left?left+' skipped. These are still open.':'Use Menu to choose another selection or export your work.';
+  $('finishInfo').textContent=left?left+' still open, including skipped scans and unmatched readings.':'Use Menu to choose another selection or export your work.';
   $('restart').hidden=!left;
 }
 function resetFilters(){
   $('search').value='';$('mode').value='';$('pk').value='';$('filter').value='open';
 }
-$('answer').onclick=accept;
+$('answer').onclick=()=>accept();
 $('skip').onclick=()=>{
   if(current.verified){resetFilters();refresh();return}
   skipped.add(current.id);advance();
 };
 $('undo').onclick=()=>{
   if(!previous)return;
-  const {id,entries}=previous;previous=null;
+  const {id,entries}=previous;previous=null;skipped.delete(id);
   for(const [k,v] of entries)v?decisions.set(k,v):decisions.delete(k);
   save();resetFilters();if(byId.get(id).verified)$('filter').value='auto';
   refresh(id);flash('Undone');
@@ -933,7 +989,7 @@ $('restart').onclick=()=>{skipped.clear();refresh(list.find(r=>!decisions.get(r.
 $('details').onclick=()=>{$('tools').close();$('info').showModal()};
 $('observe').onclick=beginObservation;
 $('observationForm').onsubmit=recordActual;
-$('actual').oninput=()=>$('actual').setCustomValidity('');
+for(const id of ['actual','rightPage','single','spread'])$(id).oninput=updateReading;
 $('menu').onclick=()=>$('tools').showModal();
 $('scanName').onclick=()=>$('navigation').showModal();
 $('extLink').onclick=()=>{

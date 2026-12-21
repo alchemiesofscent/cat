@@ -76,7 +76,13 @@ summary{cursor:pointer;font-weight:600}
 @media(max-height:590px){main{min-height:460px}#hint{display:none}}
 #sync{font-size:.875rem;color:var(--green);padding:.2rem}
 #resolve pre{overflow:auto;max-height:9rem;font-size:.875rem}
-#actual{font-size:1.3rem}
+#layoutBox,#leaves{display:flex;gap:.45rem;margin:.75rem 0}
+#layoutBox label,#leaves label{flex:1;min-width:0}
+#layoutBox label{cursor:pointer;display:flex;align-items:center;justify-content:center;text-align:center;padding:.5rem .3rem;min-height:46px;background:white;border:1px solid var(--rule);border-radius:9px}
+#layoutBox label:has(:checked){background:#e2eee8;color:var(--green);border-color:var(--green)}
+#layoutBox input{width:1rem;height:1rem;margin:0 .4rem 0 0;accent-color:var(--green);flex:none}
+#leaves input{font-size:1.2rem;font-weight:400}
+#reading p{margin:.5rem 0}
 #observationForm button.primary{width:100%;margin-top:.7rem}
 #observe{font-size:1rem}
 @media(max-width:500px){
@@ -108,7 +114,7 @@ summary{cursor:pointer;font-weight:600}
 </section>
 <footer><button id="observe" disabled>Other folio</button><button class="primary" id="answer"></button><button id="skip">Skip</button></footer>
 </main>
-<section id="finished" hidden><h1 id="finishTitle"></h1><p id="finishInfo"></p><button id="restart">Review skipped scans</button> <button class="primary" id="exportEnd">Export JSON</button></section>
+<section id="finished" hidden><h1 id="finishTitle"></h1><p id="finishInfo"></p><button id="restart">Review remaining scans</button> <button class="primary" id="exportEnd">Export JSON</button></section>
 <dialog id="tools">
 <div class="row"><h2>Review menu</h2><button class="close">Close</button></div>
 <p class="hint">Find the requested side of the leaf. The front is recto (r) and the back is verso (v). On a two-page scan either side can be the answer.</p>
@@ -138,13 +144,17 @@ summary{cursor:pointer;font-weight:600}
 <form id="observationForm">
 <div class="row"><h2>Which folio is visible?</h2><button class="close" type="button">Close</button></div>
 <p id="observing"></p>
-<label for="actual">Folio and side</label>
-<input id="actual" required maxlength="24" autocapitalize="off" autocomplete="off" placeholder="e.g. 72v">
-<p class="hint">r is the front, v is the back. For an opening, enter either visible side.</p>
-<label id="layoutBox">Each scan shows
-<select id="layout"><option value="1">One side</option><option value="2">Two facing pages</option></select></label>
+<div id="layoutBox" role="radiogroup" aria-label="Scan layout">
+<label><input type="radio" name="layout" id="single" checked>Single page</label>
+<label><input type="radio" name="layout" id="spread">Two-page spread</label>
+</div>
+<div id="leaves">
+<label><span id="sideLabel">Folio and side</span><input id="actual" maxlength="24" autocapitalize="off" autocomplete="off" autocorrect="off" placeholder="e.g. 72v"></label>
+<label id="rightBox" hidden>Right page<input id="rightPage" maxlength="24" autocapitalize="off" autocomplete="off" autocorrect="off" placeholder="e.g. 2r"></label>
+</div>
+<p class="hint" id="sideHelp"></p>
 <button class="primary">Record folio</button>
-<p class="hint">Cat will suggest a scan if possible. Check it before confirming.</p>
+<p id="outcome" class="hint" aria-live="polite"></p>
 </form>
 </dialog>
 <dialog id="info">
@@ -275,7 +285,7 @@ function related(r){
   return records.filter(x=>x===r||(!x.verified&&x.shelf===r.shelf&&x.city===r.city&&
     folio(x)===f&&(x.images?.[1]||x.url)===image&&!decisions.has(x.id)));
 }
-function accept(){
+function accept(observations=observationsOf(current)){
   const url=activeScan();
   if(!url||current.verified)return;
   const corrected=url!==current.url, group=related(current);
@@ -283,7 +293,7 @@ function accept(){
   if(old&&(old.status||old.url)&&!confirm('Replace your earlier decision for this witness?'))return;
   previous={id:current.id,entries:group.map(r=>[r.id,decisions.get(r.id)])};
   for(const r of group){
-    decisions.set(r.id,{status:corrected?'correct':'confirm',url:corrected?url:'',observations:observationsOf(r),note:decisions.get(r.id)?.note||''});
+    decisions.set(r.id,{status:corrected?'correct':'confirm',url:corrected?url:'',observations:r===current?observations:observationsOf(r),note:decisions.get(r.id)?.note||''});
     skipped.delete(r.id);
   }
   save();
@@ -301,20 +311,20 @@ function finish(){
   $('count').textContent=list.length+' entries';
   const left=list.filter(r=>!r.verified&&!decisions.get(r.id)?.status).length;
   $('finishTitle').textContent=!list.length?'No matches':left?'End of this pass':'No more scans in this selection';
-  $('finishInfo').textContent=left?left+' skipped. These are still open.':'Use Menu to choose another selection or export your work.';
+  $('finishInfo').textContent=left?left+' still open, including skipped scans and unmatched readings.':'Use Menu to choose another selection or export your work.';
   $('restart').hidden=!left;
 }
 function resetFilters(){
   $('search').value='';$('mode').value='';$('pk').value='';$('filter').value='open';
 }
-$('answer').onclick=accept;
+$('answer').onclick=()=>accept();
 $('skip').onclick=()=>{
   if(current.verified){resetFilters();refresh();return}
   skipped.add(current.id);advance();
 };
 $('undo').onclick=()=>{
   if(!previous)return;
-  const {id,entries}=previous;previous=null;
+  const {id,entries}=previous;previous=null;skipped.delete(id);
   for(const [k,v] of entries)v?decisions.set(k,v):decisions.delete(k);
   save();resetFilters();if(byId.get(id).verified)$('filter').value='auto';
   refresh(id);flash('Undone');
@@ -323,7 +333,7 @@ $('restart').onclick=()=>{skipped.clear();refresh(list.find(r=>!decisions.get(r.
 $('details').onclick=()=>{$('tools').close();$('info').showModal()};
 $('observe').onclick=beginObservation;
 $('observationForm').onsubmit=recordActual;
-$('actual').oninput=()=>$('actual').setCustomValidity('');
+for(const id of ['actual','rightPage','single','spread'])$(id).oninput=updateReading;
 $('menu').onclick=()=>$('tools').showModal();
 $('scanName').onclick=()=>$('navigation').showModal();
 $('extLink').onclick=()=>{

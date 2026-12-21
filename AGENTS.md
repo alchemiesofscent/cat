@@ -1,7 +1,7 @@
 # Note for the next agent
 
 Read this first, then `ROADMAP.md` (what is next), `README.md` (what each script does) and `CHANGELOG.md`
-(what is published). Last updated 20 Dec 2026.
+(what is published). Last updated 21 Dec 2026.
 
 ## What this is
 
@@ -36,11 +36,14 @@ dates, early prints, modern editions, translations. Public repo `alchemiesofscen
 - Links to other sites open in a new tab.
 - **Published tags are permanent.** Never move, overwrite, force-push, delete, recreate or reuse a
   published tag. Preserve its GitHub release and notes. This applies to every version, including v0.1.
-- The live site follows main. Publish a new version for meaningful updates and a new patch version
-  for corrections. Add a new section at the top of the version history in CHANGELOG.md, rebuild and
-  test the site, then push main. Check that the release and tag name are unused on GitHub. Publish
-  the new release at the tested commit SHA with the new changelog notes and verify the tag target.
-  If a name is taken, stop and choose a fresh version. Never replace an existing release.
+- The live site follows main. Keep testing builds unnumbered. The current review cycle builds on
+  the v0.3 audit. Already published snapshots through v0.7 remain intact. Rebuild, test and
+  push fixes on main without version bumps, numbered changelog entries, tags or releases.
+  Deploying an update for testing does not authorize a release.
+- Only after Sean and the agent agree testing is complete and Sean explicitly approves a release,
+  agree on an unused version, check GitHub for name collisions, add the numbered CHANGELOG.md
+  section, rebuild and test. Publish at the tested commit SHA and verify the tag target.
+  If the name is taken, stop and agree on another. Never replace an existing release.
 - Work on `main` only; one branch, one working copy (`~/github/cat`).
 - Credit: "Compiled and built by Sean Coughlin". MediManus data used with the permission of CHS (Sean asked them).
 

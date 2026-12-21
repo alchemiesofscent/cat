@@ -1,7 +1,7 @@
 # Roadmap
 
 The site follows main between releases. Each published release and tag is a permanent snapshot.
-Record subsequent work under a new version, following AGENTS.md.
+Keep changes unnumbered during testing. Release only after joint sign-off as described in AGENTS.md.
 
 ## Planned work after v0.2 — folio links, review lists, a page for each manuscript
 
