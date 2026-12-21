@@ -80,6 +80,27 @@ function libraryUrl(r,page){
   return u.href;
 }
 
+// Request native image regions so faint foliation survives downsampling.
+function cornerUrl(page,bottom=false){
+  const {width:w,height:h,src}=page;
+  if(![w,h].every(n=>Number.isSafeInteger(n)&&n>=4)||!src)return null;
+  const service=serviceOf(src);
+  if(!/^https:\/\/(openapi\.bnf\.fr\/iiif\/image\/v3|digi\.vatlib\.it\/iiifimage)\//.test(service))return null;
+  const width=Math.floor(w*.39);
+  const height=Math.min(Math.floor(h*(bottom ? .23 : .34)),Math.floor(width*.86));
+  if(!height)return null;
+  const region=[w-width,bottom?h-height:0,width,height].join(',');
+  return service+'/'+region+'/'+Math.min(width,bottom?900:1120)+',/0/default.jpg';
+}
+
+function showCorners(page){
+  const row=$('corners');
+  row.replaceChildren();
+  link(row,cornerUrl(page),'Top right');
+  link(row,cornerUrl(page,true),'Bottom right');
+  row.hidden=!row.children.length;
+}
+
 function drawScan(index,compare=false){
   const s=session, {r,pages,home}=s, pg=pages[index];
   if(!pg)return say('That scan is unavailable.');
@@ -140,6 +161,7 @@ function drawScan(index,compare=false){
     b.prepend(img);b.onclick=()=>drawScan(j,s.compare);
   }
   $('library').replaceChildren();
+  showCorners(pg);
   const url=pg.dest;
   link($('library'),url||pg.src,url?'Open scan '+(index+1):'Open image');
   const hash=new URLSearchParams({witness:r.id,scan:index+1,compare:compare?1:0});
@@ -183,6 +205,7 @@ async function openReader(r){
     }
     s.loaded=true;
     s.pending=false;
+    showCorners(s.pages[s.index]);
     for(const b of $('candidates').querySelectorAll('[data-pos]'))b.disabled=!s.pages[b.dataset.pos-1];
     updateAction();
     observationInfo();

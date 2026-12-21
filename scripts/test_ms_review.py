@@ -48,8 +48,8 @@ class ReviewTest(unittest.TestCase):
                          {'0149':'72r', '0051':'23r', '0188':'93v'})
         self.assertEqual(sum(r['conflict'] for r in records), 5)
         self.assertEqual(sum('images' in r for r in records), 351)
-        self.assertEqual(sum('vision' in r for r in records), 67)
-        self.assertEqual(sum('vision' in r and r['target'].endswith('v') for r in records), 20)
+        self.assertEqual(sum('vision' in r for r in records), 151)
+        self.assertEqual(sum('vision' in r and r['target'].endswith('v') for r in records), 49)
         self.assertFalse(any(r['verified'] and 'vision' in r for r in records))
         for r in records:
             if r.get('images'):

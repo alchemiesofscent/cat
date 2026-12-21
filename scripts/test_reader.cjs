@@ -28,6 +28,17 @@ assert.equal(context.libraryUrl({url:'https://gallica.bnf.fr/ark:/12148/test/f1.
   'https://gallica.bnf.fr/ark:/12148/test/f319.item');
 console.log('Reader checks passed');
 
+const service='https://openapi.bnf.fr/iiif/image/v3/ark:/12148/test/f129';
+const canvas={src:service+'/full/1200,/0/default.jpg',width:4000,height:3000};
+assert.equal(context.cornerUrl(canvas),service+'/2440,0,1560,1020/1120,/0/default.jpg');
+assert.equal(context.cornerUrl(canvas,true),service+'/2440,2310,1560,690/900,/0/default.jpg');
+const vat='https://digi.vatlib.it/iiifimage/MSS_X/0139.jp2';
+assert.equal(context.cornerUrl({src:vat+'/full/1200,/0/default.jpg',width:1000,height:2000},true),
+  vat+'/610,1665,390,335/390,/0/default.jpg');
+assert.equal(context.cornerUrl({...canvas,width:null}),null);
+assert.equal(context.cornerUrl({...canvas,src:'https://example.org/image'}),null);
+console.log('IIIF corner regions passed');
+
 // A shared scan may contain two different sides. Reuse an answer only for the same side.
 const template=fs.readFileSync('editorial/review.html','utf8');
 const witness={id:'a',city:'Paris',shelf:'Grec 1',target:'72',url:'https://example.org/a'};

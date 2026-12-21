@@ -64,8 +64,15 @@ No vision result creates a review, changes a catalogue link or counts as verifie
 The first pass used vision on crops of the top and bottom right of the library scans.
 The numbers were transcribed before comparison with the requested folios. The follow-up
 used a separate reading of a neighboring scan. The two-page layout was checked visually.
-The retained readings in vision-spreads.csv are a fixed sample of clear pairs. The site
-does not send scans to a model or read new images at runtime.
+The second pass requested higher-resolution IIIF regions directly from the BnF and
+Vatican image services. It added 84 pairs to the original 67. To reproduce a crop,
+open the **Scan** menu and choose **Top right** or **Bottom right** once the manifest
+loads. The links use the current canvas dimensions and the rightmost 39% of its width.
+The upper crop covers up to 34% of the height and the lower up to 23%, each capped at
+86% of the crop width. Output widths are capped at 1120 and 900 pixels respectively.
+
+The retained readings in vision-spreads.csv are a fixed sample of clear pairs.
+The site does not send scans to a model or read new images at runtime.
 
 The build checks both exact image URLs against the saved IIIF sequence. It requires two
 consecutive right-hand folio numbers in the correct order, the same work, start and digital
