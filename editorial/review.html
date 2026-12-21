@@ -45,6 +45,7 @@ footer button{min-height:50px}
 .primary{color:white;background:var(--green);border:0;border-radius:10px;font-weight:600;display:inline-block;text-decoration:none;padding:.75rem 1rem}
 #answer{flex:1;max-width:370px;font-size:1.08rem}
 #external,#finished{align-items:center;text-align:center;justify-content:center;padding:1rem;background:#efeee5;border-radius:12px}
+#external{overflow:auto;justify-content:safe center}
 #external p{max-width:27rem}
 #finished{margin:auto;max-width:36rem}
 #message{position:fixed;top:3px;left:50%;transform:translateX(-50%);background:#173e38;color:white;padding:.6rem 1rem;border-radius:8px;z-index:5;max-width:94%;width:max-content;text-align:center}
@@ -110,6 +111,7 @@ summary{cursor:pointer;font-weight:600}
 <strong id="extTitle">View this scan at the library</strong>
 <p id="extHelp">Open the link, check the page it lands on, then return here.</p>
 <a id="extLink" class="primary" target="_blank" rel="noopener noreferrer">Open library scan</a>
+<a id="compareOpening" class="plain" target="_blank" rel="noopener noreferrer" hidden></a>
 <button id="otherLink" class="plain">I found it on a different scan</button>
 </section>
 <footer><button id="observe" disabled>Other folio</button><button class="primary" id="answer"></button><button id="skip">Skip</button></footer>
@@ -125,7 +127,7 @@ summary{cursor:pointer;font-weight:600}
 <div class="row"><button id="prev">Previous witness</button><button id="next">Next witness</button></div>
 <details><summary>Search and filter</summary>
 <input id="search" type="search" placeholder="Shelfmark, work, author or cote" aria-label="Search">
-<select id="filter" aria-label="Review status"><option value="open">Full manual queue</option><option value="check">Needs a human check</option><option value="vision">Vision matches</option><option value="todo">Unreviewed</option><option value="done">Reviewed</option><option value="correct">Corrected</option><option value="flag">Uncertain</option><option value="wrong">Wrong manuscript</option><option value="auto">Auto-verified</option><option value="all">All entries</option></select>
+<select id="filter" aria-label="Review status"><option value="open">Full manual queue</option><option value="check">Needs a human check</option><option value="vision">Vision matches</option><option value="opening">Check work openings</option><option value="todo">Unreviewed</option><option value="done">Reviewed</option><option value="correct">Corrected</option><option value="flag">Uncertain</option><option value="wrong">Wrong manuscript</option><option value="auto">Auto-verified</option><option value="all">All entries</option></select>
 <select id="pk" aria-label="Pinakes comparison"><option value="">All Pinakes results</option></select>
 <select id="mode" aria-label="Evidence"><option value="">All evidence</option><option value="conflict">Check scan label</option><option value="image">With images</option><option value="external">Viewer only</option><option value="siglum">With sigla</option></select>
 <p id="count"></p>
@@ -224,7 +226,7 @@ function save(){
   progress();
 }
 const skipped=new Set();
-let previous=null, temporary, opened=false;
+let previous=null, temporary, opened=false, proposedLink=null;
 function flash(text){
   if(fault)return;
   clearTimeout(temporary);$('message').textContent=text;
@@ -238,10 +240,11 @@ function inQueue(r,filter){
   if(r.verified)return false;
   if(filter==='check')return !r.vision;
   if(filter==='vision')return !!r.vision;
+  if(filter==='opening')return !!r.workCheck;
   return filter==='open';
 }
 function progress(){
-  const queue=['check','vision'].includes($('filter').value)?$('filter').value:'open';
+  const queue=['check','vision','opening'].includes($('filter').value)?$('filter').value:'open';
   const pending=records.filter(r=>inQueue(r,queue)&&!decisions.get(r.id)?.status);
   $('prog').textContent=pending.length+' left';
   $('undo').disabled=!previous;
@@ -258,8 +261,18 @@ function showTask(r){
   $('answer').disabled=true;
   $('manual').open=false;
   $('external').hidden=!!r.images;
-  opened=false;
+  opened=false;proposedLink=null;
   $('extLink').href=r.url;
+  $('extLink').textContent=r.workCheck?'Open original · '+f:'Open library scan';
+  $('compareOpening').hidden=!r.workCheck?.url;
+  if(r.workCheck){
+    $('question').textContent='Check the opening';
+    $('hint').textContent=r.work+' · '+r.shelf;
+    if(r.workCheck.url){
+      $('compareOpening').href=r.workCheck.url;
+      $('compareOpening').textContent='Inspect '+r.workCheck.label+' ↗';
+    }
+  }
   $('extTitle').textContent=r.libraryIndex?r.heading:'View this scan at the library';
   $('observe').disabled=true;$('observe').hidden=r.verified;
   $('answer').hidden=r.verified;
@@ -267,10 +280,16 @@ function showTask(r){
   $('otherLink').hidden=true;
   $('manual').hidden=r.verified;
   $('extHelp').textContent='The scan opens in a new tab. Come back here to record what you found.';
-  if(r.verified){
-    $('question').textContent='Folio '+f+' confirmed';
-    $('hint').textContent=r.verification+' · No action needed.';
-    if(r.libraryIndex)$('extHelp').textContent='Bamberg lists scan '+r.url.split('#')[1]+' as '+r.label+'.';
+  if(r.workCheck){
+    $('extTitle').textContent=r.title;
+    $('extHelp').textContent=r.workCheck.note;
+    $('answer').textContent='Confirm original';
+  }else if(r.verified){
+    $('question').textContent=f?'Folio '+f+' confirmed':'Fragment link confirmed';
+    $('hint').textContent=r.verification;
+    if(r.libraryIndex)$('extHelp').textContent=f?
+      'The library labels the linked scan '+r.label+'. This checks the page only.':
+      'The library record and image match '+r.label+'. This checks the fragment link only.';
   }
   if(!r.images){
     $('canvas').textContent='Library viewer only';
@@ -279,7 +298,7 @@ function showTask(r){
 }
 function activeScan(){
   if(!current)return null;
-  if(!session)return opened?current.url:null;
+  if(!session)return opened?(proposedLink||current.url):null;
   if(!session.ready || session.pending)return null;
   const p=session.pages[session.index];
   return session.home===session.index?current.url:p?.dest;
@@ -289,8 +308,8 @@ function updateAction(){
 }
 function related(r){
   const f=folio(r), image=r.images?.[1]||r.url;
-  if(!/^\d+[rv]$/.test(f))return [r];
-  return records.filter(x=>x===r||(!x.verified&&x.shelf===r.shelf&&x.city===r.city&&
+  if(r.workCheck||!/^\d+[rv]$/.test(f))return [r];
+  return records.filter(x=>x===r||(!x.verified&&!x.workCheck&&x.shelf===r.shelf&&x.city===r.city&&
     folio(x)===f&&(x.images?.[1]||x.url)===image&&!decisions.has(x.id)));
 }
 function accept(observations=observationsOf(current)){
@@ -349,8 +368,15 @@ $('menu').onclick=()=>$('tools').showModal();
 $('scanName').onclick=()=>$('navigation').showModal();
 $('extLink').onclick=()=>{
   if(current.verified)return;
+  proposedLink=null;
   opened=true;updateAction();$('otherLink').hidden=false;
+  if(current.workCheck){$('answer').textContent='Confirm original';return}
   $('extHelp').textContent='If the original link opened the requested page, tap the green button below.';
+};
+$('compareOpening').onclick=()=>{
+  if(!current.workCheck?.url)return;
+  proposedLink=current.workCheck.url;opened=true;updateAction();
+  $('answer').textContent='Save '+current.workCheck.label+' as correction';
 };
 $('otherLink').onclick=()=>{$('info').showModal();$('manual').open=true;$('url').focus()};
 for(const b of document.querySelectorAll('.close'))b.onclick=()=>b.closest('dialog').close();
@@ -389,6 +415,8 @@ function show(index){
   panel.className='panel'+(r.status==='Same start'&&!r.conflict?'':' warn');
   add(panel,'strong',r.verified?r.verification+' · '+r.label: 'Pinakes · '+r.status);
   if(r.libraryIndex){add(panel,'p',r.heading);link(panel,r.libraryIndex,'Library index')}
+  if(r.libraryImage)link(panel,r.libraryImage,'Linked image');
+  if(r.workCheck)add(panel,'p',r.workCheck.note);
   add(panel,'p','Catalogue '+(r.folios||'—')+' · Pinakes '+(r.ranges.filter(Boolean).join(' / ')||'—'));
   for(const id of r.cotes)link(panel,'https://pinakes.irht.cnrs.fr/notices/cote/'+id+'/','Cote '+id);
   if(r.conflict)add(panel,'p','Check the linked scan. Its library label is “'+r.label+'”.');
@@ -429,7 +457,7 @@ function refresh(keep){
   list.sort((a,b)=>Number(!!b.images)-Number(!!a.images));
   $('jump').replaceChildren(...list.map(r=>new Option(r.shelf+' · '+r.target+' · '+r.work,r.id)));
   const i=list.findIndex(r=>r.id===keep);
-  if(i<0&&['open','vision','check'].includes(filter)&&list.length&&list.every(r=>decisions.get(r.id)?.status)){progress();finish();return}
+  if(i<0&&['open','vision','check','opening'].includes(filter)&&list.length&&list.every(r=>decisions.get(r.id)?.status)){progress();finish();return}
   show(i>=0?i:Math.max(0,list.findIndex(r=>!decisions.get(r.id)?.status)));
 }
 function move(step){
@@ -481,7 +509,7 @@ const params=new URLSearchParams(location.hash.slice(1));
 const shared=byId.get(params.get('witness'));
 const queue=new URLSearchParams(location.search).get('queue');
 if(shared?.verified)$('filter').value='auto';
-else if(['vision','check'].includes(queue)&&(!shared||inQueue(shared,queue)))$('filter').value=queue;
+else if(['vision','check','opening'].includes(queue)&&(!shared||inQueue(shared,queue)))$('filter').value=queue;
 refresh(shared?.id||(!decisions.get(last)?.status?last:null));
 startSync();
 </script></html>

@@ -113,6 +113,42 @@ An exact match on work, shelfmark, URL, fragment and the target leaf in the
 saved library record resolves these separately from Pinakes. The CSV's
 verification column identifies the source.
 
+## Library records and work openings
+
+[Check work openings](https://alchemiesofscent.github.io/cat/folio-review.html?queue=opening)
+shows ten entries in Venice, Marc. gr. 269. The library identifies the intended leaf,
+but the heading or the text on it calls the work assignment into question. Eight have
+an alternative scan. **Inspect** opens the candidate. **Open original** switches back.
+Only the separate save action records a decision. A work check never copies a decision
+to another text on the same scan.
+
+| Work | Catalogue | Inspect | Evidence |
+|---|---|---|---|
+| De officina medici | 293v | 293bisv | The heading is in the left column on the second 293v, object 600. |
+| De octimestri partu | 385r | 388r | The seven-month treatise ends on 387v. The eight-month heading opens 388r. |
+| De genitura | 388r | 35v | The left column on 35v has Περὶ γονῆς. |
+| De natura pueri | 35v | 38r | The heading on the nature of the child is at the top left. |
+| De morbis IV | 38r | Open | The transition from De natura pueri needs checking. |
+| De sterilibus | 298r | 368v | Women I begins on 298r. The heading on sterility follows Women II on 368v. |
+| De virginum morbis | 368v | 389r | The heading on maidens follows the eight-month treatise in the right column. |
+| De superfetatione | 389r | 379v | The heading on superfetation is at the top left. |
+| De foetus exsectione | 379v | 297r | The heading on excision follows De officina medici in the right column. |
+| De anatome | 297r | Open | Excision continues to 298r. The presence of Anatomy needs checking. |
+
+The dated extract in library-links.json records 54 distinct destinations for 56 entries.
+The build requires the exact URL and shelfmark. For Venice the viewer passes objectIndex
+unchanged to its zero-based image list. Compare that index with the page's idx and
+Carta label in the linked MAG index. The JPEG filename is a separate identifier.
+Wolfenbüttel uses the selected image option in the viewer frame. Zwickau uses the
+page label for the linked surface. The four unfoliated papyri require a matching
+work ID, fragment record and empty folio field. The links to the digitized images
+support checking the fragment identity. Berlin P. 11317 R contains parallel recipes,
+and P. 21178 contains a quotation. Neither establishes direct transmission of the work.
+
+Of these 56 entries, 46 are resolved for link checking only. The ten work checks
+stay in the human queue. The original catalogue, Pinakes ranges and private reviews
+are separate from this evidence.
+
 ## AoS Reader
 
 Enter a scan number or a labelled folio such as 147r. Bare numbers always
@@ -127,7 +163,7 @@ position without sharing notes or decisions.
 The reader loads the full IIIF sequence on demand for the 351 witnesses
 with saved image references. If the manifest is unavailable or the linked
 image no longer matches, the saved neighbours remain available. Failed tile
-loads fall back to a single image. The other 87 entries use library links, including three already resolved at Bamberg.
+loads fall back to a single image. The other 87 entries use library links, including 49 resolved from library records.
 
 The Cat adapter in viewer.js uses the manifest, label and page-entry helpers
 in aos-reader.js adapted from the AoS Library Recipe Reader, aos-site

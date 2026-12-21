@@ -122,6 +122,28 @@ def vision_match(record, readings):
     return dict(right=right, neighbor=other, step=delta)
 
 
+def library_match(entry, work, shelf, url, target):
+    """Test the exact landing page. A library label says nothing about the incipit."""
+    if not entry or (entry['shelf'], entry['url']) != (shelf, url):
+        return False
+    if 'fragmentWork' in entry:
+        return not target and work == entry['fragmentWork']
+    if not re.fullmatch(r'[1-9]\d*[rv]?', target):
+        return False
+    parts = urlparse(url)
+    query = parse_qs(parts.query, keep_blank_values=True)
+    if parts.hostname == 'www.internetculturale.it':
+        selected = query.get('objectIndex')
+    elif parts.hostname == 'diglib.hab.de':
+        selected = query.get('image')
+    elif parts.hostname == 'bibliotheca-laureshamensis-digital.de':
+        selected = [parts.path.split('/')[-2]]
+    else:
+        return False
+    expected = target if target.endswith(('r', 'v')) else target+'r'
+    return selected == [entry['selector']] and entry['label'] == expected
+
+
 def reconcile(rows, scans):
     with (HERE/'vision-spreads.csv').open() as f:
         readings = {x['image']: x for x in csv.DictReader(f)}
@@ -135,6 +157,10 @@ def reconcile(rows, scans):
                 shelf_index[k].add(x['cote_id'])
     bamberg = {(x['work'], x['shelf'], x['url']): x
                for x in json.loads((HERE/'bamberg.json').read_text())}
+    sources = json.loads((HERE/'library-links.json').read_text())['entries']
+    by_url = {x['url']: x for x in sources}
+    if len(by_url) != len(sources):
+        raise ValueError('Duplicate library landing page')
     seen = set()
     for r in rows:
         wid, shelf, target, url = (r[n] for n in ('work','shelfmark','start','url'))
@@ -162,6 +188,16 @@ def reconcile(rows, scans):
                 verification = 'Bamberg structural index'
                 item = dict(label=entry['text'], libraryIndex=source['source'],
                             heading=source['path'][-1], leaf=start(target))
+        entry = by_url.get(url)
+        if not item and library_match(entry, wid, shelf, url, target):
+            check = entry.get('workChecks', {}).get(wid)
+            verified = not check
+            verification = entry['verification'] + (' · check work opening' if check else '')
+            item = dict(label=entry['label'], libraryIndex=entry['source'],
+                        heading=entry['heading'], leaf=start(target),
+                        libraryImage=entry['image'], selector=entry.get('selector'))
+            if check:
+                item['workCheck'] = check
         other = sorted(shelf_index[key]) if not ids and len(shelf_index[key]) == 1 else []
         lab = item.get('label', '')
         conflict = bool(target and lab and lab != 'NP' and not lab.strip('()').isdigit()

@@ -1,0 +1,611 @@
+{
+  "retrieved": "2026-12-21",
+  "entries": [
+    {
+      "shelf": "P. 11317 R",
+      "url": "http://berlpap.smb.museum/02982/",
+      "label": "P. 11317 R",
+      "verification": "Berlin Papyrus Database",
+      "heading": "Recipe collection with parallels in Galen, XII 430 and 593–594 Kühn",
+      "source": "https://berlpap.smb.museum/02982/",
+      "fragmentWork": "galenus-070",
+      "image": "https://berlpap.smb.museum/Preview/P_11317_R_001.jpg"
+    },
+    {
+      "shelf": "P. 21178 Fr. a, b",
+      "url": "http://berlpap.smb.museum/04384/",
+      "label": "P. 21178 Fr. a + b",
+      "verification": "Berlin Papyrus Database",
+      "heading": "Medical text quoting Galen, De naturalibus facultatibus I 2",
+      "source": "https://berlpap.smb.museum/04384/",
+      "fragmentWork": "galenus-009",
+      "image": "https://berlpap.smb.museum/Preview/P_21178_R_001.jpg"
+    },
+    {
+      "shelf": "Pap. graec. mon. 329 (=P.Münch. II 43)",
+      "url": "http://bildsuche.digitale-sammlungen.de/index.html?c=viewer&bandnummer=bsb00006064&pimage=1&v=100&nav=&l=de",
+      "label": "BSB Pap.graec.mon. 329",
+      "verification": "Munich fragment record",
+      "heading": "Galen, De placitis Hippocratis et Platonis",
+      "source": "https://bildsuche.digitale-sammlungen.de/index.html?c=viewer&bandnummer=bsb00006064&pimage=1&v=100&nav=&l=de",
+      "fragmentWork": "galenus-030",
+      "image": "https://bildsuche.digitale-sammlungen.de/viewer/templates/viewimage.php?bandnummer=bsb00006064&pimage=00001&v=100"
+    },
+    {
+      "shelf": "Gud. gr. 11",
+      "url": "http://diglib.hab.de/mss/11-gud-graec/start.htm?image=00007",
+      "label": "1r",
+      "verification": "Wolfenbüttel page selector",
+      "heading": "Herzog August Bibliothek · mss/11-gud-graec",
+      "source": "https://diglib.hab.de/show_image.php?dir=mss/11-gud-graec&image=00007",
+      "selector": "00007",
+      "image": "https://diglib.hab.de/mss/11-gud-graec/00007.jpg"
+    },
+    {
+      "shelf": "Gud. gr. 11",
+      "url": "http://diglib.hab.de/mss/11-gud-graec/start.htm?image=00029",
+      "label": "12r",
+      "verification": "Wolfenbüttel page selector",
+      "heading": "Herzog August Bibliothek · mss/11-gud-graec",
+      "source": "https://diglib.hab.de/show_image.php?dir=mss/11-gud-graec&image=00029",
+      "selector": "00029",
+      "image": "https://diglib.hab.de/mss/11-gud-graec/00029.jpg"
+    },
+    {
+      "shelf": "Marc. gr. Z. 257 (=622)",
+      "url": "http://www.internetculturale.it/jmms/iccuviewer/iccu.jsp?id=oai:193.206.197.121:18:VE0049:CSTOR.240.9902&teca=marciana&viewType=onepage&mediaType=image&objectIndex=108",
+      "label": "49v",
+      "verification": "Marciana page index",
+      "heading": "Venezia, Biblioteca Nazionale Marciana, Gr. Z. 257 (=622)",
+      "source": "https://www.internetculturale.it/jmms/magparser?id=oai%3A193.206.197.121%3A18%3AVE0049%3ACSTOR.240.9902&teca=marciana&mode=all&fulltext=0",
+      "selector": "108",
+      "image": "https://www.internetculturale.it/jmms/cacheman/normal/marciana/Biblioteca_nazionale_Marciana_-_Venezia/oai.193.206.197.121.18.VE0049.CSTOR.240.9902/109.jpg"
+    },
+    {
+      "shelf": "Marc. gr. 269",
+      "url": "http://www.internetculturale.it/jmms/iccuviewer/iccu.jsp?id=oai:193.206.197.121:18:VE0049:CSTOR.240.9919&teca=marciana&viewType=onepage&mediaType=image&objectIndex=103",
+      "label": "47r",
+      "verification": "Marciana page index",
+      "heading": "Venezia, Biblioteca Nazionale Marciana, Gr. Z. 269 (=533)",
+      "source": "https://www.internetculturale.it/jmms/magparser?id=oai%3A193.206.197.121%3A18%3AVE0049%3ACSTOR.240.9919&teca=marciana&mode=all&fulltext=0",
+      "selector": "103",
+      "image": "https://www.internetculturale.it/jmms/cacheman/normal/marciana/Biblioteca_nazionale_Marciana_-_Venezia/oai.193.206.197.121.18.VE0049.CSTOR.240.9919/104.jpg"
+    },
+    {
+      "shelf": "Marc. gr. 269",
+      "url": "http://www.internetculturale.it/jmms/iccuviewer/iccu.jsp?id=oai:193.206.197.121:18:VE0049:CSTOR.240.9919&teca=marciana&viewType=onepage&mediaType=image&objectIndex=159",
+      "label": "74r",
+      "verification": "Marciana page index",
+      "heading": "Venezia, Biblioteca Nazionale Marciana, Gr. Z. 269 (=533)",
+      "source": "https://www.internetculturale.it/jmms/magparser?id=oai%3A193.206.197.121%3A18%3AVE0049%3ACSTOR.240.9919&teca=marciana&mode=all&fulltext=0",
+      "selector": "159",
+      "image": "https://www.internetculturale.it/jmms/cacheman/normal/marciana/Biblioteca_nazionale_Marciana_-_Venezia/oai.193.206.197.121.18.VE0049.CSTOR.240.9919/160.jpg"
+    },
+    {
+      "shelf": "Marc. gr. 269",
+      "url": "http://www.internetculturale.it/jmms/iccuviewer/iccu.jsp?id=oai:193.206.197.121:18:VE0049:CSTOR.240.9919&teca=marciana&viewType=onepage&mediaType=image&objectIndex=166",
+      "label": "77v",
+      "verification": "Marciana page index",
+      "heading": "Venezia, Biblioteca Nazionale Marciana, Gr. Z. 269 (=533)",
+      "source": "https://www.internetculturale.it/jmms/magparser?id=oai%3A193.206.197.121%3A18%3AVE0049%3ACSTOR.240.9919&teca=marciana&mode=all&fulltext=0",
+      "selector": "166",
+      "image": "https://www.internetculturale.it/jmms/cacheman/normal/marciana/Biblioteca_nazionale_Marciana_-_Venezia/oai.193.206.197.121.18.VE0049.CSTOR.240.9919/167.jpg"
+    },
+    {
+      "shelf": "Marc. gr. 269",
+      "url": "http://www.internetculturale.it/jmms/iccuviewer/iccu.jsp?id=oai:193.206.197.121:18:VE0049:CSTOR.240.9919&teca=marciana&viewType=onepage&mediaType=image&objectIndex=170",
+      "label": "79v",
+      "verification": "Marciana page index",
+      "heading": "Venezia, Biblioteca Nazionale Marciana, Gr. Z. 269 (=533)",
+      "source": "https://www.internetculturale.it/jmms/magparser?id=oai%3A193.206.197.121%3A18%3AVE0049%3ACSTOR.240.9919&teca=marciana&mode=all&fulltext=0",
+      "selector": "170",
+      "image": "https://www.internetculturale.it/jmms/cacheman/normal/marciana/Biblioteca_nazionale_Marciana_-_Venezia/oai.193.206.197.121.18.VE0049.CSTOR.240.9919/171.jpg"
+    },
+    {
+      "shelf": "Marc. gr. 269",
+      "url": "http://www.internetculturale.it/jmms/iccuviewer/iccu.jsp?id=oai:193.206.197.121:18:VE0049:CSTOR.240.9919&teca=marciana&viewType=onepage&mediaType=image&objectIndex=180",
+      "label": "84v",
+      "verification": "Marciana page index",
+      "heading": "Venezia, Biblioteca Nazionale Marciana, Gr. Z. 269 (=533)",
+      "source": "https://www.internetculturale.it/jmms/magparser?id=oai%3A193.206.197.121%3A18%3AVE0049%3ACSTOR.240.9919&teca=marciana&mode=all&fulltext=0",
+      "selector": "180",
+      "image": "https://www.internetculturale.it/jmms/cacheman/normal/marciana/Biblioteca_nazionale_Marciana_-_Venezia/oai.193.206.197.121.18.VE0049.CSTOR.240.9919/181.jpg"
+    },
+    {
+      "shelf": "Marc. gr. 269",
+      "url": "http://www.internetculturale.it/jmms/iccuviewer/iccu.jsp?id=oai:193.206.197.121:18:VE0049:CSTOR.240.9919&teca=marciana&viewType=onepage&mediaType=image&objectIndex=193",
+      "label": "91r",
+      "verification": "Marciana page index",
+      "heading": "Venezia, Biblioteca Nazionale Marciana, Gr. Z. 269 (=533)",
+      "source": "https://www.internetculturale.it/jmms/magparser?id=oai%3A193.206.197.121%3A18%3AVE0049%3ACSTOR.240.9919&teca=marciana&mode=all&fulltext=0",
+      "selector": "193",
+      "image": "https://www.internetculturale.it/jmms/cacheman/normal/marciana/Biblioteca_nazionale_Marciana_-_Venezia/oai.193.206.197.121.18.VE0049.CSTOR.240.9919/194.jpg"
+    },
+    {
+      "shelf": "Marc. gr. 269",
+      "url": "http://www.internetculturale.it/jmms/iccuviewer/iccu.jsp?id=oai:193.206.197.121:18:VE0049:CSTOR.240.9919&teca=marciana&viewType=onepage&mediaType=image&objectIndex=215",
+      "label": "102r",
+      "verification": "Marciana page index",
+      "heading": "Venezia, Biblioteca Nazionale Marciana, Gr. Z. 269 (=533)",
+      "source": "https://www.internetculturale.it/jmms/magparser?id=oai%3A193.206.197.121%3A18%3AVE0049%3ACSTOR.240.9919&teca=marciana&mode=all&fulltext=0",
+      "selector": "215",
+      "image": "https://www.internetculturale.it/jmms/cacheman/normal/marciana/Biblioteca_nazionale_Marciana_-_Venezia/oai.193.206.197.121.18.VE0049.CSTOR.240.9919/216.jpg"
+    },
+    {
+      "shelf": "Marc. gr. 269",
+      "url": "http://www.internetculturale.it/jmms/iccuviewer/iccu.jsp?id=oai:193.206.197.121:18:VE0049:CSTOR.240.9919&teca=marciana&viewType=onepage&mediaType=image&objectIndex=253",
+      "label": "121r",
+      "verification": "Marciana page index",
+      "heading": "Venezia, Biblioteca Nazionale Marciana, Gr. Z. 269 (=533)",
+      "source": "https://www.internetculturale.it/jmms/magparser?id=oai%3A193.206.197.121%3A18%3AVE0049%3ACSTOR.240.9919&teca=marciana&mode=all&fulltext=0",
+      "selector": "253",
+      "image": "https://www.internetculturale.it/jmms/cacheman/normal/marciana/Biblioteca_nazionale_Marciana_-_Venezia/oai.193.206.197.121.18.VE0049.CSTOR.240.9919/254.jpg"
+    },
+    {
+      "shelf": "Marc. gr. 269",
+      "url": "http://www.internetculturale.it/jmms/iccuviewer/iccu.jsp?id=oai:193.206.197.121:18:VE0049:CSTOR.240.9919&teca=marciana&viewType=onepage&mediaType=image&objectIndex=296",
+      "label": "142v",
+      "verification": "Marciana page index",
+      "heading": "Venezia, Biblioteca Nazionale Marciana, Gr. Z. 269 (=533)",
+      "source": "https://www.internetculturale.it/jmms/magparser?id=oai%3A193.206.197.121%3A18%3AVE0049%3ACSTOR.240.9919&teca=marciana&mode=all&fulltext=0",
+      "selector": "296",
+      "image": "https://www.internetculturale.it/jmms/cacheman/normal/marciana/Biblioteca_nazionale_Marciana_-_Venezia/oai.193.206.197.121.18.VE0049.CSTOR.240.9919/297.jpg"
+    },
+    {
+      "shelf": "Marc. gr. 269",
+      "url": "http://www.internetculturale.it/jmms/iccuviewer/iccu.jsp?id=oai:193.206.197.121:18:VE0049:CSTOR.240.9919&teca=marciana&viewType=onepage&mediaType=image&objectIndex=319",
+      "label": "154r",
+      "verification": "Marciana page index",
+      "heading": "Venezia, Biblioteca Nazionale Marciana, Gr. Z. 269 (=533)",
+      "source": "https://www.internetculturale.it/jmms/magparser?id=oai%3A193.206.197.121%3A18%3AVE0049%3ACSTOR.240.9919&teca=marciana&mode=all&fulltext=0",
+      "selector": "319",
+      "image": "https://www.internetculturale.it/jmms/cacheman/normal/marciana/Biblioteca_nazionale_Marciana_-_Venezia/oai.193.206.197.121.18.VE0049.CSTOR.240.9919/320.jpg"
+    },
+    {
+      "shelf": "Marc. gr. 269",
+      "url": "http://www.internetculturale.it/jmms/iccuviewer/iccu.jsp?id=oai:193.206.197.121:18:VE0049:CSTOR.240.9919&teca=marciana&viewType=onepage&mediaType=image&objectIndex=33",
+      "label": "12r",
+      "verification": "Marciana page index",
+      "heading": "Venezia, Biblioteca Nazionale Marciana, Gr. Z. 269 (=533)",
+      "source": "https://www.internetculturale.it/jmms/magparser?id=oai%3A193.206.197.121%3A18%3AVE0049%3ACSTOR.240.9919&teca=marciana&mode=all&fulltext=0",
+      "selector": "33",
+      "image": "https://www.internetculturale.it/jmms/cacheman/normal/marciana/Biblioteca_nazionale_Marciana_-_Venezia/oai.193.206.197.121.18.VE0049.CSTOR.240.9919/34.jpg"
+    },
+    {
+      "shelf": "Marc. gr. 269",
+      "url": "http://www.internetculturale.it/jmms/iccuviewer/iccu.jsp?id=oai:193.206.197.121:18:VE0049:CSTOR.240.9919&teca=marciana&viewType=onepage&mediaType=image&objectIndex=34",
+      "label": "12v",
+      "verification": "Marciana page index",
+      "heading": "Venezia, Biblioteca Nazionale Marciana, Gr. Z. 269 (=533)",
+      "source": "https://www.internetculturale.it/jmms/magparser?id=oai%3A193.206.197.121%3A18%3AVE0049%3ACSTOR.240.9919&teca=marciana&mode=all&fulltext=0",
+      "selector": "34",
+      "image": "https://www.internetculturale.it/jmms/cacheman/normal/marciana/Biblioteca_nazionale_Marciana_-_Venezia/oai.193.206.197.121.18.VE0049.CSTOR.240.9919/35.jpg"
+    },
+    {
+      "shelf": "Marc. gr. 269",
+      "url": "http://www.internetculturale.it/jmms/iccuviewer/iccu.jsp?id=oai:193.206.197.121:18:VE0049:CSTOR.240.9919&teca=marciana&viewType=onepage&mediaType=image&objectIndex=369",
+      "label": "179r",
+      "verification": "Marciana page index",
+      "heading": "Venezia, Biblioteca Nazionale Marciana, Gr. Z. 269 (=533)",
+      "source": "https://www.internetculturale.it/jmms/magparser?id=oai%3A193.206.197.121%3A18%3AVE0049%3ACSTOR.240.9919&teca=marciana&mode=all&fulltext=0",
+      "selector": "369",
+      "image": "https://www.internetculturale.it/jmms/cacheman/normal/marciana/Biblioteca_nazionale_Marciana_-_Venezia/oai.193.206.197.121.18.VE0049.CSTOR.240.9919/370.jpg"
+    },
+    {
+      "shelf": "Marc. gr. 269",
+      "url": "http://www.internetculturale.it/jmms/iccuviewer/iccu.jsp?id=oai:193.206.197.121:18:VE0049:CSTOR.240.9919&teca=marciana&viewType=onepage&mediaType=image&objectIndex=42",
+      "label": "16v",
+      "verification": "Marciana page index",
+      "heading": "Venezia, Biblioteca Nazionale Marciana, Gr. Z. 269 (=533)",
+      "source": "https://www.internetculturale.it/jmms/magparser?id=oai%3A193.206.197.121%3A18%3AVE0049%3ACSTOR.240.9919&teca=marciana&mode=all&fulltext=0",
+      "selector": "42",
+      "image": "https://www.internetculturale.it/jmms/cacheman/normal/marciana/Biblioteca_nazionale_Marciana_-_Venezia/oai.193.206.197.121.18.VE0049.CSTOR.240.9919/43.jpg"
+    },
+    {
+      "shelf": "Marc. gr. 269",
+      "url": "http://www.internetculturale.it/jmms/iccuviewer/iccu.jsp?id=oai:193.206.197.121:18:VE0049:CSTOR.240.9919&teca=marciana&viewType=onepage&mediaType=image&objectIndex=434",
+      "label": "211v",
+      "verification": "Marciana page index",
+      "heading": "Venezia, Biblioteca Nazionale Marciana, Gr. Z. 269 (=533)",
+      "source": "https://www.internetculturale.it/jmms/magparser?id=oai%3A193.206.197.121%3A18%3AVE0049%3ACSTOR.240.9919&teca=marciana&mode=all&fulltext=0",
+      "selector": "434",
+      "image": "https://www.internetculturale.it/jmms/cacheman/normal/marciana/Biblioteca_nazionale_Marciana_-_Venezia/oai.193.206.197.121.18.VE0049.CSTOR.240.9919/435.jpg"
+    },
+    {
+      "shelf": "Marc. gr. 269",
+      "url": "http://www.internetculturale.it/jmms/iccuviewer/iccu.jsp?id=oai:193.206.197.121:18:VE0049:CSTOR.240.9919&teca=marciana&viewType=onepage&mediaType=image&objectIndex=436",
+      "label": "212v",
+      "verification": "Marciana page index",
+      "heading": "Venezia, Biblioteca Nazionale Marciana, Gr. Z. 269 (=533)",
+      "source": "https://www.internetculturale.it/jmms/magparser?id=oai%3A193.206.197.121%3A18%3AVE0049%3ACSTOR.240.9919&teca=marciana&mode=all&fulltext=0",
+      "selector": "436",
+      "image": "https://www.internetculturale.it/jmms/cacheman/normal/marciana/Biblioteca_nazionale_Marciana_-_Venezia/oai.193.206.197.121.18.VE0049.CSTOR.240.9919/437.jpg"
+    },
+    {
+      "shelf": "Marc. gr. 269",
+      "url": "http://www.internetculturale.it/jmms/iccuviewer/iccu.jsp?id=oai:193.206.197.121:18:VE0049:CSTOR.240.9919&teca=marciana&viewType=onepage&mediaType=image&objectIndex=441",
+      "label": "215r",
+      "verification": "Marciana page index",
+      "heading": "Venezia, Biblioteca Nazionale Marciana, Gr. Z. 269 (=533)",
+      "source": "https://www.internetculturale.it/jmms/magparser?id=oai%3A193.206.197.121%3A18%3AVE0049%3ACSTOR.240.9919&teca=marciana&mode=all&fulltext=0",
+      "selector": "441",
+      "image": "https://www.internetculturale.it/jmms/cacheman/normal/marciana/Biblioteca_nazionale_Marciana_-_Venezia/oai.193.206.197.121.18.VE0049.CSTOR.240.9919/442.jpg"
+    },
+    {
+      "shelf": "Marc. gr. 269",
+      "url": "http://www.internetculturale.it/jmms/iccuviewer/iccu.jsp?id=oai:193.206.197.121:18:VE0049:CSTOR.240.9919&teca=marciana&viewType=onepage&mediaType=image&objectIndex=467",
+      "label": "228r",
+      "verification": "Marciana page index",
+      "heading": "Venezia, Biblioteca Nazionale Marciana, Gr. Z. 269 (=533)",
+      "source": "https://www.internetculturale.it/jmms/magparser?id=oai%3A193.206.197.121%3A18%3AVE0049%3ACSTOR.240.9919&teca=marciana&mode=all&fulltext=0",
+      "selector": "467",
+      "image": "https://www.internetculturale.it/jmms/cacheman/normal/marciana/Biblioteca_nazionale_Marciana_-_Venezia/oai.193.206.197.121.18.VE0049.CSTOR.240.9919/468.jpg"
+    },
+    {
+      "shelf": "Marc. gr. 269",
+      "url": "http://www.internetculturale.it/jmms/iccuviewer/iccu.jsp?id=oai:193.206.197.121:18:VE0049:CSTOR.240.9919&teca=marciana&viewType=onepage&mediaType=image&objectIndex=485",
+      "label": "237r",
+      "verification": "Marciana page index",
+      "heading": "Venezia, Biblioteca Nazionale Marciana, Gr. Z. 269 (=533)",
+      "source": "https://www.internetculturale.it/jmms/magparser?id=oai%3A193.206.197.121%3A18%3AVE0049%3ACSTOR.240.9919&teca=marciana&mode=all&fulltext=0",
+      "selector": "485",
+      "image": "https://www.internetculturale.it/jmms/cacheman/normal/marciana/Biblioteca_nazionale_Marciana_-_Venezia/oai.193.206.197.121.18.VE0049.CSTOR.240.9919/486.jpg"
+    },
+    {
+      "shelf": "Marc. gr. 269",
+      "url": "http://www.internetculturale.it/jmms/iccuviewer/iccu.jsp?id=oai:193.206.197.121:18:VE0049:CSTOR.240.9919&teca=marciana&viewType=onepage&mediaType=image&objectIndex=525",
+      "label": "257r",
+      "verification": "Marciana page index",
+      "heading": "Venezia, Biblioteca Nazionale Marciana, Gr. Z. 269 (=533)",
+      "source": "https://www.internetculturale.it/jmms/magparser?id=oai%3A193.206.197.121%3A18%3AVE0049%3ACSTOR.240.9919&teca=marciana&mode=all&fulltext=0",
+      "selector": "525",
+      "image": "https://www.internetculturale.it/jmms/cacheman/normal/marciana/Biblioteca_nazionale_Marciana_-_Venezia/oai.193.206.197.121.18.VE0049.CSTOR.240.9919/526.jpg"
+    },
+    {
+      "shelf": "Marc. gr. 269",
+      "url": "http://www.internetculturale.it/jmms/iccuviewer/iccu.jsp?id=oai:193.206.197.121:18:VE0049:CSTOR.240.9919&teca=marciana&viewType=onepage&mediaType=image&objectIndex=534",
+      "label": "261v",
+      "verification": "Marciana page index",
+      "heading": "Venezia, Biblioteca Nazionale Marciana, Gr. Z. 269 (=533)",
+      "source": "https://www.internetculturale.it/jmms/magparser?id=oai%3A193.206.197.121%3A18%3AVE0049%3ACSTOR.240.9919&teca=marciana&mode=all&fulltext=0",
+      "selector": "534",
+      "image": "https://www.internetculturale.it/jmms/cacheman/normal/marciana/Biblioteca_nazionale_Marciana_-_Venezia/oai.193.206.197.121.18.VE0049.CSTOR.240.9919/535.jpg"
+    },
+    {
+      "shelf": "Marc. gr. 269",
+      "url": "http://www.internetculturale.it/jmms/iccuviewer/iccu.jsp?id=oai:193.206.197.121:18:VE0049:CSTOR.240.9919&teca=marciana&viewType=onepage&mediaType=image&objectIndex=551",
+      "label": "270r",
+      "verification": "Marciana page index",
+      "heading": "Venezia, Biblioteca Nazionale Marciana, Gr. Z. 269 (=533)",
+      "source": "https://www.internetculturale.it/jmms/magparser?id=oai%3A193.206.197.121%3A18%3AVE0049%3ACSTOR.240.9919&teca=marciana&mode=all&fulltext=0",
+      "selector": "551",
+      "image": "https://www.internetculturale.it/jmms/cacheman/normal/marciana/Biblioteca_nazionale_Marciana_-_Venezia/oai.193.206.197.121.18.VE0049.CSTOR.240.9919/552.jpg"
+    },
+    {
+      "shelf": "Marc. gr. 269",
+      "url": "http://www.internetculturale.it/jmms/iccuviewer/iccu.jsp?id=oai:193.206.197.121:18:VE0049:CSTOR.240.9919&teca=marciana&viewType=onepage&mediaType=image&objectIndex=562",
+      "label": "275v",
+      "verification": "Marciana page index",
+      "heading": "Venezia, Biblioteca Nazionale Marciana, Gr. Z. 269 (=533)",
+      "source": "https://www.internetculturale.it/jmms/magparser?id=oai%3A193.206.197.121%3A18%3AVE0049%3ACSTOR.240.9919&teca=marciana&mode=all&fulltext=0",
+      "selector": "562",
+      "image": "https://www.internetculturale.it/jmms/cacheman/normal/marciana/Biblioteca_nazionale_Marciana_-_Venezia/oai.193.206.197.121.18.VE0049.CSTOR.240.9919/563.jpg"
+    },
+    {
+      "shelf": "Marc. gr. 269",
+      "url": "http://www.internetculturale.it/jmms/iccuviewer/iccu.jsp?id=oai:193.206.197.121:18:VE0049:CSTOR.240.9919&teca=marciana&viewType=onepage&mediaType=image&objectIndex=57",
+      "label": "24r",
+      "verification": "Marciana page index",
+      "heading": "Venezia, Biblioteca Nazionale Marciana, Gr. Z. 269 (=533)",
+      "source": "https://www.internetculturale.it/jmms/magparser?id=oai%3A193.206.197.121%3A18%3AVE0049%3ACSTOR.240.9919&teca=marciana&mode=all&fulltext=0",
+      "selector": "57",
+      "image": "https://www.internetculturale.it/jmms/cacheman/normal/marciana/Biblioteca_nazionale_Marciana_-_Venezia/oai.193.206.197.121.18.VE0049.CSTOR.240.9919/58.jpg"
+    },
+    {
+      "shelf": "Marc. gr. 269",
+      "url": "http://www.internetculturale.it/jmms/iccuviewer/iccu.jsp?id=oai:193.206.197.121:18:VE0049:CSTOR.240.9919&teca=marciana&viewType=onepage&mediaType=image&objectIndex=598",
+      "label": "293v",
+      "verification": "Marciana page index",
+      "heading": "Venezia, Biblioteca Nazionale Marciana, Gr. Z. 269 (=533)",
+      "source": "https://www.internetculturale.it/jmms/magparser?id=oai%3A193.206.197.121%3A18%3AVE0049%3ACSTOR.240.9919&teca=marciana&mode=all&fulltext=0",
+      "selector": "598",
+      "image": "https://www.internetculturale.it/jmms/cacheman/normal/marciana/Biblioteca_nazionale_Marciana_-_Venezia/oai.193.206.197.121.18.VE0049.CSTOR.240.9919/599.jpg",
+      "workChecks": {
+        "hippocrates-008": {
+          "note": "The heading Κατ’ ἰητρεῖον is in the left column on 293bisv. The index distinguishes this leaf from 293v.",
+          "label": "293bisv",
+          "url": "https://www.internetculturale.it/jmms/iccuviewer/iccu.jsp?id=oai:193.206.197.121:18:VE0049:CSTOR.240.9919&teca=marciana&viewType=onepage&mediaType=image&objectIndex=600"
+        }
+      }
+    },
+    {
+      "shelf": "Marc. gr. 269",
+      "url": "http://www.internetculturale.it/jmms/iccuviewer/iccu.jsp?id=oai:193.206.197.121:18:VE0049:CSTOR.240.9919&teca=marciana&viewType=onepage&mediaType=image&objectIndex=607",
+      "label": "297r",
+      "verification": "Marciana page index",
+      "heading": "Venezia, Biblioteca Nazionale Marciana, Gr. Z. 269 (=533)",
+      "source": "https://www.internetculturale.it/jmms/magparser?id=oai%3A193.206.197.121%3A18%3AVE0049%3ACSTOR.240.9919&teca=marciana&mode=all&fulltext=0",
+      "selector": "607",
+      "image": "https://www.internetculturale.it/jmms/cacheman/normal/marciana/Biblioteca_nazionale_Marciana_-_Venezia/oai.193.206.197.121.18.VE0049.CSTOR.240.9919/608.jpg",
+      "workChecks": {
+        "hippocrates-049": {
+          "note": "297r contains the heading on excision of the fetus. That text ends on 298r before Women I. Check whether Anatomy is present."
+        }
+      }
+    },
+    {
+      "shelf": "Marc. gr. 269",
+      "url": "http://www.internetculturale.it/jmms/iccuviewer/iccu.jsp?id=oai:193.206.197.121:18:VE0049:CSTOR.240.9919&teca=marciana&viewType=onepage&mediaType=image&objectIndex=609",
+      "label": "298r",
+      "verification": "Marciana page index",
+      "heading": "Venezia, Biblioteca Nazionale Marciana, Gr. Z. 269 (=533)",
+      "source": "https://www.internetculturale.it/jmms/magparser?id=oai%3A193.206.197.121%3A18%3AVE0049%3ACSTOR.240.9919&teca=marciana&mode=all&fulltext=0",
+      "selector": "609",
+      "image": "https://www.internetculturale.it/jmms/cacheman/normal/marciana/Biblioteca_nazionale_Marciana_-_Venezia/oai.193.206.197.121.18.VE0049.CSTOR.240.9919/610.jpg",
+      "workChecks": {
+        "hippocrates-045": {
+          "note": "298r opens Women I. Περὶ ἀφόρων begins in the left column on 368v after Women II.",
+          "label": "368v",
+          "url": "https://www.internetculturale.it/jmms/iccuviewer/iccu.jsp?id=oai:193.206.197.121:18:VE0049:CSTOR.240.9919&teca=marciana&viewType=onepage&mediaType=image&objectIndex=748"
+        }
+      }
+    },
+    {
+      "shelf": "Marc. gr. 269",
+      "url": "http://www.internetculturale.it/jmms/iccuviewer/iccu.jsp?id=oai:193.206.197.121:18:VE0049:CSTOR.240.9919&teca=marciana&viewType=onepage&mediaType=image&objectIndex=61",
+      "label": "26r",
+      "verification": "Marciana page index",
+      "heading": "Venezia, Biblioteca Nazionale Marciana, Gr. Z. 269 (=533)",
+      "source": "https://www.internetculturale.it/jmms/magparser?id=oai%3A193.206.197.121%3A18%3AVE0049%3ACSTOR.240.9919&teca=marciana&mode=all&fulltext=0",
+      "selector": "61",
+      "image": "https://www.internetculturale.it/jmms/cacheman/normal/marciana/Biblioteca_nazionale_Marciana_-_Venezia/oai.193.206.197.121.18.VE0049.CSTOR.240.9919/62.jpg"
+    },
+    {
+      "shelf": "Marc. gr. 269",
+      "url": "http://www.internetculturale.it/jmms/iccuviewer/iccu.jsp?id=oai:193.206.197.121:18:VE0049:CSTOR.240.9919&teca=marciana&viewType=onepage&mediaType=image&objectIndex=65",
+      "label": "28r",
+      "verification": "Marciana page index",
+      "heading": "Venezia, Biblioteca Nazionale Marciana, Gr. Z. 269 (=533)",
+      "source": "https://www.internetculturale.it/jmms/magparser?id=oai%3A193.206.197.121%3A18%3AVE0049%3ACSTOR.240.9919&teca=marciana&mode=all&fulltext=0",
+      "selector": "65",
+      "image": "https://www.internetculturale.it/jmms/cacheman/normal/marciana/Biblioteca_nazionale_Marciana_-_Venezia/oai.193.206.197.121.18.VE0049.CSTOR.240.9919/66.jpg"
+    },
+    {
+      "shelf": "Marc. gr. 269",
+      "url": "http://www.internetculturale.it/jmms/iccuviewer/iccu.jsp?id=oai:193.206.197.121:18:VE0049:CSTOR.240.9919&teca=marciana&viewType=onepage&mediaType=image&objectIndex=748",
+      "label": "368v",
+      "verification": "Marciana page index",
+      "heading": "Venezia, Biblioteca Nazionale Marciana, Gr. Z. 269 (=533)",
+      "source": "https://www.internetculturale.it/jmms/magparser?id=oai%3A193.206.197.121%3A18%3AVE0049%3ACSTOR.240.9919&teca=marciana&mode=all&fulltext=0",
+      "selector": "748",
+      "image": "https://www.internetculturale.it/jmms/cacheman/normal/marciana/Biblioteca_nazionale_Marciana_-_Venezia/oai.193.206.197.121.18.VE0049.CSTOR.240.9919/749.jpg",
+      "workChecks": {
+        "hippocrates-046": {
+          "note": "368v opens the work on sterility. Περὶ παρθενίων begins below the preceding text in the right column on 389r.",
+          "label": "389r",
+          "url": "https://www.internetculturale.it/jmms/iccuviewer/iccu.jsp?id=oai:193.206.197.121:18:VE0049:CSTOR.240.9919&teca=marciana&viewType=onepage&mediaType=image&objectIndex=789"
+        }
+      }
+    },
+    {
+      "shelf": "Marc. gr. 269",
+      "url": "http://www.internetculturale.it/jmms/iccuviewer/iccu.jsp?id=oai:193.206.197.121:18:VE0049:CSTOR.240.9919&teca=marciana&viewType=onepage&mediaType=image&objectIndex=770",
+      "label": "379v",
+      "verification": "Marciana page index",
+      "heading": "Venezia, Biblioteca Nazionale Marciana, Gr. Z. 269 (=533)",
+      "source": "https://www.internetculturale.it/jmms/magparser?id=oai%3A193.206.197.121%3A18%3AVE0049%3ACSTOR.240.9919&teca=marciana&mode=all&fulltext=0",
+      "selector": "770",
+      "image": "https://www.internetculturale.it/jmms/cacheman/normal/marciana/Biblioteca_nazionale_Marciana_-_Venezia/oai.193.206.197.121.18.VE0049.CSTOR.240.9919/771.jpg",
+      "workChecks": {
+        "hippocrates-048": {
+          "note": "379v opens the work on superfetation. The heading on excision of the fetus is in the right column on 297r.",
+          "label": "297r",
+          "url": "https://www.internetculturale.it/jmms/iccuviewer/iccu.jsp?id=oai:193.206.197.121:18:VE0049:CSTOR.240.9919&teca=marciana&viewType=onepage&mediaType=image&objectIndex=607"
+        }
+      }
+    },
+    {
+      "shelf": "Marc. gr. 269",
+      "url": "http://www.internetculturale.it/jmms/iccuviewer/iccu.jsp?id=oai:193.206.197.121:18:VE0049:CSTOR.240.9919&teca=marciana&viewType=onepage&mediaType=image&objectIndex=781",
+      "label": "385r",
+      "verification": "Marciana page index",
+      "heading": "Venezia, Biblioteca Nazionale Marciana, Gr. Z. 269 (=533)",
+      "source": "https://www.internetculturale.it/jmms/magparser?id=oai%3A193.206.197.121%3A18%3AVE0049%3ACSTOR.240.9919&teca=marciana&mode=all&fulltext=0",
+      "selector": "781",
+      "image": "https://www.internetculturale.it/jmms/cacheman/normal/marciana/Biblioteca_nazionale_Marciana_-_Venezia/oai.193.206.197.121.18.VE0049.CSTOR.240.9919/782.jpg",
+      "workChecks": {
+        "hippocrates-040": {
+          "note": "385r opens the seven-month treatise. The heading Περὶ ὀκταμήνου is at the top left on 388r.",
+          "label": "388r",
+          "url": "https://www.internetculturale.it/jmms/iccuviewer/iccu.jsp?id=oai:193.206.197.121:18:VE0049:CSTOR.240.9919&teca=marciana&viewType=onepage&mediaType=image&objectIndex=787"
+        }
+      }
+    },
+    {
+      "shelf": "Marc. gr. 269",
+      "url": "http://www.internetculturale.it/jmms/iccuviewer/iccu.jsp?id=oai:193.206.197.121:18:VE0049:CSTOR.240.9919&teca=marciana&viewType=onepage&mediaType=image&objectIndex=787",
+      "label": "388r",
+      "verification": "Marciana page index",
+      "heading": "Venezia, Biblioteca Nazionale Marciana, Gr. Z. 269 (=533)",
+      "source": "https://www.internetculturale.it/jmms/magparser?id=oai%3A193.206.197.121%3A18%3AVE0049%3ACSTOR.240.9919&teca=marciana&mode=all&fulltext=0",
+      "selector": "787",
+      "image": "https://www.internetculturale.it/jmms/cacheman/normal/marciana/Biblioteca_nazionale_Marciana_-_Venezia/oai.193.206.197.121.18.VE0049.CSTOR.240.9919/788.jpg",
+      "workChecks": {
+        "hippocrates-041": {
+          "note": "388r opens the eight-month treatise. Περὶ γονῆς begins in the left column on 35v.",
+          "label": "35v",
+          "url": "https://www.internetculturale.it/jmms/iccuviewer/iccu.jsp?id=oai:193.206.197.121:18:VE0049:CSTOR.240.9919&teca=marciana&viewType=onepage&mediaType=image&objectIndex=80"
+        }
+      }
+    },
+    {
+      "shelf": "Marc. gr. 269",
+      "url": "http://www.internetculturale.it/jmms/iccuviewer/iccu.jsp?id=oai:193.206.197.121:18:VE0049:CSTOR.240.9919&teca=marciana&viewType=onepage&mediaType=image&objectIndex=789",
+      "label": "389r",
+      "verification": "Marciana page index",
+      "heading": "Venezia, Biblioteca Nazionale Marciana, Gr. Z. 269 (=533)",
+      "source": "https://www.internetculturale.it/jmms/magparser?id=oai%3A193.206.197.121%3A18%3AVE0049%3ACSTOR.240.9919&teca=marciana&mode=all&fulltext=0",
+      "selector": "789",
+      "image": "https://www.internetculturale.it/jmms/cacheman/normal/marciana/Biblioteca_nazionale_Marciana_-_Venezia/oai.193.206.197.121.18.VE0049.CSTOR.240.9919/790.jpg",
+      "workChecks": {
+        "hippocrates-047": {
+          "note": "389r opens the work on maidens. The heading on superfetation is at the top left on 379v.",
+          "label": "379v",
+          "url": "https://www.internetculturale.it/jmms/iccuviewer/iccu.jsp?id=oai:193.206.197.121:18:VE0049:CSTOR.240.9919&teca=marciana&viewType=onepage&mediaType=image&objectIndex=770"
+        }
+      }
+    },
+    {
+      "shelf": "Marc. gr. 269",
+      "url": "http://www.internetculturale.it/jmms/iccuviewer/iccu.jsp?id=oai:193.206.197.121:18:VE0049:CSTOR.240.9919&teca=marciana&viewType=onepage&mediaType=image&objectIndex=791",
+      "label": "390r",
+      "verification": "Marciana page index",
+      "heading": "Venezia, Biblioteca Nazionale Marciana, Gr. Z. 269 (=533)",
+      "source": "https://www.internetculturale.it/jmms/magparser?id=oai%3A193.206.197.121%3A18%3AVE0049%3ACSTOR.240.9919&teca=marciana&mode=all&fulltext=0",
+      "selector": "791",
+      "image": "https://www.internetculturale.it/jmms/cacheman/normal/marciana/Biblioteca_nazionale_Marciana_-_Venezia/oai.193.206.197.121.18.VE0049.CSTOR.240.9919/792.jpg"
+    },
+    {
+      "shelf": "Marc. gr. 269",
+      "url": "http://www.internetculturale.it/jmms/iccuviewer/iccu.jsp?id=oai:193.206.197.121:18:VE0049:CSTOR.240.9919&teca=marciana&viewType=onepage&mediaType=image&objectIndex=80",
+      "label": "35v",
+      "verification": "Marciana page index",
+      "heading": "Venezia, Biblioteca Nazionale Marciana, Gr. Z. 269 (=533)",
+      "source": "https://www.internetculturale.it/jmms/magparser?id=oai%3A193.206.197.121%3A18%3AVE0049%3ACSTOR.240.9919&teca=marciana&mode=all&fulltext=0",
+      "selector": "80",
+      "image": "https://www.internetculturale.it/jmms/cacheman/normal/marciana/Biblioteca_nazionale_Marciana_-_Venezia/oai.193.206.197.121.18.VE0049.CSTOR.240.9919/81.jpg",
+      "workChecks": {
+        "hippocrates-042": {
+          "note": "35v has Περὶ γονῆς. Look at the top left of 38r for Περὶ φύσεως παιδίου.",
+          "label": "38r",
+          "url": "https://www.internetculturale.it/jmms/iccuviewer/iccu.jsp?id=oai:193.206.197.121:18:VE0049:CSTOR.240.9919&teca=marciana&viewType=onepage&mediaType=image&objectIndex=85"
+        }
+      }
+    },
+    {
+      "shelf": "Marc. gr. 269",
+      "url": "http://www.internetculturale.it/jmms/iccuviewer/iccu.jsp?id=oai:193.206.197.121:18:VE0049:CSTOR.240.9919&teca=marciana&viewType=onepage&mediaType=image&objectIndex=829",
+      "label": "409r",
+      "verification": "Marciana page index",
+      "heading": "Venezia, Biblioteca Nazionale Marciana, Gr. Z. 269 (=533)",
+      "source": "https://www.internetculturale.it/jmms/magparser?id=oai%3A193.206.197.121%3A18%3AVE0049%3ACSTOR.240.9919&teca=marciana&mode=all&fulltext=0",
+      "selector": "829",
+      "image": "https://www.internetculturale.it/jmms/cacheman/normal/marciana/Biblioteca_nazionale_Marciana_-_Venezia/oai.193.206.197.121.18.VE0049.CSTOR.240.9919/830.jpg"
+    },
+    {
+      "shelf": "Marc. gr. 269",
+      "url": "http://www.internetculturale.it/jmms/iccuviewer/iccu.jsp?id=oai:193.206.197.121:18:VE0049:CSTOR.240.9919&teca=marciana&viewType=onepage&mediaType=image&objectIndex=844",
+      "label": "416v",
+      "verification": "Marciana page index",
+      "heading": "Venezia, Biblioteca Nazionale Marciana, Gr. Z. 269 (=533)",
+      "source": "https://www.internetculturale.it/jmms/magparser?id=oai%3A193.206.197.121%3A18%3AVE0049%3ACSTOR.240.9919&teca=marciana&mode=all&fulltext=0",
+      "selector": "844",
+      "image": "https://www.internetculturale.it/jmms/cacheman/normal/marciana/Biblioteca_nazionale_Marciana_-_Venezia/oai.193.206.197.121.18.VE0049.CSTOR.240.9919/845.jpg"
+    },
+    {
+      "shelf": "Marc. gr. 269",
+      "url": "http://www.internetculturale.it/jmms/iccuviewer/iccu.jsp?id=oai:193.206.197.121:18:VE0049:CSTOR.240.9919&teca=marciana&viewType=onepage&mediaType=image&objectIndex=85",
+      "label": "38r",
+      "verification": "Marciana page index",
+      "heading": "Venezia, Biblioteca Nazionale Marciana, Gr. Z. 269 (=533)",
+      "source": "https://www.internetculturale.it/jmms/magparser?id=oai%3A193.206.197.121%3A18%3AVE0049%3ACSTOR.240.9919&teca=marciana&mode=all&fulltext=0",
+      "selector": "85",
+      "image": "https://www.internetculturale.it/jmms/cacheman/normal/marciana/Biblioteca_nazionale_Marciana_-_Venezia/oai.193.206.197.121.18.VE0049.CSTOR.240.9919/86.jpg",
+      "workChecks": {
+        "hippocrates-043": {
+          "note": "38r has the heading on the nature of the child. Check the transition to Diseases IV before assigning another leaf."
+        }
+      }
+    },
+    {
+      "shelf": "Marc. gr. 269",
+      "url": "http://www.internetculturale.it/jmms/iccuviewer/iccu.jsp?id=oai:193.206.197.121:18:VE0049:CSTOR.240.9919&teca=marciana&viewType=onepage&mediaType=image&objectIndex=863",
+      "label": "426r",
+      "verification": "Marciana page index",
+      "heading": "Venezia, Biblioteca Nazionale Marciana, Gr. Z. 269 (=533)",
+      "source": "https://www.internetculturale.it/jmms/magparser?id=oai%3A193.206.197.121%3A18%3AVE0049%3ACSTOR.240.9919&teca=marciana&mode=all&fulltext=0",
+      "selector": "863",
+      "image": "https://www.internetculturale.it/jmms/cacheman/normal/marciana/Biblioteca_nazionale_Marciana_-_Venezia/oai.193.206.197.121.18.VE0049.CSTOR.240.9919/864.jpg"
+    },
+    {
+      "shelf": "Marc. gr. 269",
+      "url": "http://www.internetculturale.it/jmms/iccuviewer/iccu.jsp?id=oai:193.206.197.121:18:VE0049:CSTOR.240.9919&teca=marciana&viewType=onepage&mediaType=image&objectIndex=903",
+      "label": "446r",
+      "verification": "Marciana page index",
+      "heading": "Venezia, Biblioteca Nazionale Marciana, Gr. Z. 269 (=533)",
+      "source": "https://www.internetculturale.it/jmms/magparser?id=oai%3A193.206.197.121%3A18%3AVE0049%3ACSTOR.240.9919&teca=marciana&mode=all&fulltext=0",
+      "selector": "903",
+      "image": "https://www.internetculturale.it/jmms/cacheman/normal/marciana/Biblioteca_nazionale_Marciana_-_Venezia/oai.193.206.197.121.18.VE0049.CSTOR.240.9919/904.jpg"
+    },
+    {
+      "shelf": "Marc. gr. 269",
+      "url": "http://www.internetculturale.it/jmms/iccuviewer/iccu.jsp?id=oai:193.206.197.121:18:VE0049:CSTOR.240.9919&teca=marciana&viewType=onepage&mediaType=image&objectIndex=927",
+      "label": "458r",
+      "verification": "Marciana page index",
+      "heading": "Venezia, Biblioteca Nazionale Marciana, Gr. Z. 269 (=533)",
+      "source": "https://www.internetculturale.it/jmms/magparser?id=oai%3A193.206.197.121%3A18%3AVE0049%3ACSTOR.240.9919&teca=marciana&mode=all&fulltext=0",
+      "selector": "927",
+      "image": "https://www.internetculturale.it/jmms/cacheman/normal/marciana/Biblioteca_nazionale_Marciana_-_Venezia/oai.193.206.197.121.18.VE0049.CSTOR.240.9919/928.jpg"
+    },
+    {
+      "shelf": "Marc. gr. 269",
+      "url": "http://www.internetculturale.it/jmms/iccuviewer/iccu.jsp?id=oai:193.206.197.121:18:VE0049:CSTOR.240.9919&teca=marciana&viewType=onepage&mediaType=image&objectIndex=931",
+      "label": "460r",
+      "verification": "Marciana page index",
+      "heading": "Venezia, Biblioteca Nazionale Marciana, Gr. Z. 269 (=533)",
+      "source": "https://www.internetculturale.it/jmms/magparser?id=oai%3A193.206.197.121%3A18%3AVE0049%3ACSTOR.240.9919&teca=marciana&mode=all&fulltext=0",
+      "selector": "931",
+      "image": "https://www.internetculturale.it/jmms/cacheman/normal/marciana/Biblioteca_nazionale_Marciana_-_Venezia/oai.193.206.197.121.18.VE0049.CSTOR.240.9919/932.jpg"
+    },
+    {
+      "shelf": "Marc. gr. 269",
+      "url": "http://www.internetculturale.it/jmms/iccuviewer/iccu.jsp?id=oai:193.206.197.121:18:VE0049:CSTOR.240.9919&teca=marciana&viewType=onepage&mediaType=image&objectIndex=932",
+      "label": "460v",
+      "verification": "Marciana page index",
+      "heading": "Venezia, Biblioteca Nazionale Marciana, Gr. Z. 269 (=533)",
+      "source": "https://www.internetculturale.it/jmms/magparser?id=oai%3A193.206.197.121%3A18%3AVE0049%3ACSTOR.240.9919&teca=marciana&mode=all&fulltext=0",
+      "selector": "932",
+      "image": "https://www.internetculturale.it/jmms/cacheman/normal/marciana/Biblioteca_nazionale_Marciana_-_Venezia/oai.193.206.197.121.18.VE0049.CSTOR.240.9919/933.jpg"
+    },
+    {
+      "shelf": "Marc. gr. 269",
+      "url": "http://www.internetculturale.it/jmms/iccuviewer/iccu.jsp?id=oai:193.206.197.121:18:VE0049:CSTOR.240.9919&teca=marciana&viewType=onepage&mediaType=image&objectIndex=933",
+      "label": "461r",
+      "verification": "Marciana page index",
+      "heading": "Venezia, Biblioteca Nazionale Marciana, Gr. Z. 269 (=533)",
+      "source": "https://www.internetculturale.it/jmms/magparser?id=oai%3A193.206.197.121%3A18%3AVE0049%3ACSTOR.240.9919&teca=marciana&mode=all&fulltext=0",
+      "selector": "933",
+      "image": "https://www.internetculturale.it/jmms/cacheman/normal/marciana/Biblioteca_nazionale_Marciana_-_Venezia/oai.193.206.197.121.18.VE0049.CSTOR.240.9919/934.jpg"
+    },
+    {
+      "shelf": "P. 21141",
+      "url": "https://berlpap.smb.museum/00221/",
+      "label": "P. 21141",
+      "verification": "Berlin Papyrus Database",
+      "heading": "Galen, De placitis Hippocratis et Platonis",
+      "source": "https://berlpap.smb.museum/00221/",
+      "fragmentWork": "galenus-030",
+      "image": "https://berlpap.smb.museum/Preview/P_21141_R_001.jpg"
+    },
+    {
+      "shelf": "Lauresh. fragm. CL a+b",
+      "url": "https://bibliotheca-laureshamensis-digital.de/view/rsbzw_fragmCLab/0001/image",
+      "label": "129r",
+      "verification": "Zwickau viewer label",
+      "heading": "Ratsschulbibliothek Zwickau · Fragm. CL a+b",
+      "source": "https://bibliotheca-laureshamensis-digital.de/view/rsbzw_fragmCLab/0001/image",
+      "selector": "0001",
+      "image": "https://digi.ub.uni-heidelberg.de/diglitData/image/rsbzw_fragmCLab/1/129r.jpg"
+    },
+    {
+      "shelf": "Guelf. Weissenb. 64",
+      "url": "https://diglib.hab.de/mss/64-weiss/start.htm?image=00101",
+      "label": "43r",
+      "verification": "Wolfenbüttel page selector",
+      "heading": "Herzog August Bibliothek · mss/64-weiss",
+      "source": "https://diglib.hab.de/show_image.php?dir=mss/64-weiss&image=00101",
+      "selector": "00101",
+      "image": "https://diglib.hab.de/mss/64-weiss/00101.jpg"
+    }
+  ]
+}

@@ -124,3 +124,17 @@ for(const row of [{},{vision:{right:12}},{verified:true}]){
   assert.equal(has('check'),!row.vision&&!row.verified);
 }
 console.log('Vision and human review queues are disjoint and cover the manual queue');
+
+const opening={...witness,workCheck:{label:'293bisv',url:'https://example.org/candidate'}};
+Object.assign(review,{current:opening,session:null,opened:false,proposedLink:null});
+vm.runInNewContext(template.match(/function updateAction\(\)[^]*?\n}/)[0],review);
+vm.runInNewContext(template.slice(template.indexOf("$('extLink').onclick="),template.indexOf("$('otherLink').onclick=")),review);
+assert.ok(review.inQueue(opening,'opening') && review.inQueue(opening,'check'));
+assert.equal(review.inQueue(witness,'opening'),false);
+assert.equal(review.activeScan(),null);
+$('compareOpening').onclick();
+assert.equal(review.activeScan(),opening.workCheck.url);
+assert.equal(review.related(opening).length,1);
+$('extLink').onclick();
+assert.equal(review.activeScan(),opening.url);
+console.log('Opening checks keep the proposed and original links separate');
