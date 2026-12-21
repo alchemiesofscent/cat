@@ -36,8 +36,9 @@ dates, early prints, modern editions, translations. Public repo `alchemiesofscen
 - Links to other sites open in a new tab.
 - **Published tags are permanent.** Never move, overwrite, force-push, delete, recreate or reuse a
   published tag. Preserve its GitHub release and notes. This applies to every version, including v0.1.
-- The live site follows main. Keep testing builds unnumbered. The current review cycle builds on
-  the v0.3 audit. Already published snapshots through v0.7 remain intact. Rebuild, test and
+- The live site follows main. Keep testing builds unnumbered. The v0.3 series groups the
+  21 Dec snapshots v0.3 through v0.8 for display. Cite v0.8 for the complete set of changes.
+  Keep the individual tags and releases intact. Rebuild, test and
   push fixes on main without version bumps, numbered changelog entries, tags or releases.
   Deploying an update for testing does not authorize a release.
 - Only after Sean and the agent agree testing is complete and Sean explicitly approves a release,

@@ -752,30 +752,38 @@ def work_html(a, w):
 
 
 REPO = "https://github.com/alchemiesofscent/cat"
-_vm = re.search(r"^## (v[\d.]+)", (ROOT / "CHANGELOG.md").read_text(), re.M) if (ROOT / "CHANGELOG.md").exists() else None
+_vm = re.search(r"^## (v[\d.]+(?: series)?)", (ROOT / "CHANGELOG.md").read_text(), re.M) if (ROOT / "CHANGELOG.md").exists() else None
 VERSION = _vm[1] if _vm else ""
 
 
 def changelog_html():
-    """CHANGELOG.md -> the version history on the About page, each version linked to its GitHub release."""
+    """Only individual snapshots link to tags. A series groups several releases."""
     f = ROOT / "CHANGELOG.md"
     if not f.exists():
         return ""
     out, open_ul = ['<h2 id="versions">Version history</h2>',
-                    f'<p>Every version is published as a <a href="{REPO}/releases">release on GitHub</a>; '
-                    f'the full record of changes is the <a href="{REPO}/commits/main">commit history</a>. '
-                    f'Corrections to the source tables: <a href="{REPO}/blob/main/CORRECTIONS.md">CORRECTIONS.md</a>; '
-                    f'checks against Pinakes: <a href="{REPO}/blob/main/PINAKES-CHECK.md">PINAKES-CHECK.md</a>; '
-                    f'sigla to review: <a href="{REPO}/blob/main/SIGLA-CHECK.md">SIGLA-CHECK.md</a>.</p>'], False
+                    f'<p>For citations, use the exact tag from the <a href="{REPO}/releases">GitHub releases</a>. '
+                    f'See the <a href="{REPO}/commits/main">commit history</a>, '
+                    f'<a href="{REPO}/blob/main/CORRECTIONS.md">source corrections</a>, '
+                    f'<a href="{REPO}/blob/main/PINAKES-CHECK.md">Pinakes checks</a> and '
+                    f'<a href="{REPO}/blob/main/SIGLA-CHECK.md">sigla for review</a>.</p>'], False
     in_version = False
     for line in f.read_text().splitlines():
-        m = re.match(r"## (v[\d.]+) · (.*)", line)
+        if open_ul and not line.startswith("- "):
+            out.append("</ul>")
+            open_ul = False
+        m = re.fullmatch(r"(##|###) (v[\d.]+(?: series)?) · (.*)", line)
         if m:
-            if open_ul:
-                out.append("</ul>")
-                open_ul = False
-            out.append(f'<h3 class="ver"><a href="{REPO}/releases/tag/{m[1]}">{m[1]}</a> <span class="mmt">{esc(m[2])}</span></h3>')
+            level = "h3" if m[1] == "##" else "h4"
+            title = m[2]
+            if not title.endswith(" series"):
+                title = f'<a href="{REPO}/releases/tag/{title}">{title}</a>'
+            out.append(f'<{level} class="ver">{title} <span class="mmt">{esc(m[3])}</span></{level}>')
             in_version = True
+        elif line in ("<details>", "</details>"):
+            out.append(line)
+        elif line.startswith("<summary>") and line.endswith("</summary>"):
+            out.append(f"<summary>{esc(line[9:-10])}</summary>")
         elif line.startswith("- ") and in_version:
             if not open_ul:
                 out.append("<ul>")

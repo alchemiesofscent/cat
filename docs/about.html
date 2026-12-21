@@ -32,8 +32,18 @@
 <h2>Data</h2>
 <p>The full dataset is a single JSON file, <a href="catalogue.json">catalogue.json</a>. It is generated from the source tables by <code>scripts/extract.py</code>.</p>
 <h2 id="versions">Version history</h2>
-<p>Every version is published as a <a target="_blank" rel="noopener" href="https://github.com/alchemiesofscent/cat/releases">release on GitHub</a>; the full record of changes is the <a target="_blank" rel="noopener" href="https://github.com/alchemiesofscent/cat/commits/main">commit history</a>. Corrections to the source tables: <a target="_blank" rel="noopener" href="https://github.com/alchemiesofscent/cat/blob/main/CORRECTIONS.md">CORRECTIONS.md</a>; checks against Pinakes: <a target="_blank" rel="noopener" href="https://github.com/alchemiesofscent/cat/blob/main/PINAKES-CHECK.md">PINAKES-CHECK.md</a>; sigla to review: <a target="_blank" rel="noopener" href="https://github.com/alchemiesofscent/cat/blob/main/SIGLA-CHECK.md">SIGLA-CHECK.md</a>.</p>
-<h3 class="ver"><a target="_blank" rel="noopener" href="https://github.com/alchemiesofscent/cat/releases/tag/v0.8">v0.8</a> <span class="mmt">21 Dec 2026</span></h3>
+<p>For citations, use the exact tag from the <a target="_blank" rel="noopener" href="https://github.com/alchemiesofscent/cat/releases">GitHub releases</a>. See the <a target="_blank" rel="noopener" href="https://github.com/alchemiesofscent/cat/commits/main">commit history</a>, <a target="_blank" rel="noopener" href="https://github.com/alchemiesofscent/cat/blob/main/CORRECTIONS.md">source corrections</a>, <a target="_blank" rel="noopener" href="https://github.com/alchemiesofscent/cat/blob/main/PINAKES-CHECK.md">Pinakes checks</a> and <a target="_blank" rel="noopener" href="https://github.com/alchemiesofscent/cat/blob/main/SIGLA-CHECK.md">sigla for review</a>.</p>
+<h3 class="ver">v0.3 series <span class="mmt">21 Dec 2026</span></h3>
+<p>Page finder and manuscript review</p>
+<ul>
+<li>Find a work, book, chapter or section by printed page in Kühn or Littré. Open Kühn scans on HathiTrust and Vienna manuscripts in the current ÖNB viewer.</li>
+<li>Review manuscript links against Pinakes and library scans. Compare openings, inspect high-resolution corners and record either a single side or both facing pages.</li>
+<li>Of the 438 links flagged by the audit, four were verified automatically. A further 151 have provisional visual matches. Reviewers can check these separately and export their decisions.</li>
+</ul>
+<details>
+<summary>Published snapshots and citation details</summary>
+<p>For the full set of changes, cite v0.8. Each earlier tag identifies the files published at that stage.</p>
+<h4 class="ver"><a target="_blank" rel="noopener" href="https://github.com/alchemiesofscent/cat/releases/tag/v0.8">v0.8</a> <span class="mmt">21 Dec 2026</span></h4>
 <p>Facing pages and visual folio checks</p>
 <ul>
 <li>Confirm a folio whenever the requested side is visible. For example, a spread showing 2v–3r satisfies a request for 2v. To record both sides, choose Other folio and select the two-page spread option. Recording advances to the next witness.</li>
@@ -41,35 +51,35 @@
 <li>Use Needs a human check to focus on the remaining cases. The full queue still includes every provisional match. No visual suggestion changes a catalogue link or counts as a verified folio.</li>
 <li>Open the Scan menu for high-resolution views of the top and bottom right corners on supported BnF and Vatican scans.</li>
 </ul>
-<h3 class="ver"><a target="_blank" rel="noopener" href="https://github.com/alchemiesofscent/cat/releases/tag/v0.7">v0.7</a> <span class="mmt">21 Dec 2026</span></h3>
+<h4 class="ver"><a target="_blank" rel="noopener" href="https://github.com/alchemiesofscent/cat/releases/tag/v0.7">v0.7</a> <span class="mmt">21 Dec 2026</span></h4>
 <p>Record the folio on an off-target scan</p>
 <ul>
 <li>Other folio saves what is visible and suggests a scan to inspect. Single sides and facing openings use different counts. A suggestion never confirms or changes a catalogue link.</li>
 <li>The private review Site saves observations and decisions to a database. The public page remains local-only. Export JSON and import it on the private page to move existing decisions.</li>
 <li>Review observations under Menu → Witness details. Undoing a subsequent confirmation keeps the original observation.</li>
 </ul>
-<h3 class="ver"><a target="_blank" rel="noopener" href="https://github.com/alchemiesofscent/cat/releases/tag/v0.6">v0.6</a> <span class="mmt">21 Dec 2026</span></h3>
+<h4 class="ver"><a target="_blank" rel="noopener" href="https://github.com/alchemiesofscent/cat/releases/tag/v0.6">v0.6</a> <span class="mmt">21 Dec 2026</span></h4>
 <p>One-step folio review</p>
 <ul>
 <li>Find the requested folio and select its scan. Cat records a confirmation or proposed correction, applies it to untouched duplicate entries for the same scan and folio, and advances. Undo reverses the group.</li>
 <li>The mobile view puts the scan and answer together. Pinakes and editorial notes are in Details. Filters and exports are in Menu.</li>
 <li>The Bamberg library index confirms scan links to 72r, 23r and 93v. Together with the earlier Pinakes and IIIF match, four of the original 438 are now resolved automatically. The catalogue URLs remain unchanged.</li>
 </ul>
-<h3 class="ver"><a target="_blank" rel="noopener" href="https://github.com/alchemiesofscent/cat/releases/tag/v0.5">v0.5</a> <span class="mmt">21 Dec 2026</span></h3>
+<h4 class="ver"><a target="_blank" rel="noopener" href="https://github.com/alchemiesofscent/cat/releases/tag/v0.5">v0.5</a> <span class="mmt">21 Dec 2026</span></h4>
 <p>AoS Reader for folio review</p>
 <ul>
 <li>Browse IIIF manifests by scan or folio, zoom into images and compare candidates against the linked scan. Share a comparison with a permalink.</li>
 <li>Propose a replacement link from the preview pane and record the decision separately. Browser storage and JSON exports remain compatible with v0.4.</li>
 <li>The editorial page stays outside the catalogue navigation. This release leaves the catalogue links and verification counts unchanged.</li>
 </ul>
-<h3 class="ver"><a target="_blank" rel="noopener" href="https://github.com/alchemiesofscent/cat/releases/tag/v0.4">v0.4</a> <span class="mmt">21 Dec 2026</span></h3>
+<h4 class="ver"><a target="_blank" rel="noopener" href="https://github.com/alchemiesofscent/cat/releases/tag/v0.4">v0.4</a> <span class="mmt">21 Dec 2026</span></h4>
 <p>Editorial folio review</p>
 <ul>
 <li>Open the standalone folio review page linked in the release notes. Compare the catalogue with Pinakes, inspect neighbouring scans where available, and export review decisions as JSON or TSV.</li>
 <li>Of 438 unresolved witnesses, 395 matched a Pinakes work and shelfmark and 308 agreed on the start. One linked scan also had a unique, matching folio label and digital object. The remaining 437 stay in the manual queue.</li>
 <li>Five scan labels need particular attention. The tool links to possible alternatives. No manuscript links have been silently changed.</li>
 </ul>
-<h3 class="ver"><a target="_blank" rel="noopener" href="https://github.com/alchemiesofscent/cat/releases/tag/v0.3">v0.3</a> <span class="mmt">21 Dec 2026</span></h3>
+<h4 class="ver"><a target="_blank" rel="noopener" href="https://github.com/alchemiesofscent/cat/releases/tag/v0.3">v0.3</a> <span class="mmt">21 Dec 2026</span></h4>
 <p>Page finder and manuscript links</p>
 <ul>
 <li>Look up a volume and printed page in Kühn or Littré. Results include all matching catalogue works and the books, chapters, aphorisms and sections available in the source texts. Share a result by copying its permanent link.</li>
@@ -77,6 +87,7 @@
 <li>Open Kühn scans by HathiTrust image sequence and Vienna manuscripts in the current ÖNB viewer.</li>
 <li>Download the manuscript audit from the Manuscripts page. Of 1,073 witnesses reviewed, 95 links changed and 23 without usable direct links were set aside. The audit identifies 438 remaining links whose exact folio still needs checking.</li>
 </ul>
+</details>
 <h3 class="ver"><a target="_blank" rel="noopener" href="https://github.com/alchemiesofscent/cat/releases/tag/v0.2">v0.2</a> <span class="mmt">20 Dec 2026</span></h3>
 <p>Galen’s works in Kühn’s Opera omnia</p>
 <ul>
@@ -99,5 +110,5 @@
 <li>A filter box on every page and search across the catalogue. Greek in GFS Porson (never italic), Latin and English in Libre Baskerville.</li>
 </ul></main>
 <script src="site.js" data-root=""></script>
-<footer>Compiled and built by Sean Coughlin, from the work catalogues he prepared for the CMG (2019–2020), with manuscript data from Pinakes (IRHT, retrieved 2026-11-24) and MediManus (CHS, retrieved 2026-11-24) Galen texts from Galenus Verbatim and Arabic texts from the Digital Corpus for Graeco-Arabic Studies. <a href="about.html#versions">v0.8</a>, built 2026-12-21.</footer>
+<footer>Compiled and built by Sean Coughlin, from the work catalogues he prepared for the CMG (2019–2020), with manuscript data from Pinakes (IRHT, retrieved 2026-11-24) and MediManus (CHS, retrieved 2026-11-24) Galen texts from Galenus Verbatim and Arabic texts from the Digital Corpus for Graeco-Arabic Studies. <a href="about.html#versions">v0.3 series</a>, built 2026-12-21.</footer>
 </body></html>

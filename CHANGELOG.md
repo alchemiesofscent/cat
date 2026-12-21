@@ -1,46 +1,58 @@
 # Changelog
 
-Each version is published as a release on GitHub. Corrections to the source tables are listed in
-[CORRECTIONS.md](CORRECTIONS.md); shelfmarks and links checked against Pinakes in [PINAKES-CHECK.md](PINAKES-CHECK.md);
-the sigla review list is [SIGLA-CHECK.md](SIGLA-CHECK.md). The manuscript data from MediManus are refreshed every week.
+The [GitHub releases](https://github.com/alchemiesofscent/cat/releases) preserve each published snapshot.
+See [source corrections](CORRECTIONS.md), [Pinakes checks](PINAKES-CHECK.md) and [sigla for review](SIGLA-CHECK.md). The manuscript data from MediManus are refreshed every week.
 
-## v0.8 · 21 Dec 2026
+## v0.3 series · 21 Dec 2026
+Page finder and manuscript review
+- Find a work, book, chapter or section by printed page in Kühn or Littré. Open Kühn scans on HathiTrust and Vienna manuscripts in the current ÖNB viewer.
+- Review manuscript links against Pinakes and library scans. Compare openings, inspect high-resolution corners and record either a single side or both facing pages.
+- Of the 438 links flagged by the audit, four were verified automatically. A further 151 have provisional visual matches. Reviewers can check these separately and export their decisions.
+
+<details>
+<summary>Published snapshots and citation details</summary>
+
+For the full set of changes, cite v0.8. Each earlier tag identifies the files published at that stage.
+
+### v0.8 · 21 Dec 2026
 Facing pages and visual folio checks
 - Confirm a folio whenever the requested side is visible. For example, a spread showing 2v–3r satisfies a request for 2v. To record both sides, choose Other folio and select the two-page spread option. Recording advances to the next witness.
 - The Vision matches queue contains 151 provisional matches supported by consecutive scans and Pinakes. In 102 cases the requested recto is visible. In 49 cases the preceding scan shows the recto and the requested verso likely faces the next recto.
 - Use Needs a human check to focus on the remaining cases. The full queue still includes every provisional match. No visual suggestion changes a catalogue link or counts as a verified folio.
 - Open the Scan menu for high-resolution views of the top and bottom right corners on supported BnF and Vatican scans.
 
-## v0.7 · 21 Dec 2026
+### v0.7 · 21 Dec 2026
 Record the folio on an off-target scan
 - Other folio saves what is visible and suggests a scan to inspect. Single sides and facing openings use different counts. A suggestion never confirms or changes a catalogue link.
 - The private review Site saves observations and decisions to a database. The public page remains local-only. Export JSON and import it on the private page to move existing decisions.
 - Review observations under Menu → Witness details. Undoing a subsequent confirmation keeps the original observation.
 
-## v0.6 · 21 Dec 2026
+### v0.6 · 21 Dec 2026
 One-step folio review
 - Find the requested folio and select its scan. Cat records a confirmation or proposed correction, applies it to untouched duplicate entries for the same scan and folio, and advances. Undo reverses the group.
 - The mobile view puts the scan and answer together. Pinakes and editorial notes are in Details. Filters and exports are in Menu.
 - The Bamberg library index confirms scan links to 72r, 23r and 93v. Together with the earlier Pinakes and IIIF match, four of the original 438 are now resolved automatically. The catalogue URLs remain unchanged.
 
-## v0.5 · 21 Dec 2026
+### v0.5 · 21 Dec 2026
 AoS Reader for folio review
 - Browse IIIF manifests by scan or folio, zoom into images and compare candidates against the linked scan. Share a comparison with a permalink.
 - Propose a replacement link from the preview pane and record the decision separately. Browser storage and JSON exports remain compatible with v0.4.
 - The editorial page stays outside the catalogue navigation. This release leaves the catalogue links and verification counts unchanged.
 
-## v0.4 · 21 Dec 2026
+### v0.4 · 21 Dec 2026
 Editorial folio review
 - Open the standalone folio review page linked in the release notes. Compare the catalogue with Pinakes, inspect neighbouring scans where available, and export review decisions as JSON or TSV.
 - Of 438 unresolved witnesses, 395 matched a Pinakes work and shelfmark and 308 agreed on the start. One linked scan also had a unique, matching folio label and digital object. The remaining 437 stay in the manual queue.
 - Five scan labels need particular attention. The tool links to possible alternatives. No manuscript links have been silently changed.
 
-## v0.3 · 21 Dec 2026
+### v0.3 · 21 Dec 2026
 Page finder and manuscript links
 - Look up a volume and printed page in Kühn or Littré. Results include all matching catalogue works and the books, chapters, aphorisms and sections available in the source texts. Share a result by copying its permanent link.
 - The index covers 89 Galen works and 68 Hippocratic works. Seven have work ranges only. Odd Littré pages use the facing Greek page as a guide.
 - Open Kühn scans by HathiTrust image sequence and Vienna manuscripts in the current ÖNB viewer.
 - Download the manuscript audit from the Manuscripts page. Of 1,073 witnesses reviewed, 95 links changed and 23 without usable direct links were set aside. The audit identifies 438 remaining links whose exact folio still needs checking.
+
+</details>
 
 ## v0.2 · 20 Dec 2026
 Galen’s works in Kühn’s Opera omnia
