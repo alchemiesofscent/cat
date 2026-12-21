@@ -53,6 +53,28 @@ Pending or Retry sync means keep this copy and reconnect. If two devices change
 one record, resolve it in Menu. Import the old JSON once to move existing work
 from GitHub Pages. New observations are included in JSON and TSV exports.
 
+## Vision triage
+
+Use [Needs a human check](https://alchemiesofscent.github.io/cat/folio-review.html?queue=check)
+to set aside strong visual matches. Use [Vision matches](https://alchemiesofscent.github.io/cat/folio-review.html?queue=vision)
+to spot-check them. Both are available under **Menu → Search and filter**.
+The full manual queue includes both sets. Open **Witness details** for links to both images.
+No vision result creates a review, changes a catalogue link or counts as verified.
+
+The first pass used vision on crops of the top and bottom right of the library scans.
+The numbers were transcribed before comparison with the requested folios. The follow-up
+used a separate reading of a neighboring scan. The two-page layout was checked visually.
+The retained readings in vision-spreads.csv are a fixed sample of clear pairs. The site
+does not send scans to a model or read new images at runtime.
+
+The build checks both exact image URLs against the saved IIIF sequence. It requires two
+consecutive right-hand folio numbers in the correct order, the same work, start and digital
+object in Pinakes, and no conflicting folio label. For a verso the preceding spread must
+show its recto. This supports a likely left-hand page, which is weaker evidence than
+reading a numbered recto directly. Unreadable numbers, inaccessible images, conflicting
+numbering and all other cases stay in the human queue. This tests where a link lands.
+The identification of the text itself remains a separate question.
+
 ## Evidence and rebuilding
 
 Run `python3 scripts/ms_review.py` from the repository root to produce

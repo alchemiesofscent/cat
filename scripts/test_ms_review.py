@@ -3,10 +3,29 @@ import csv
 import json
 import unittest
 from collections import Counter
-from ms_review import AUDIT, INDEX, compare, reconcile
+from ms_review import AUDIT, INDEX, compare, reconcile, vision_match
 
 
 class ReviewTest(unittest.TestCase):
+    def test_vision_requires_two_matching_spreads(self):
+        record = dict(images=['before','linked','after'], status='Same start',
+                      verified=False, conflict=False, linked=True, target='12')
+        row = dict(right_recto='12', neighbor_recto='11', neighbor_image='before')
+        def check(**changes):
+            return vision_match({**record, **changes}, {'linked':row})
+        self.assertEqual(check(), dict(right=12, neighbor=11, step=-1))
+        self.assertEqual(check(target='11v'), check())
+        for change in (dict(verified=True), dict(linked=False), dict(conflict=True),
+                       dict(status='Different start'), dict(target='12v'), dict(target='11r'),
+                       dict(target='12bis'), dict(images=['other','linked','after']),
+                       dict(images=['before','other','after'])):
+            self.assertIsNone(check(**change))
+        row.update(neighbor_recto='10')
+        self.assertIsNone(check())
+        row.update(neighbor_recto='13', neighbor_image='after')
+        self.assertEqual(check()['step'], 1)
+        self.assertIsNone(check(target='11v'))
+
     def test_compare(self):
         self.assertEqual(compare('1r',['001--6']), 'Same start')
         self.assertEqual(compare('1v',['001-6']), 'Within range')
@@ -29,6 +48,9 @@ class ReviewTest(unittest.TestCase):
                          {'0149':'72r', '0051':'23r', '0188':'93v'})
         self.assertEqual(sum(r['conflict'] for r in records), 5)
         self.assertEqual(sum('images' in r for r in records), 351)
+        self.assertEqual(sum('vision' in r for r in records), 67)
+        self.assertEqual(sum('vision' in r and r['target'].endswith('v') for r in records), 20)
+        self.assertFalse(any(r['verified'] and 'vision' in r for r in records))
         for r in records:
             if r.get('images'):
                 self.assertEqual(len(r['images']),3)

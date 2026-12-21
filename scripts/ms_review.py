@@ -98,7 +98,33 @@ def scan(row):
                         for j in (idx-1, idx, idx+1)])
 
 
+def vision_match(record, readings):
+    """Triage only. Both observations are visible right-hand rectos on spreads."""
+    images = record.get('images')
+    if (not images or len(images) != 3 or record['verified'] or record['conflict']
+            or not record['linked'] or record['status'] != 'Same start'
+            or not re.fullmatch(r'[1-9]\d*[rv]?', record['target'])):
+        return None
+    pair = readings.get(images[1])
+    if not pair or not pair['neighbor_image'] or pair['neighbor_image'] == images[1]:
+        return None
+    right, other = int(pair['right_recto']), int(pair['neighbor_recto'])
+    delta = other - right
+    if min(right, other) < 1 or abs(delta) != 1 or images[1 + delta] != pair['neighbor_image']:
+        return None
+    number, side = start(record['target'])
+    if side == 'v':
+        # Require the preceding opening to show this leaf's recto.
+        if delta != -1 or number != other:
+            return None
+    elif number != right:
+        return None
+    return dict(right=right, neighbor=other, step=delta)
+
+
 def reconcile(rows, scans):
+    with (HERE/'vision-spreads.csv').open() as f:
+        readings = {x['image']: x for x in csv.DictReader(f)}
     b.only_folio_linked()
     works = {w['id']: w for a in b.DATA['authors'] for w in a['works']}
     shelf_index = defaultdict(set)
@@ -149,10 +175,14 @@ def reconcile(rows, scans):
         uid = hashlib.sha256(json.dumps([wid,shelf,target,url]).encode()).hexdigest()[:16]
         assert uid not in seen
         seen.add(uid)
-        yield dict(id=uid, work=wid, title=work['title_lat'], city=witness['city'], shelf=shelf,
+        record = dict(id=uid, work=wid, title=work['title_lat'], city=witness['city'], shelf=shelf,
                    target=target, folios=witness['folios'], url=url, metadata=r['metadata'],
                    cotes=ids, other=other, conflict=conflict, ranges=ranges, status=status, linked=linked, verified=verified, verification=verification,
                    sigla=sigla, **item)
+        match = vision_match(record, readings)
+        if match:
+            record['vision'] = match
+        yield record
 
 
 def main():

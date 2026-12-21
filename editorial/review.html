@@ -125,7 +125,7 @@ summary{cursor:pointer;font-weight:600}
 <div class="row"><button id="prev">Previous witness</button><button id="next">Next witness</button></div>
 <details><summary>Search and filter</summary>
 <input id="search" type="search" placeholder="Shelfmark, work, author or cote" aria-label="Search">
-<select id="filter" aria-label="Review status"><option value="open">Manual queue</option><option value="todo">Unreviewed</option><option value="done">Reviewed</option><option value="correct">Corrected</option><option value="flag">Uncertain</option><option value="wrong">Wrong manuscript</option><option value="auto">Auto-verified</option><option value="all">All entries</option></select>
+<select id="filter" aria-label="Review status"><option value="open">Full manual queue</option><option value="check">Needs a human check</option><option value="vision">Vision matches</option><option value="todo">Unreviewed</option><option value="done">Reviewed</option><option value="correct">Corrected</option><option value="flag">Uncertain</option><option value="wrong">Wrong manuscript</option><option value="auto">Auto-verified</option><option value="all">All entries</option></select>
 <select id="pk" aria-label="Pinakes comparison"><option value="">All Pinakes results</option></select>
 <select id="mode" aria-label="Evidence"><option value="">All evidence</option><option value="conflict">Check scan label</option><option value="image">With images</option><option value="external">Viewer only</option><option value="siglum">With sigla</option></select>
 <p id="count"></p>
@@ -233,8 +233,15 @@ function folio(r){
   if(/^\d+$/.test(r.target))return r.target+'r';
   return r.target.replace(/rv$/,'r');
 }
+function inQueue(r,filter){
+  if(r.verified)return false;
+  if(filter==='check')return !r.vision;
+  if(filter==='vision')return !!r.vision;
+  return filter==='open';
+}
 function progress(){
-  const pending=records.filter(r=>!r.verified&&!decisions.get(r.id)?.status);
+  const queue=['check','vision'].includes($('filter').value)?$('filter').value:'open';
+  const pending=records.filter(r=>inQueue(r,queue)&&!decisions.get(r.id)?.status);
   $('prog').textContent=pending.length+' left';
   $('undo').disabled=!previous;
   const d=decisions.get(current?.id);
@@ -326,7 +333,10 @@ $('undo').onclick=()=>{
   if(!previous)return;
   const {id,entries}=previous;previous=null;skipped.delete(id);
   for(const [k,v] of entries)v?decisions.set(k,v):decisions.delete(k);
-  save();resetFilters();if(byId.get(id).verified)$('filter').value='auto';
+  const filter=$('filter').value;
+  save();resetFilters();
+  if(byId.get(id).verified)$('filter').value='auto';
+  else if(inQueue(byId.get(id),filter))$('filter').value=filter;
   refresh(id);flash('Undone');
 };
 $('restart').onclick=()=>{skipped.clear();refresh(list.find(r=>!decisions.get(r.id)?.status)?.id)};
@@ -393,6 +403,14 @@ function show(index){
   }
   for(const id of r.other)link(panel,'https://pinakes.irht.cnrs.fr/notices/cote/'+id+'/','Shelfmark only · cote '+id);
   if(r.linked)add(panel,'small','Same digital object');
+  if(r.vision){
+    const {right,neighbor,step}=r.vision;
+    add(panel,'p','Vision match · '+(folio(r).endsWith('v')?
+      'The previous opening shows the recto. The requested verso is likely on the left.':
+      'The requested recto appears on the right.')+' This is a suggestion.');
+    link(panel,r.images[1],'Scan '+r.position+' · '+right+'r');
+    link(panel,r.images[1+step],'Scan '+(r.position+step)+' · '+neighbor+'r');
+  }
   if(r.status==='No witness')add(panel,'small','No matching work and shelfmark in the snapshot.');
   const d=decisions.get(r.id);
   $('note').value=d?.note||'';$('url').value=d?.url||'';
@@ -401,7 +419,7 @@ function refresh(keep){
   const q=$('search').value.toLowerCase().trim(), mode=$('mode').value, filter=$('filter').value;
   list=records.filter(r=>{
     const v=decisions.get(r.id)?.status;
-    return (filter==='all'||(filter==='open'&&!r.verified)||(filter==='auto'&&r.verified)||
+    return (filter==='all'||inQueue(r,filter)||(filter==='auto'&&r.verified)||
       (filter==='todo'&&!v&&!r.verified)||(filter==='done'&&v)||filter===v)
       &&(!$('pk').value||$('pk').value===r.status)
       &&(!mode||(mode==='conflict'&&r.conflict)||(mode==='external'&&!r.images)||(mode==='image'&&r.images)||(mode==='siglum'&&r.sigla.length))
@@ -410,7 +428,7 @@ function refresh(keep){
   list.sort((a,b)=>Number(!!b.images)-Number(!!a.images));
   $('jump').replaceChildren(...list.map(r=>new Option(r.shelf+' · '+r.target+' · '+r.work,r.id)));
   const i=list.findIndex(r=>r.id===keep);
-  if(i<0&&filter==='open'&&list.length&&list.every(r=>decisions.get(r.id)?.status)){finish();return}
+  if(i<0&&['open','vision','check'].includes(filter)&&list.length&&list.every(r=>decisions.get(r.id)?.status)){progress();finish();return}
   show(i>=0?i:Math.max(0,list.findIndex(r=>!decisions.get(r.id)?.status)));
 }
 function move(step){
@@ -460,7 +478,9 @@ let last;
 try{last=localStorage.getItem(key+'.last')}catch{}
 const params=new URLSearchParams(location.hash.slice(1));
 const shared=byId.get(params.get('witness'));
+const queue=new URLSearchParams(location.search).get('queue');
 if(shared?.verified)$('filter').value='auto';
+else if(['vision','check'].includes(queue)&&(!shared||inQueue(shared,queue)))$('filter').value=queue;
 refresh(shared?.id||(!decisions.get(last)?.status?last:null));
 startSync();
 </script></html>

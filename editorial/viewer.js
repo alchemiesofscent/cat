@@ -113,6 +113,8 @@ function drawScan(index,compare=false){
   const caption=(linked?'Original':'Scan '+(index+1))+label;
   $('answer').textContent=(compare?'Second scan is ':folio(r)?'This is ':'This is the fragment')+folio(r);
   if(!r.verified)$('hint').textContent=compare?'Check the second scan. The original stays in the first pane.':
+    linked&&r.vision&&$('filter').value==='vision'?
+      (folio(r).endsWith('v')?'Likely on the left. ':'Likely on the right. ')+'See both scans in Witness details.':
     linked?'Turn pages with the arrows. Tap below when you find it.':
       pg.dest?'Choosing this scan saves its link as a correction.':
       'No page link available yet. Try the library in Details.';

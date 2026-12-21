@@ -68,7 +68,7 @@ const review={$,records:queue,list:queue,byId:new Map(queue.map(r=>[r.id,r])),de
   finish(){review.current=null},
   session:{ready:true,index:3,home:3,pages:[null,null,null,{width:1200,height:800,src:'https://example.org/i',dest:first.url}]}};
 vm.runInNewContext(fs.readFileSync('editorial/observations.js','utf8'),review);
-for(const name of ['folio','activeScan','related','accept','advance']){
+for(const name of ['folio','activeScan','related','accept','advance','inQueue']){
   vm.runInNewContext(template.match(new RegExp('function '+name+'\\([^]*?\\n}'))[0],review);
 }
 vm.runInNewContext(template.slice(template.indexOf("$('undo').onclick="),template.indexOf("$('restart').onclick=")),review);
@@ -104,3 +104,12 @@ record('1v'); // a plausible facing side cannot verify an unread side
 assert.equal(review.decisions.get('b').status,'');
 assert.equal(review.current,null);
 console.log('Spread, advance, exact matches and undo passed');
+
+for(const row of [{},{vision:{right:12}},{verified:true}]){
+  const has=filter=>review.inQueue(row,filter);
+  assert.equal(has('check')||has('vision'),has('open'));
+  assert.ok(!(has('check')&&has('vision')));
+  assert.equal(has('vision'),!!row.vision);
+  assert.equal(has('check'),!row.vision&&!row.verified);
+}
+console.log('Vision and human review queues are disjoint and cover the manual queue');
