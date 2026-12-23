@@ -304,7 +304,8 @@ function showTask(r){
     $('question').textContent=r.numberedPage?'Page '+r.target+' confirmed':
       f?'Folio '+f+' confirmed':'Fragment link confirmed';
     $('hint').textContent=r.verification;
-    if(r.libraryIndex)$('extHelp').textContent=r.verification==='Heidelberg contents index'?
+    if(r.sectionLink)$('extHelp').textContent='Heidelberg may ask for a browser check. Witness details also links to the scan.';
+    else if(r.libraryIndex)$('extHelp').textContent=r.verification==='Heidelberg contents index'?
       'The contents index links to this page. Access to the image may require a browser check.':f?
       'The library labels the linked scan '+r.label+'. This checks the page only.':
       'The library record and image match '+r.label+'. This checks the fragment link only.';
@@ -436,7 +437,11 @@ function show(index){
     add(panel,'p',r.replacement.note);
     link(panel,r.replacement.url,'Corrected · '+r.replacement.work+' · '+r.replacement.start);
   }
-  if(r.libraryIndex){add(panel,'p',r.heading);link(panel,r.libraryIndex,'Library index')}
+  if(r.libraryIndex){
+    if(!r.replacement)add(panel,'p',r.heading);
+    link(panel,r.libraryIndex,'Library index');
+    if(r.sectionLink)link(panel,r.sectionLink,'Indexed section');
+  }
   if(r.libraryImage)link(panel,r.libraryImage,'Linked image');
   if(r.workCheck)add(panel,'p',r.workCheck.note);
   add(panel,'p','Catalogue '+(r.folios||'—')+' · Pinakes '+(r.ranges.filter(Boolean).join(' / ')||'—'));

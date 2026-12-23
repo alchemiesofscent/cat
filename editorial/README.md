@@ -100,6 +100,27 @@ Heidelberg's contents index links Galen directly to 0027. The Aetius link was
 changed to the index destination 0207. These index checks do not guarantee
 image access through the library's browser challenge.
 
+### Heidelberg and the Bibliotheca Palatina
+
+[Heidelberg readings](heidelberg.csv) records the source section, its link and the
+inspected image for 21 entries. The image and label describe the destination
+after any correction. The first five columns identify the original task.
+For 14 original links the Heidelberg index selects the same scan as the
+labelled Vatican text leaf. Two more have Heidelberg IIIF labels in Pal. gr. 398.
+These checks establish the folio, even where a viewer requires a browser check.
+The Agnellus attribution remains open. Both libraries describe the scholia
+in Pal. lat. 1090 under Gessius.
+
+Five entries lead to a Vatican viewer with an explicit page ID. For 26v
+in Pal. gr. 128 and 48r in Pal. gr. 400 the Heidelberg section starts earlier.
+In Pal. gr. 54 the old link selected the index on 103r. In Pal. gr. 157
+the heading on 2r identifies the already catalogued Prognosticum commentary.
+In Pal. gr. 296 compare [Duffy on S](https://alchemiesofscent.github.io/cmg-viewer/viewer/cmg_11_01_04/?pn=17),
+[the fragment list](https://alchemiesofscent.github.io/cmg-viewer/viewer/cmg_11_01_04/?pn=20)
+and [fragment 23](https://alchemiesofscent.github.io/cmg-viewer/viewer/cmg_11_01_04/?pn=74)
+with [143v](https://digi.vatlib.it/view/MSS_Pal.gr.296/0306). The range
+143v–144r covers this quotation alone. Later insertions remain to be mapped.
+
 **Checked links** distinguishes confirmed destinations from editorial replacements.
 For replacements it opens the corrected destination and keeps the original in
 **Witness details**. The audit ID, Pinakes comparison, and verified column refer

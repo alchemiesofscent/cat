@@ -1,5 +1,6 @@
 """Apply inspected work openings after extraction, preserving the original audit keys."""
 import json
+import re
 from pathlib import Path
 from urllib.parse import urlsplit
 
@@ -11,6 +12,15 @@ def key(row):
 def corrections():
     path = Path(__file__).resolve().parents[1] / 'data/corrections.json'
     return json.loads(path.read_text())['openings']
+
+
+def vatican_copy(url, dest):
+    """Allow a Heidelberg Palatini link to move only to the same Vatican manuscript."""
+    m = re.fullmatch(r'https://digi\.ub\.uni-heidelberg\.de/diglit/bav_pal_(gr|lat)_(\d+)/\d{4}(?:/image)?', url)
+    if not m:
+        return False
+    prefix = f'https://digi.vatlib.it/view/MSS_Pal.{m[1]}.{m[2]}/'
+    return dest.startswith(prefix) and bool(re.fullmatch(r'\d{4}', dest[len(prefix):]))
 
 
 def apply(catalogue, edits):
@@ -32,8 +42,15 @@ def apply(catalogue, edits):
             continue
         for dest in [edit['replace']] + ([edit['add']] if 'add' in edit else []):
             if (not dest['start'] or not dest['folios'].startswith(dest['start'])
-                    or urlsplit(dest['url']).netloc != urlsplit(url).netloc):
+                    or (urlsplit(dest['url']).netloc != urlsplit(url).netloc
+                        and not vatican_copy(url, dest['url']))):
                 raise ValueError('Invalid opening for ' + wid)
+            if edit.get('duplicate'):
+                # Keep the existing witness and its metadata. Its rendered link is checked in ms_review.
+                if 'add' in edit or sum(m['shelfmark'] == shelf and m['start'] == dest['start']
+                        and m['folios'] == dest['folios'] for m in works[dest['work']]['mss']) != 1:
+                    raise ValueError('Missing or ambiguous duplicate for ' + wid)
+                continue
             fields = {k:dest[k] for k in ('start', 'folios', 'url')}
             pending.append((dest['work'], dict(old, **fields, corrected=edit['reason'])))
     for wid, new in pending:

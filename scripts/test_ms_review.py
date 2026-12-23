@@ -1,8 +1,9 @@
 """Offline regression tests for the editorial review packet."""
+import csv
 import json
 import unittest
 from collections import Counter
-from ms_review import review_rows, apply_reading, INDEX, compare, library_match, reconcile, vision_match
+from ms_review import HERE, apply_heidelberg, review_rows, apply_reading, INDEX, compare, library_match, reconcile, vision_match
 
 
 class ReviewTest(unittest.TestCase):
@@ -61,6 +62,20 @@ class ReviewTest(unittest.TestCase):
         self.assertFalse(record['verified'])
         self.assertEqual(record['vision']['kind'],'opening')
 
+    def test_heidelberg_requires_exact_leaf(self):
+        with (HERE/'heidelberg.csv').open() as f:
+            entry = next(r for r in csv.DictReader(f) if r['work'] == 'galenus-069' and r['target']=='3rv')
+        record = dict(entry, verified=False, conflict=False)
+        for changes in (dict(target='3v'), dict(label='3v'), dict(source='https://example.org'),
+                        dict(section_link=entry['section_link'][:-1]+'2'),
+                        dict(canvas=entry['canvas'][:-1]+'2'),
+                        dict(image=entry['image'].replace('_fa_', '_cy_'))):
+            with self.assertRaises(ValueError):
+                apply_heidelberg(record, dict(entry, **changes))
+        apply_heidelberg(record, entry)
+        self.assertTrue(record['verified'])
+        self.assertEqual(record['label'], '3r')
+
     def test_snapshot(self):
         rows = review_rows()
         self.assertEqual(sum(r['folio']=='unchecked folio' for r in rows),438)
@@ -72,14 +87,21 @@ class ReviewTest(unittest.TestCase):
         self.assertEqual({r['url'].split('#')[1]:r['label'] for r in records
                           if r['verification']=='Bamberg structural index'},
                          {'0149':'72r', '0051':'23r', '0188':'93v'})
-        self.assertEqual(sum(r['verified'] for r in records), 59)
+        self.assertEqual(sum(r['verified'] for r in records), 75)
         self.assertEqual(Counter(r['verification'] for r in records if r['verified'] and r.get('libraryImage')),
-                         {'Marciana page index':38, 'Wolfenbüttel page selector':3,
+                         {'Heidelberg IIIF':2, 'Heidelberg index and Vatican IIIF':14,
+                          'Marciana page index':38, 'Wolfenbüttel page selector':3,
                           'Berlin Papyrus Database':3, 'Munich fragment record':1, 'Zwickau viewer label':1})
+        hd = [r for r in records if r.get('sectionLink')]
+        self.assertEqual(len(hd), 21)
+        self.assertEqual({r['work']:r['replacement']['url'].split('/')[-1] for r in hd if 'replacement' in r},
+                         {'johannes-alexandrinus-002':'0306', 'galenus-077':'0009', 'galenus-070':'0214',
+                          'galenus-079':'0058', 'galenus-053':'0105'})
+        self.assertEqual({r['label'] for r in hd if r['work'].startswith('hippocrates')}, {'262r','279r'})
         checks = [r for r in records if r.get('workCheck')]
         self.assertEqual(len(checks), 8)
         self.assertTrue(all('url' not in r['workCheck'] for r in checks))
-        self.assertEqual(sum('replacement' in r for r in records),41)
+        self.assertEqual(sum('replacement' in r for r in records),46)
         self.assertTrue(all(not r['verified'] and 'vision' not in r for r in records if 'replacement' in r))
         self.assertEqual(sum(r['verification']=='Vatican structural index' for r in records), 8)
         self.assertEqual(sum(r['verification']=='Heidelberg contents index' for r in records), 1)

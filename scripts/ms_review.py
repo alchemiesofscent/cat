@@ -190,7 +190,56 @@ def apply_reading(record, reading):
         raise ValueError('Unknown reading type ' + kind)
 
 
+def apply_heidelberg(record, evidence):
+    """Bind the inspected IIIF leaf to a Heidelberg selector or a named replacement."""
+    if (any(record[k] != evidence[k] for k in ('id', 'work', 'shelf', 'target', 'url'))
+            or record['verified'] or record['conflict'] or record.get('vision')
+            or record.get('workCheck') or not evidence['note']):
+        raise ValueError('Conflicting Heidelberg reading for ' + record['id'])
+    root = 'https://digi.ub.uni-heidelberg.de'
+    shelf = record['shelf'].removeprefix('Vat. ').lower().replace(' ', '')
+    slug, selector = record['url'].removeprefix(root + '/diglit/').removesuffix('/image').split('/')
+    book = root + '/diglit/' + slug
+    dest = record.get('replacement')
+    label = evidence['label']
+    if (not re.fullmatch(r'[1-9]\d*[rv]', label)
+            or start(label) != start(dest['start'] if dest else record['target'])
+            or not re.fullmatch(r'\d{4}', selector)
+            or evidence['source'] != book and not evidence['source'].startswith(
+                root + '/de/bpd/beschreibungen/' + slug + '.html#PPN_Inhalt_')):
+        raise ValueError('Mismatched Heidelberg source or leaf for ' + record['id'])
+    if slug == 'cpgraec398' and shelf == 'pal.gr.398':
+        canvas = root + '/diglit/iiif/' + slug + '/canvas/' + selector
+        image = root + '/iiif/2/' + slug + '%3A' + label + '.jpg'
+        method = 'Heidelberg IIIF'
+    else:
+        if slug != 'bav_' + shelf.replace('.', '_'):
+            raise ValueError('Wrong Palatini manuscript')
+        name = shelf.capitalize()
+        if dest:
+            if not openings.vatican_copy(record['url'], dest['url']) or dest['note'] != evidence['note']:
+                raise ValueError('Wrong Vatican replacement')
+            selector = dest['url'].split('/')[-1]
+        elif not (evidence['section_link'] == book + '/' + selector or re.fullmatch(
+                r'https://doi\.org/10\.11588/diglit\.\d+#' + selector, evidence['section_link'])):
+            raise ValueError('Heidelberg index does not point to this leaf')
+        canvas = f'https://digi.vatlib.it/iiif/MSS_{name}/canvas/p{selector}'
+        image = f'https://digi.vatlib.it/iiifimage/MSS_{name}/{name}_{selector}_fa_{label.zfill(5)}.jp2'
+        method = 'Heidelberg index and Vatican IIIF'
+    if (evidence['canvas'] != canvas or evidence['image'] != image + '/full/1350,/0/default.jpg'):
+        raise ValueError('Mismatched Palatini canvas or image for ' + record['id'])
+    record.update(libraryIndex=evidence['source'], libraryImage=evidence['image'],
+                  heading=evidence['note'], sectionLink=evidence['section_link'])
+    if not dest:
+        record.update(verified=True, verification=method, label=label)
+
+
 def reconcile(rows, scans):
+    with (HERE/'heidelberg.csv').open() as f:
+        evidence = list(csv.DictReader(f))
+    heidelberg = {e['id']:e for e in evidence}
+    if len(heidelberg) != len(evidence):
+        raise ValueError('Duplicate Heidelberg reading')
     with (HERE/'scan-readings.csv').open() as f:
         entries = list(csv.DictReader(f))
     inspected = {e['id']:e for e in entries}
@@ -280,7 +329,17 @@ def reconcile(rows, scans):
                 record['replacement'] = dict(edit['replace'], note=edit['reason'])
         if uid in inspected:
             apply_reading(record, inspected.pop(uid))
+        if uid in heidelberg:
+            apply_heidelberg(record, heidelberg.pop(uid))
+        if edit and edit.get('duplicate'):
+            dest = record['replacement']
+            existing, = [m for m in works[dest['work']]['mss'] if
+                         (m['shelfmark'], m['start']) == (shelf, dest['start'])]
+            if 'href="' + dest['url'] + '"' not in b.go(existing):
+                raise ValueError('Duplicate destination changed for ' + uid)
         yield record
+    if heidelberg:
+        raise ValueError(f"Unmatched Heidelberg readings: {sorted(heidelberg)}")
     if inspected:
         raise ValueError(f"Unmatched scan readings: {sorted(inspected)}")
 

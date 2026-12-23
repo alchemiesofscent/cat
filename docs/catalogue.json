@@ -8925,14 +8925,6 @@
        "raw": "Par. Suppl. gr. 446, fol. 95–105v"
       },
       {
-       "city": "Vatikanstadt",
-       "shelfmark": "Vat. Pal. gr. 400",
-       "folios": "48–60v",
-       "start": "48",
-       "url": "https://digi.ub.uni-heidelberg.de/diglit/bav_pal_gr_400/0105",
-       "raw": "Vat. Pal. gr. 400, 48–60v"
-      },
-      {
        "city": "Wien",
        "shelfmark": "Vind. med. gr. 15",
        "folios": "113–117v",
@@ -8955,6 +8947,15 @@
        "start": "1",
        "url": "http://diglib.hab.de/mss/11-gud-graec/start.htm?image=00007",
        "raw": "Gud. gr. 11, fol. 1–10v"
+      },
+      {
+       "city": "Vatikanstadt",
+       "shelfmark": "Vat. Pal. gr. 400",
+       "folios": "48–60v",
+       "start": "48",
+       "url": "https://digi.vatlib.it/view/MSS_Pal.gr.400/0105",
+       "raw": "Vat. Pal. gr. 400, 48–60v",
+       "corrected": "Heidelberg lists the title on 47v and the incipit Ὅσα τοῖς εἰσαγομένοις on 48r. Retain the text start and link to the Vatican scan labelled 48r."
       }
      ],
      "refs": {
@@ -11108,15 +11109,6 @@
       },
       {
        "city": "Vatikanstadt",
-       "shelfmark": "Vat. Pal. gr. 54",
-       "folios": "103v–308",
-       "start": "103v",
-       "url": "https://digi.ub.uni-heidelberg.de/diglit/bav_pal_gr_54/0213",
-       "raw": "Vat. Pal. gr. 103v–308",
-       "corrected": "Shelfmark number missing. The link is Heidelberg bav_pal_gr_54."
-      },
-      {
-       "city": "Vatikanstadt",
        "shelfmark": "Vat. Urb. gr. 67",
        "folios": "53–186v",
        "start": "53",
@@ -11139,6 +11131,15 @@
        "start": "",
        "url": "http://berlpap.smb.museum/02982/",
        "raw": "P. 11317 R"
+      },
+      {
+       "city": "Vatikanstadt",
+       "shelfmark": "Vat. Pal. gr. 54",
+       "folios": "103v–305r",
+       "start": "103v",
+       "url": "https://digi.vatlib.it/view/MSS_Pal.gr.54/0214",
+       "raw": "Vat. Pal. gr. 103v–308",
+       "corrected": "Heidelberg lists the index on 103r–v and Book I on 103v–125v. The heading and text follow the last index entries on 103v. The original scan 0213 shows 103r."
       }
      ],
      "refs": {
@@ -11745,14 +11746,6 @@
       },
       {
        "city": "Vatikanstadt",
-       "shelfmark": "Vat. Pal. gr. 157",
-       "folios": "2–110",
-       "start": "2",
-       "url": "https://digi.ub.uni-heidelberg.de/diglit/bav_pal_gr_157/0009",
-       "raw": "Vat. Pal. gr. 157, fol. 2–110"
-      },
-      {
-       "city": "Vatikanstadt",
        "shelfmark": "Vat. Urb. gr. 68",
        "folios": "26v–27",
        "start": "26v",
@@ -12079,14 +12072,6 @@
       },
       {
        "city": "Vatikanstadt",
-       "shelfmark": "Vat. Pal. gr. 128",
-       "folios": "26v–45",
-       "start": "26v",
-       "url": "https://digi.ub.uni-heidelberg.de/diglit/bav_pal_gr_128/0058",
-       "raw": "Vat. Pal. gr. 128, fol. 26v–45"
-      },
-      {
-       "city": "Vatikanstadt",
        "shelfmark": "Vat. Pal. gr. 385",
        "folios": "1–72",
        "start": "1",
@@ -12108,6 +12093,15 @@
        "start": "79v",
        "url": "https://digital.onb.ac.at/RepViewer/viewer.faces?doc=DTL_5691714&order=168&view=SINGLE",
        "raw": "Vind. med. gr. 15, fol. 79v–81"
+      },
+      {
+       "city": "Vatikanstadt",
+       "shelfmark": "Vat. Pal. gr. 128",
+       "folios": "26v–42v",
+       "start": "26v",
+       "url": "https://digi.vatlib.it/view/MSS_Pal.gr.128/0058",
+       "raw": "Vat. Pal. gr. 128, fol. 26v–45",
+       "corrected": "Heidelberg indexes Opera selecta as a unit at 1r and gives 26v–42v for the commentary, as does Pinakes. The Vatican scan shows the break and Βίος βραχύς below it. Use the directly labelled leaf."
       }
      ],
      "refs": {
@@ -31341,14 +31335,6 @@
        "raw": "Laur. Plut. 75,4, fol. 1--220"
       },
       {
-       "city": "Heidelberg",
-       "shelfmark": "Vat. Pal. gr. 296",
-       "folios": "1–290",
-       "start": "1",
-       "url": "https://digi.ub.uni-heidelberg.de/diglit/bav_pal_gr_296/0021",
-       "raw": "Vat. Pal. gr. 296, fol. 1--290"
-      },
-      {
        "city": "Paris",
        "shelfmark": "Par. gr. 2224",
        "folios": "138–283v",
@@ -31379,6 +31365,15 @@
        "start": "7",
        "url": "http://data.onb.ac.at/rep/10022B9C",
        "raw": "Vind. med. gr. 20, fol. 7--445"
+      },
+      {
+       "city": "Heidelberg",
+       "shelfmark": "Vat. Pal. gr. 296",
+       "folios": "143v–144r (fr. 23, Ephodia IV.17)",
+       "start": "143v",
+       "url": "https://digi.vatlib.it/view/MSS_Pal.gr.296/0306",
+       "raw": "Vat. Pal. gr. 296, fol. 1--290",
+       "corrected": "John’s first excerpt in S follows the heading of Ephodia IV.17 on 143v and continues on 144r. Match Ἐν ταῖς κωλικαῖς διαθέσεσι against Duffy, CMG XI 1,4, pp. 17, 20 and 74 (fr. 23). The original 1r opens the carrier text."
       }
      ],
      "date": "",

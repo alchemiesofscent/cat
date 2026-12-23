@@ -37,6 +37,14 @@ class PageTest(unittest.TestCase):
         self.assertEqual({r[2] for key in WORKS if key.startswith('hippocrates')
                           for r in parts(key, 'IV', 458)}, {'1', '2', '3'})
 
+    def test_vatican_copy(self):
+        source = 'https://digi.ub.uni-heidelberg.de/diglit/bav_pal_gr_54/0213'
+        dest = 'https://digi.vatlib.it/view/MSS_Pal.gr.54/0214'
+        self.assertTrue(openings.vatican_copy(source, dest))
+        for url in (dest+'0', dest.replace('gr.', 'lat.'), dest.replace('54', '55'),
+                    dest.replace('vatlib.it', 'vatlib.it.invalid')):
+            self.assertFalse(openings.vatican_copy(source, url))
+
     def test_audit(self):
         with (DATA / 'ms-audit.csv').open() as f:
             baseline = {openings.key(r):r for r in csv.DictReader(f) if r['action'] != 'held'}
@@ -48,6 +56,13 @@ class PageTest(unittest.TestCase):
             expected[original['url']] -= 1
             if edit.get('hold'):
                 self.assertFalse(any(m['url'] == original['url'] for m in works[edit['work']]['mss']))
+                continue
+            if edit.get('duplicate'):
+                dest = edit['replace']
+                self.assertEqual(expected[dest['url']], 1)
+                self.assertFalse(any(m['shelfmark']==edit['shelfmark'] for m in works[edit['work']]['mss']))
+                self.assertEqual(sum(m['shelfmark']==edit['shelfmark'] and m['start']==dest['start']
+                                     for m in works[dest['work']]['mss']), 1)
                 continue
             for dest in [edit['replace']] + ([edit['add']] if 'add' in edit else []):
                 expected[dest['url']] += 1

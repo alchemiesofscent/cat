@@ -1,6 +1,5 @@
 id,work,shelf,target,cotes,ranges,status,same_digital_object,canvas_label,occurrences,check_label,verified,url,verification,replacement_work,replacement_start,replacement_url
 397d3a420744f247,galenus-089,Vat. Urb. gr. 68,3,66535,003-15v,Same start,True,IIv,0,True,False,https://digi.vatlib.it/view/MSS_Urb.gr.68/0006,,,,
-e8fe4b81c1d806fa,johannes-alexandrinus-002,Vat. Pal. gr. 296,1,,,No witness,False,,,False,False,https://digi.ub.uni-heidelberg.de/diglit/bav_pal_gr_296/0021,,,,
 62451b5fa8fb4675,galenus-078,Monac. gr. 231,1,44678,001-228v,Same start,False,(0017),0,False,False,https://www.digitale-sammlungen.de/en/view/bsb00066634?page=17,,,,
 ae154e9875d2eba2,dioscorides-004,Monac. gr. 389,4,44837,001--61,Within range,False,(0013),0,False,False,https://www.digitale-sammlungen.de/en/view/bsb00109077?page=13,,,,
 1c7307f090dddc7c,galenus-076,Monac. gr. 469,1,44917,018-94*,Different start,False,(0003),0,False,False,https://www.digitale-sammlungen.de/en/view/bsb00108703?page=3,,,,
@@ -57,7 +56,6 @@ c1c7d1c475b9de12,soranus-ephesius-004,Par. gr. 2596,184,52231,184-185v*,Same sta
 0800d9cb2c8139d0,quintus-serenus-sammonicus-001,Par. lat. 4839,26,,,No witness,False,NP,0,False,False,https://gallica.bnf.fr/ark:/12148/btv1b10032738r/f27.item,,,,
 88ee959a1f78bd4a,anthimus-001,Par. lat. 6842b,45v,,,No witness,False,NP,0,False,False,https://gallica.bnf.fr/ark:/12148/btv1b9078359c/f83.image,,,,
 6a3d61a03f85305b,marcellus-burdigalensis-empiricus-001,Par. lat. 6880,1,,,No witness,False,NP,0,False,False,https://gallica.bnf.fr/ark:/12148/btv1b9067909z/f3.item,,,,
-54f06e9e563a8457,dioscorides-001,Vat. Pal. gr. 77,15,65810,015-102v,Same start,False,,,False,False,https://digi.ub.uni-heidelberg.de/diglit/bav_pal_gr_77/0035/image,,,,
 35d925d9e3a01f44,hippocrates-002,Vat. gr. 276,63v,66907,063v-67v,Same start,True,128,0,False,False,https://digi.vatlib.it/view/MSS_Vat.gr.276/0128,,,,
 90f66a51729889df,hippocrates-007,Vat. gr. 276,57r,66907,057-63v,Same start,True,115,0,False,False,https://digi.vatlib.it/view/MSS_Vat.gr.276/0115,,,,
 5ebcb2d690999e1a,hippocrates-024,Vat. gr. 276,107r,66907,107-11,Same start,True,216,0,False,False,https://digi.vatlib.it/view/MSS_Vat.gr.276/0216,,,,
@@ -77,9 +75,6 @@ a0c3b0519f78079f,aretaeus-cappadox-001,Vat. gr. 286,1,66917,001-32,Same start,Tr
 63ba6bd94da5b5ce,aetius-amidenus-001,Vat. gr. 297,1,66928,001-225,Same start,True,6,0,False,False,https://digi.vatlib.it/view/MSS_Vat.gr.297/0006,,,,
 3edfa51e9b901b9b,aetius-amidenus-001,Vat. gr. 298,4,66929,004-590v | 598v,Same start,True,3,0,False,False,https://digi.vatlib.it/view/MSS_Vat.gr.298/0003,,,,
 d6a1043a55c7e3ff,galenus-065,Barocc. 224,1,,,No witness,False,fol. [1a]r,0,True,False,https://digital.bodleian.ox.ac.uk/objects/d46d77fb-4db4-4f10-97bc-c1d13d591683/surfaces/a2a761d0-e227-419f-badc-3856b4b776cb,,,,
-7c8c0ff14f555b4c,hippocrates-064,Pal. gr. 398,262r,32479,262-282,Same start,False,,,False,False,https://digi.ub.uni-heidelberg.de/diglit/cpgraec398/0527/image,,,,
-d157352fab73ea2c,hippocrates-065,Pal. gr. 398,279r,32479,262-282,Within range,False,,,False,False,https://digi.ub.uni-heidelberg.de/diglit/cpgraec398/0561/image,,,,
-c873f1db08bd4dba,agnellus-ravennensis-001,Vat. pal. lat. 1090,1,,,No witness,False,,,False,False,https://digi.ub.uni-heidelberg.de/diglit/bav_pal_lat_1090/0005/image,,,,
 be79fde6ee8c0427,galenus-065,Matrit. bibl. nac. 4783,46v,40258,046v,Same start,False,,,False,False,http://bdh-rd.bne.es/viewer.vm?id=0000246559&page=46,,,,
 1b5bc369d8f5f63a,meletius-monachus-001,BSB Cod. gr. 39,1,44483,001-79v,Same start,False,(0005),0,False,False,https://www.digitale-sammlungen.de/en/view/bsb00069246?page=5,,,,
 c1c8bcee1c77ef0a,meletius-monachus-003,BSB Cod. gr. 39,1,44483,080v-81v,Different start,False,(0164),0,False,False,https://www.digitale-sammlungen.de/en/view/bsb00069246?page=164,,,,
@@ -265,25 +260,9 @@ c32642f4c412ed49,galenus-016,Par. gr. 985,225,50576,225-297*,Same start,True,NP,
 64a258f3b3bb9d39,galenus-041,Par. gr. 985,26,50576,026-71*,Same start,True,NP,0,False,False,https://gallica.bnf.fr/ark:/12148/btv1b10724313g/f35.image,,,,
 26a6464640ed7c5d,celsus-001,Par. lat. 7028,13,,,No witness,False,NP,0,False,False,https://gallica.bnf.fr/ark:/12148/btv1b9067090j/f14.item,,,,
 c2830e27d4ed5d59,galenus-020,Katharinenkloster gr. 1387,33,,,No witness,False,,,False,False,https://www.loc.gov/resource/amedmonastery.0027938247A-ms/?sp=37,,,,
-ac8fdab4896945a3,galenus-006,Pal. gr. 128,1,65860,001-26v,Same start,False,,,False,False,https://digi.ub.uni-heidelberg.de/diglit/bav_pal_gr_128/0007,,,,
 c5abeb10febf4945,galenus-061,Vat. Arch. Cap. S. Pietro H 45,1,64548,001-310v,Same start,True,1r,3,False,False,https://digi.vatlib.it/view/MSS_Arch.Cap.S.Pietro.H.45/0007,,,,
 39bb10120dae9a9f,galenus-079,Vat. Barb. gr. 5,1,64553,001--83 | p. 1--294*,Same start,True,1,0,False,False,https://digi.vatlib.it/view/MSS_Barb.gr.5/0005,,,,
 743f69ebacf9e147,rufus-ephesius-003,Vat. Gr. 38,187v,66669,187v-188,Same start,True,197,0,False,False,https://digi.vatlib.it/view/MSS_Vat.gr.38/0197,,,,
-f9113f2b2dc9be7a,galenus-079,Vat. Pal. gr. 128,26v,65860,026v-42v,Same start,False,,,False,False,https://digi.ub.uni-heidelberg.de/diglit/bav_pal_gr_128/0058,,,,
-7041bc783fcce2bc,galenus-059,Vat. Pal. gr. 157,110,65889,110-193v*,Same start,False,,,False,False,https://digi.ub.uni-heidelberg.de/diglit/bav_pal_gr_157/0225,,,,
-78bd356f2515f569,galenus-060,Vat. Pal. gr. 157,193v,65889,193v-252*,Same start,False,,,False,False,https://digi.ub.uni-heidelberg.de/diglit/bav_pal_gr_157/0392,,,,
-1c74e44925a6533c,galenus-077,Vat. Pal. gr. 157,2,,,No witness,False,,,False,False,https://digi.ub.uni-heidelberg.de/diglit/bav_pal_gr_157/0009,,,,
-0a220bb235ed8a75,galenus-069,Vat. Pal. gr. 199,3rv,65931,003r-v*,Same start,False,,,False,False,https://digi.ub.uni-heidelberg.de/diglit/bav_pal_gr_199/0011,,,,
-a571574ba9b207ac,galenus-059,Vat. Pal. gr. 295,177,66027,177-187*,Same start,False,,,False,False,https://digi.ub.uni-heidelberg.de/diglit/bav_pal_gr_295/0341,,,,
-92d3d6f239ea27c2,galenus-004,Vat. Pal. gr. 297,50,66029,050-109*,Same start,False,,,False,False,https://digi.ub.uni-heidelberg.de/diglit/bav_pal_gr_297/0107,,,,
-b3aba9106bb82d74,galenus-069,Vat. Pal. gr. 31,40,65764,040-74v* | 075-185v,Same start,False,,,False,False,https://digi.ub.uni-heidelberg.de/diglit/bav_pal_gr_31/0029,,,,
-3e247a5f2d4881e6,galenus-079,Vat. Pal. gr. 385,1,66117,001-72,Same start,False,,,False,False,https://digi.ub.uni-heidelberg.de/diglit/bav_pal_gr_385/0009,,,,
-8be9ded2b26c6def,galenus-053,Vat. Pal. gr. 400,48,66132,048-60v,Same start,False,,,False,False,https://digi.ub.uni-heidelberg.de/diglit/bav_pal_gr_400/0105,,,,
-2229a85b5899d4ce,galenus-041,Vat. Pal. gr. 54,308,65787,308-341*,Same start,False,,,False,False,https://digi.ub.uni-heidelberg.de/diglit/bav_pal_gr_54/0629,,,,
-0255d0a3a051bf7d,galenus-062,Vat. Pal. gr. 54,1,,,No witness,False,,,False,False,https://digi.ub.uni-heidelberg.de/diglit/bav_pal_gr_54/0009,,,,
-2be3fe85326c1741,galenus-070,Vat. Pal. gr. 54,103v,65787,103v-308*,Same start,False,,,False,False,https://digi.ub.uni-heidelberg.de/diglit/bav_pal_gr_54/0213,,,,
-2a8667465662df6e,dioscorides-002,Vat. Pal. gr. 77,103,65810,103-107,Same start,False,,,False,False,https://digi.ub.uni-heidelberg.de/diglit/bav_pal_gr_77/0211,,,,
-7830bcf7f36380a0,dioscorides-003,Vat. Pal. gr. 77,107,65810,107-112,Same start,False,,,False,False,https://digi.ub.uni-heidelberg.de/diglit/bav_pal_gr_77/0219/image,,,,
 d9a55e4007e2193c,galenus-054,Vat. gr. 1064,1,67695,001-84*,Same start,True,1r.[02.fn.0000],4,False,False,https://digi.vatlib.it/view/MSS_Vat.gr.1064.pt.1/0009,,,,
 b854c71de3dae2d1,galenus-069,Vat. gr. 1066,168,67697,168-175,Same start,True,173,0,False,False,https://digi.vatlib.it/view/MSS_Vat.gr.1066/0173,,,,
 6219ae64379c3407,galenus-023,Vat. gr. 1700,27v,68329,027v-28v,Same start,True,35,0,False,False,https://digi.vatlib.it/view/MSS_Vat.gr.1700/0035,,,,
@@ -344,7 +323,9 @@ cf03c86919f72721,hippocrates-049,Marc. gr. 269,297r,,,No witness,False,297r,,Fal
 22c838ceba211061,anthimus-001,Bamb. L III 8,72,,,No witness,False,72r,,False,True,https://nbn-resolving.org/urn:nbn:de:bvb:22-dtl-0000003730#0149,Bamberg structural index,,,
 3c5bec76a6a60f89,plinius-secundus-iunior-001,Bamb. Med. 1,23,,,No witness,False,23r,,False,True,https://nbn-resolving.org/urn:nbn:de:bvb:22-dtl-0000003730#0051,Bamberg structural index,,,
 712d998ef127b01b,plinius-secundus-iunior-001,Bamb. Med. 2,93v,,,No witness,False,93v,,False,True,https://nbn-resolving.org/urn:nbn:de:bvb:22-dtl-0000087124#0188,Bamberg structural index,,,
+e8fe4b81c1d806fa,johannes-alexandrinus-002,Vat. Pal. gr. 296,1,,,No witness,False,,,False,False,https://digi.ub.uni-heidelberg.de/diglit/bav_pal_gr_296/0021,,johannes-alexandrinus-002,143v,https://digi.vatlib.it/view/MSS_Pal.gr.296/0306
 0918365c5e5166cd,aetius-amidenus-001,Vat. Pal. gr. 199,101,65931,101-471*,Same start,False,,,False,False,https://digi.ub.uni-heidelberg.de/diglit/bav_pal_gr_199/0207/image,,aetius-amidenus-001,101,https://digi.ub.uni-heidelberg.de/diglit/bav_pal_gr_199/0207
+54f06e9e563a8457,dioscorides-001,Vat. Pal. gr. 77,15,65810,015-102v,Same start,False,15r,,False,True,https://digi.ub.uni-heidelberg.de/diglit/bav_pal_gr_77/0035/image,Heidelberg index and Vatican IIIF,,,
 882f485b9e458438,hippocrates-040,Vat. gr. 276,122r,66907,122v-123v,Different start,True,246,0,False,False,https://digi.vatlib.it/view/MSS_Vat.gr.276/0246,,hippocrates-040,122v,https://digi.vatlib.it/view/MSS_Vat.gr.276/0247
 a347e571111b1c73,hippocrates-047,Vat. gr. 276,124r,66907,"119-122, iterum 184v-187",Different start,True,250,0,False,False,https://digi.vatlib.it/view/MSS_Vat.gr.276/0250,,hippocrates-047,119r,https://digi.vatlib.it/view/MSS_Vat.gr.276/0240
 cab4b34cec7aca4a,hippocrates-020,Marc. gr. 269,74r,69740,074-77v,Same start,False,74r,,False,True,http://www.internetculturale.it/jmms/iccuviewer/iccu.jsp?id=oai:193.206.197.121:18:VE0049:CSTOR.240.9919&teca=marciana&viewType=onepage&mediaType=image&objectIndex=159,Marciana page index,,,
@@ -360,6 +341,9 @@ adb535ac4cb44091,galenus-004,Vat. Pal. gr. 199,4v,65931,004v-7*,Same start,True,
 551dfe1377147c26,galenus-070,P. 11317 R,,,,No witness,False,P. 11317 R,,False,True,http://berlpap.smb.museum/02982/,Berlin Papyrus Database,,,
 7b44a6054bc0114b,galenus-030,P. 21141,,,,No witness,False,P. 21141,,False,True,https://berlpap.smb.museum/00221/,Berlin Papyrus Database,,,
 f401d6ea4a928091,galenus-009,"P. 21178 Fr. a, b",,,,No witness,False,P. 21178 Fr. a + b,,False,True,http://berlpap.smb.museum/04384/,Berlin Papyrus Database,,,
+7c8c0ff14f555b4c,hippocrates-064,Pal. gr. 398,262r,32479,262-282,Same start,False,262r,,False,True,https://digi.ub.uni-heidelberg.de/diglit/cpgraec398/0527/image,Heidelberg IIIF,,,
+d157352fab73ea2c,hippocrates-065,Pal. gr. 398,279r,32479,262-282,Within range,False,279r,,False,True,https://digi.ub.uni-heidelberg.de/diglit/cpgraec398/0561/image,Heidelberg IIIF,,,
+c873f1db08bd4dba,agnellus-ravennensis-001,Vat. pal. lat. 1090,1,,,No witness,False,1r,,False,True,https://digi.ub.uni-heidelberg.de/diglit/bav_pal_lat_1090/0005/image,Heidelberg index and Vatican IIIF,,,
 e8f7f0c25850012e,galenus-030,Pap. graec. mon. 329 (=P.Münch. II 43),,,,No witness,False,BSB Pap.graec.mon. 329,,False,True,http://bildsuche.digitale-sammlungen.de/index.html?c=viewer&bandnummer=bsb00006064&pimage=1&v=100&nav=&l=de,Munich fragment record,,,
 7e20e5b8a3860522,hippocrates-041,Par. gr. 2140,306r,51769,028-30*,Different start,True,NP,0,False,False,https://gallica.bnf.fr/ark:/12148/btv1b11000302x/f332.image,,hippocrates-041,28r,https://gallica.bnf.fr/ark:/12148/btv1b11000302x/f45.image
 0cc0a9236037ecc7,hippocrates-042,Par. gr. 2141,25v,51770,027v-35*,Different start,True,NP,0,False,False,https://gallica.bnf.fr/ark:/12148/btv1b10721650w/f32.image,,hippocrates-042,27v,https://gallica.bnf.fr/ark:/12148/btv1b10721650w/f34.image
@@ -378,13 +362,29 @@ bf8ffbd42316d021,hippocrates-051,Par. gr. 2146,227v,51775,331-333v*,Different st
 6c2515c1b1318801,hippocrates-052,Par. gr. 2146,331r,51775,326-331*,Within range,True,NP,0,False,False,https://gallica.bnf.fr/ark:/12148/btv1b107231101/f337.item,,hippocrates-052,326r,https://gallica.bnf.fr/ark:/12148/btv1b107231101/f332.item
 fc5a721245d711d8,dioscorides-002,Par. gr. 2183,147,51812,147-155,Same start,True,147r,1,False,True,https://gallica.bnf.fr/ark:/12148/btv1b10521259v/f319.item,Pinakes and IIIF,,,
 9c747e00411c8b16,meletius-monachus-001,Ottob. gr. 145,1,,,No witness,False,1r,3,False,True,https://digi.vatlib.it/view/MSS_Ott.gr.145/0007,Vatican structural index,,,
+ac8fdab4896945a3,galenus-006,Pal. gr. 128,1,65860,001-26v,Same start,False,1r,,False,True,https://digi.ub.uni-heidelberg.de/diglit/bav_pal_gr_128/0007,Heidelberg index and Vatican IIIF,,,
 2bff13754dd12e97,galenus-060,Vat. Barb. gr. 221,1,64767,"001-42v | 047-v, 049-54v",Same start,True,1r,2,False,True,https://digi.vatlib.it/view/MSS_Barb.gr.221/0007,Vatican structural index,,,
 418eaa41e311da61,galenus-006,Vat. Barb. gr. 5,105,64553,105-236,Same start,True,105,0,False,True,https://digi.vatlib.it/view/MSS_Barb.gr.5/0109,Vatican structural index,,,
 4e22510beef05637,galenus-031,Vat. Barb. gr. 5,248,64553,248,Same start,True,248,0,False,True,https://digi.vatlib.it/view/MSS_Barb.gr.5/0252,Vatican structural index,,,
 3a4fded72d122bb2,galenus-087,Vat. Barb. gr. 5,248,,,No witness,False,248,0,False,True,https://digi.vatlib.it/view/MSS_Barb.gr.5/0252,Vatican structural index,,,
 1216a342bae47ea6,galenus-011,Vat. Barb. gr. 80,1,64628,001-42,Same start,True,1r,2,False,True,https://digi.vatlib.it/view/MSS_Barb.gr.80/0009,Vatican structural index,,,
 819a8a767b809f9c,alexander-trallianus-003,Vat. Ottob. gr. 89,1,,,No witness,False,1r,3,False,True,https://digi.vatlib.it/view/MSS_Ott.gr.89/0007,Vatican structural index,,,
+f9113f2b2dc9be7a,galenus-079,Vat. Pal. gr. 128,26v,65860,026v-42v,Same start,False,,,False,False,https://digi.ub.uni-heidelberg.de/diglit/bav_pal_gr_128/0058,,galenus-079,26v,https://digi.vatlib.it/view/MSS_Pal.gr.128/0058
+7041bc783fcce2bc,galenus-059,Vat. Pal. gr. 157,110,65889,110-193v*,Same start,False,110r,,False,True,https://digi.ub.uni-heidelberg.de/diglit/bav_pal_gr_157/0225,Heidelberg index and Vatican IIIF,,,
+78bd356f2515f569,galenus-060,Vat. Pal. gr. 157,193v,65889,193v-252*,Same start,False,193v,,False,True,https://digi.ub.uni-heidelberg.de/diglit/bav_pal_gr_157/0392,Heidelberg index and Vatican IIIF,,,
+1c74e44925a6533c,galenus-077,Vat. Pal. gr. 157,2,,,No witness,False,,,False,False,https://digi.ub.uni-heidelberg.de/diglit/bav_pal_gr_157/0009,,galenus-083,2,https://digi.vatlib.it/view/MSS_Pal.gr.157/0009
 c8cfdd13b402bdfa,galenus-041,Vat. Pal. gr. 199,11,65931,011-14v*,Same start,False,11r-15r,,False,True,https://digi.ub.uni-heidelberg.de/diglit/bav_pal_gr_199/0027,Heidelberg contents index,,,
+0a220bb235ed8a75,galenus-069,Vat. Pal. gr. 199,3rv,65931,003r-v*,Same start,False,3r,,False,True,https://digi.ub.uni-heidelberg.de/diglit/bav_pal_gr_199/0011,Heidelberg index and Vatican IIIF,,,
+a571574ba9b207ac,galenus-059,Vat. Pal. gr. 295,177,66027,177-187*,Same start,False,177r,,False,True,https://digi.ub.uni-heidelberg.de/diglit/bav_pal_gr_295/0341,Heidelberg index and Vatican IIIF,,,
+92d3d6f239ea27c2,galenus-004,Vat. Pal. gr. 297,50,66029,050-109*,Same start,False,50r,,False,True,https://digi.ub.uni-heidelberg.de/diglit/bav_pal_gr_297/0107,Heidelberg index and Vatican IIIF,,,
+b3aba9106bb82d74,galenus-069,Vat. Pal. gr. 31,40,65764,040-74v* | 075-185v,Same start,False,40r,,False,True,https://digi.ub.uni-heidelberg.de/diglit/bav_pal_gr_31/0029,Heidelberg index and Vatican IIIF,,,
+3e247a5f2d4881e6,galenus-079,Vat. Pal. gr. 385,1,66117,001-72,Same start,False,1r,,False,True,https://digi.ub.uni-heidelberg.de/diglit/bav_pal_gr_385/0009,Heidelberg index and Vatican IIIF,,,
+8be9ded2b26c6def,galenus-053,Vat. Pal. gr. 400,48,66132,048-60v,Same start,False,,,False,False,https://digi.ub.uni-heidelberg.de/diglit/bav_pal_gr_400/0105,,galenus-053,48,https://digi.vatlib.it/view/MSS_Pal.gr.400/0105
+2229a85b5899d4ce,galenus-041,Vat. Pal. gr. 54,308,65787,308-341*,Same start,False,308r,,False,True,https://digi.ub.uni-heidelberg.de/diglit/bav_pal_gr_54/0629,Heidelberg index and Vatican IIIF,,,
+0255d0a3a051bf7d,galenus-062,Vat. Pal. gr. 54,1,,,No witness,False,1r,,False,True,https://digi.ub.uni-heidelberg.de/diglit/bav_pal_gr_54/0009,Heidelberg index and Vatican IIIF,,,
+2be3fe85326c1741,galenus-070,Vat. Pal. gr. 54,103v,65787,103v-308*,Same start,False,,,False,False,https://digi.ub.uni-heidelberg.de/diglit/bav_pal_gr_54/0213,,galenus-070,103v,https://digi.vatlib.it/view/MSS_Pal.gr.54/0214
+2a8667465662df6e,dioscorides-002,Vat. Pal. gr. 77,103,65810,103-107,Same start,False,103r,,False,True,https://digi.ub.uni-heidelberg.de/diglit/bav_pal_gr_77/0211,Heidelberg index and Vatican IIIF,,,
+7830bcf7f36380a0,dioscorides-003,Vat. Pal. gr. 77,107,65810,107-112,Same start,False,107r,,False,True,https://digi.ub.uni-heidelberg.de/diglit/bav_pal_gr_77/0219/image,Heidelberg index and Vatican IIIF,,,
 e844cb9ad79f2961,hippocrates-041,Vat. gr. 276,122v,66907,117v-119,Different start,True,247,0,False,False,https://digi.vatlib.it/view/MSS_Vat.gr.276/0247,,hippocrates-041,117v,https://digi.vatlib.it/view/MSS_Vat.gr.276/0237
 ff683f80715dfe8f,hippocrates-042,Vat. gr. 276,117v,66907,111-117,Different start,True,237,0,False,False,https://digi.vatlib.it/view/MSS_Vat.gr.276/0237,,hippocrates-042,111r,https://digi.vatlib.it/view/MSS_Vat.gr.276/0225
 62332acccff0f0ad,hippocrates-045,Vat. gr. 276,141v,66907,178v-184v,Different start,True,285,0,False,False,https://digi.vatlib.it/view/MSS_Vat.gr.276/0285,,hippocrates-045,178v,https://digi.vatlib.it/view/MSS_Vat.gr.276/0359
