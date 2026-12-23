@@ -498,8 +498,9 @@
        "shelfmark": "Vat. Pal. gr. 199",
        "folios": "101–470v (libri I–VI, VIII–XI)",
        "start": "101",
-       "url": "https://digi.ub.uni-heidelberg.de/diglit/bav_pal_gr_199/0207/image",
-       "raw": "Vat. Pal. gr. 199, fol. 101--470v (libri I--VI, VIII--XI)"
+       "url": "https://digi.ub.uni-heidelberg.de/diglit/bav_pal_gr_199/0207",
+       "raw": "Vat. Pal. gr. 199, fol. 101--470v (libri I--VI, VIII--XI)",
+       "corrected": "Heidelberg’s contents index links Book I of Aetius, 101r–126v, directly to 0207. Image access can require a browser check."
       }
      ],
      "date": "",
@@ -4249,19 +4250,20 @@
       },
       {
        "city": "Vatikanstadt",
-       "shelfmark": "Vat. Pal. gr. 199",
-       "folios": "4v–7v",
-       "start": "4v",
-       "url": "https://digi.vatlib.it/view/MSS_Pal.gr.199/0009",
-       "raw": "Vat. Pal. gr. 199, fol. 4v–7v"
-      },
-      {
-       "city": "Vatikanstadt",
        "shelfmark": "Vat. Pal. gr. 297",
        "folios": "50–62v",
        "start": "50",
        "url": "https://digi.ub.uni-heidelberg.de/diglit/bav_pal_gr_297/0107",
        "raw": "Vat. Pal. gr. 297, fol. 50–62v"
+      },
+      {
+       "city": "Vatikanstadt",
+       "shelfmark": "Vat. Pal. gr. 199",
+       "folios": "4v–7v",
+       "start": "4v",
+       "url": "https://digi.vatlib.it/view/MSS_Pal.gr.199/0014",
+       "raw": "Vat. Pal. gr. 199, fol. 4v–7v",
+       "corrected": "The linked leaf was 2r. The main 4v has the opening below a red ornament. Pinakes gives 4v, and the final flyleaf is a separate 4v."
       }
      ],
      "refs": {
@@ -5509,14 +5511,6 @@
       },
       {
        "city": "Vatikanstadt",
-       "shelfmark": "Vat. Pal. gr. 251",
-       "folios": "1–343v",
-       "start": "1",
-       "url": "https://digi.vatlib.it/view/MSS_Pal.gr.251/0002",
-       "raw": "Vat. Pal. gr. 251, fol. 1–343v"
-      },
-      {
-       "city": "Vatikanstadt",
        "shelfmark": "Vat. Ross. 982",
        "folios": "1–310v",
        "start": "1",
@@ -5530,6 +5524,15 @@
        "start": "1",
        "url": "https://digi.vatlib.it/view/MSS_Urb.gr.69/0002",
        "raw": "Vat. Urb. gr. 69, fol. 1–195v"
+      },
+      {
+       "city": "Vatikanstadt",
+       "shelfmark": "Vat. Pal. gr. 251",
+       "folios": "1–343v",
+       "start": "1",
+       "url": "https://digi.vatlib.it/view/MSS_Pal.gr.251/0007",
+       "raw": "Vat. Pal. gr. 251, fol. 1–343v",
+       "corrected": "The original opens the pastedown. The text leaf 1r has the illuminated opening Περὶ χρείας … μορίων and Ὥσπερ τῶν ζώων."
       }
      ],
      "refs": {
@@ -7017,20 +7020,21 @@
        "raw": "Vat. Urb. gr. 70, fol. 1–63"
       },
       {
-       "city": "Vatikanstadt",
-       "shelfmark": "Vat. lat. 5763",
-       "folios": "30rv",
-       "start": "30rv",
-       "url": "https://digi.vatlib.it/view/MSS_Vat.lat.5763/0119",
-       "raw": "Vat. lat. 5763, fol. 30rv"
-      },
-      {
        "city": "Wolfenbüttel",
        "shelfmark": "Guelf. Weissenb. 64",
        "folios": "43–310v",
        "start": "43",
        "url": "http://dbs.hab.de/mss/?db=mss&list=ms&id=64-weiss&image=00101",
        "raw": "Guelf. Weissenb. 64, fol. 43–310v"
+      },
+      {
+       "city": "Vatikanstadt",
+       "shelfmark": "Vat. lat. 5763",
+       "folios": "30rv",
+       "start": "30rv",
+       "url": "https://digi.vatlib.it/view/MSS_Vat.lat.5763/0120",
+       "raw": "Vat. lat. 5763, fol. 30rv",
+       "corrected": "The Vatican index points to the second exposure of 30r for the Galen undertext, not the upper Isidore text."
       }
      ],
      "refs": {
@@ -10916,14 +10920,6 @@
       },
       {
        "city": "Vatikanstadt",
-       "shelfmark": "Vat. gr. 284",
-       "folios": "1–251v",
-       "start": "1",
-       "url": "https://digi.vatlib.it/view/MSS_Vat.gr.284/0009",
-       "raw": "Vat. gr. 284, fol. 1–251v"
-      },
-      {
-       "city": "Vatikanstadt",
        "shelfmark": "Vat. gr. 1066",
        "folios": "168–175",
        "start": "168",
@@ -10986,6 +10982,15 @@
        "start": "46",
        "url": "https://digital.onb.ac.at/RepViewer/viewer.faces?doc=DTL_4716487&order=101&view=SINGLE",
        "raw": "Vind. gr. 48, fol. 46–114"
+      },
+      {
+       "city": "Vatikanstadt",
+       "shelfmark": "Vat. gr. 284",
+       "folios": "1–251v",
+       "start": "1",
+       "url": "https://digi.vatlib.it/view/MSS_Vat.gr.284/0011",
+       "raw": "Vat. gr. 284, fol. 1–251v",
+       "corrected": "The original opens the index on IIIr. The Vatican range for De simplicium medicamentorum begins at canvas 11, labelled 1r."
       }
      ],
      "refs": {
@@ -16868,10 +16873,11 @@
       {
        "city": "Venedig",
        "shelfmark": "Marc. gr. 269",
-       "folios": "293v–297r",
-       "start": "293v",
-       "url": "http://www.internetculturale.it/jmms/iccuviewer/iccu.jsp?id=oai:193.206.197.121:18:VE0049:CSTOR.240.9919&teca=marciana&viewType=onepage&mediaType=image&objectIndex=598",
-       "raw": "Marc. gr. 269, 293v--297r"
+       "folios": "293bisv–297r",
+       "start": "293bisv",
+       "url": "https://www.internetculturale.it/jmms/iccuviewer/iccu.jsp?id=oai:193.206.197.121:18:VE0049:CSTOR.240.9919&teca=marciana&viewType=onepage&mediaType=image&objectIndex=600",
+       "raw": "Marc. gr. 269, 293v--297r",
+       "corrected": "Object 600 is the second 293v. Object 598 is the first. The heading Κατ’ ἰητρεῖον is on the second 293v."
       }
      ],
      "date": "420--380",
@@ -19607,14 +19613,6 @@
        "raw": "Par. gr. 2141, 322r--328r"
       },
       {
-       "city": "Paris",
-       "shelfmark": "Par. gr. 2146",
-       "folios": "155r–168v",
-       "start": "155r",
-       "url": "https://gallica.bnf.fr/ark:/12148/btv1b107231101/f160.item",
-       "raw": "Par. gr. 2146, 155r--168v"
-      },
-      {
        "city": "Vatikanstadt",
        "shelfmark": "Vat. gr. 276",
        "folios": "92v–97v",
@@ -19629,6 +19627,15 @@
        "start": "416v",
        "url": "http://www.internetculturale.it/jmms/iccuviewer/iccu.jsp?id=oai:193.206.197.121:18:VE0049:CSTOR.240.9919&teca=marciana&viewType=onepage&mediaType=image&objectIndex=844",
        "raw": "Marc. gr. 269, 416v--426r"
+      },
+      {
+       "city": "Paris",
+       "shelfmark": "Par. gr. 2146",
+       "folios": "155v–168v",
+       "start": "155v",
+       "url": "https://gallica.bnf.fr/ark:/12148/btv1b107231101/f160.item",
+       "raw": "Par. gr. 2146, 155r--168v",
+       "corrected": "Epidemics VI, Ὁκόσησιν ἐξ ἀποφθορῆς, on the left across from 156r. Scan 159 shows 155r."
       }
      ],
      "date": "405--395",
@@ -24976,44 +24983,49 @@
      "translations_prep": null,
      "mss": [
       {
+       "city": "Venedig",
+       "shelfmark": "Marc. gr. 269",
+       "folios": "388r–389r",
+       "start": "388r",
+       "url": "https://www.internetculturale.it/jmms/iccuviewer/iccu.jsp?id=oai:193.206.197.121:18:VE0049:CSTOR.240.9919&teca=marciana&viewType=onepage&mediaType=image&objectIndex=787",
+       "raw": "Marc. gr. 269, 385r--387v",
+       "corrected": "Eight-month title at the top. The seven-month text ends on 387v. Eight-month treatise. Compare φημὶ δισσὰς ἐφεξῆς κακοπαθείας."
+      },
+      {
        "city": "Paris",
        "shelfmark": "Par. gr. 2140",
-       "folios": "304r–306r",
-       "start": "304r",
-       "url": "https://gallica.bnf.fr/ark:/12148/btv1b11000302x/f330.image",
-       "raw": "Par. gr. 2140, 304r--306r"
+       "folios": "306r–307r",
+       "start": "306r",
+       "url": "https://gallica.bnf.fr/ark:/12148/btv1b11000302x/f332.image",
+       "raw": "Par. gr. 2140, 304r--306r",
+       "corrected": "Eight-month treatise. Compare φημὶ δισσὰς ἐφεξῆς κακοπαθείας."
       },
       {
        "city": "Paris",
        "shelfmark": "Par. gr. 2141",
-       "folios": "257v–259r",
-       "start": "257v",
-       "url": "https://gallica.bnf.fr/ark:/12148/btv1b10721650w/f264.image",
-       "raw": "Par. gr. 2141, 257v--259r"
+       "folios": "259r–260r",
+       "start": "259r",
+       "url": "https://gallica.bnf.fr/ark:/12148/btv1b10721650w/f265.image",
+       "raw": "Par. gr. 2141, 257v--259r",
+       "corrected": "Eight-month treatise. Compare φημὶ δισσὰς ἐφεξῆς κακοπαθείας."
       },
       {
        "city": "Paris",
        "shelfmark": "Par. gr. 2146",
-       "folios": "206v–207v",
-       "start": "206v",
-       "url": "https://gallica.bnf.fr/ark:/12148/btv1b107231101/f211.item",
-       "raw": "Par. gr. 2146, 206v--207v"
+       "folios": "207v–210v",
+       "start": "207v",
+       "url": "https://gallica.bnf.fr/ark:/12148/btv1b107231101/f212.item",
+       "raw": "Par. gr. 2146, 206v--207v",
+       "corrected": "Faint eight-month title above the large initial on the left page. Eight-month treatise. Compare φημὶ δισσὰς ἐφεξῆς κακοπαθείας."
       },
       {
        "city": "Vatikanstadt",
        "shelfmark": "Vat. gr. 276",
-       "folios": "122r–122v",
-       "start": "122r",
-       "url": "https://digi.vatlib.it/view/MSS_Vat.gr.276/0246",
-       "raw": "Vat. gr. 276, 122r--122v"
-      },
-      {
-       "city": "Venedig",
-       "shelfmark": "Marc. gr. 269",
-       "folios": "385r–387v",
-       "start": "385r",
-       "url": "http://www.internetculturale.it/jmms/iccuviewer/iccu.jsp?id=oai:193.206.197.121:18:VE0049:CSTOR.240.9919&teca=marciana&viewType=onepage&mediaType=image&objectIndex=781",
-       "raw": "Marc. gr. 269, 385r--387v"
+       "folios": "122v–123v",
+       "start": "122v",
+       "url": "https://digi.vatlib.it/view/MSS_Vat.gr.276/0247",
+       "raw": "Vat. gr. 276, 122r--122v",
+       "corrected": "The title is washed out. The opening φημὶ δισσὰς ἐφεξῆς κακοπαθείας agrees with Paris and Pinakes locates the work at 122v."
       }
      ],
      "date": "400--380",
@@ -25237,44 +25249,49 @@
      "translations_prep": null,
      "mss": [
       {
+       "city": "Venedig",
+       "shelfmark": "Marc. gr. 269",
+       "folios": "35v–37v",
+       "start": "35v",
+       "url": "https://www.internetculturale.it/jmms/iccuviewer/iccu.jsp?id=oai:193.206.197.121:18:VE0049:CSTOR.240.9919&teca=marciana&viewType=onepage&mediaType=image&objectIndex=80",
+       "raw": "Marc. gr. 269, 388r--389r",
+       "corrected": "The heading on generation follows the end of the preceding work. Περὶ γονῆς, Νόμος μὲν πάντα κρατύνει."
+      },
+      {
        "city": "Paris",
        "shelfmark": "Par. gr. 2140",
-       "folios": "306r–307r",
-       "start": "306r",
-       "url": "https://gallica.bnf.fr/ark:/12148/btv1b11000302x/f332.image",
-       "raw": "Par. gr. 2140, 306r--307r"
+       "folios": "28r–30r",
+       "start": "28r",
+       "url": "https://gallica.bnf.fr/ark:/12148/btv1b11000302x/f45.image",
+       "raw": "Par. gr. 2140, 306r--307r",
+       "corrected": "Περὶ γονῆς, Νόμος μὲν πάντα κρατύνει."
       },
       {
        "city": "Paris",
        "shelfmark": "Par. gr. 2141",
-       "folios": "259r–260r",
-       "start": "259r",
-       "url": "https://gallica.bnf.fr/ark:/12148/btv1b10721650w/f265.image",
-       "raw": "Par. gr. 2141, 259r--260r"
+       "folios": "25v–27v",
+       "start": "25v",
+       "url": "https://gallica.bnf.fr/ark:/12148/btv1b10721650w/f32.image",
+       "raw": "Par. gr. 2141, 259r--260r",
+       "corrected": "Περὶ γονῆς, Νόμος μὲν πάντα κρατύνει."
       },
       {
        "city": "Paris",
        "shelfmark": "Par. gr. 2146",
-       "folios": "207v–210v",
-       "start": "207v",
-       "url": "https://gallica.bnf.fr/ark:/12148/btv1b107231101/f212.item",
-       "raw": "Par. gr. 2146, 207v--210v"
+       "folios": "198v–201v",
+       "start": "198v",
+       "url": "https://gallica.bnf.fr/ark:/12148/btv1b107231101/f203.item",
+       "raw": "Par. gr. 2146, 207v--210v",
+       "corrected": "The heading on generation follows two ornaments on the left page. Περὶ γονῆς, Νόμος μὲν πάντα κρατύνει."
       },
       {
        "city": "Vatikanstadt",
        "shelfmark": "Vat. gr. 276",
-       "folios": "122v–124r",
-       "start": "122v",
-       "url": "https://digi.vatlib.it/view/MSS_Vat.gr.276/0247",
-       "raw": "Vat. gr. 276, 122v--124r"
-      },
-      {
-       "city": "Venedig",
-       "shelfmark": "Marc. gr. 269",
-       "folios": "388r–389r",
-       "start": "388r",
-       "url": "http://www.internetculturale.it/jmms/iccuviewer/iccu.jsp?id=oai:193.206.197.121:18:VE0049:CSTOR.240.9919&teca=marciana&viewType=onepage&mediaType=image&objectIndex=787",
-       "raw": "Marc. gr. 269, 388r--389r"
+       "folios": "117v–119r",
+       "start": "117v",
+       "url": "https://digi.vatlib.it/view/MSS_Vat.gr.276/0237",
+       "raw": "Vat. gr. 276, 122v--124r",
+       "corrected": "The title on generation sits above a large nu. Compare the Paris opening. Περὶ γονῆς, Νόμος μὲν πάντα κρατύνει."
       }
      ],
      "date": "430--420",
@@ -25506,44 +25523,49 @@
      "translations_prep": null,
      "mss": [
       {
+       "city": "Venedig",
+       "shelfmark": "Marc. gr. 269",
+       "folios": "38r–43v, 45r–47r",
+       "start": "38r",
+       "url": "https://www.internetculturale.it/jmms/iccuviewer/iccu.jsp?id=oai:193.206.197.121:18:VE0049:CSTOR.240.9919&teca=marciana&viewType=onepage&mediaType=image&objectIndex=85",
+       "raw": "Marc. gr. 269, 35v--37v",
+       "corrected": "The heading on the nature of the child is at the top left. Nature of the child, ἢν ἡ γονὴ μείνῃ ἀπ’ ἀμφοῖν."
+      },
+      {
        "city": "Paris",
        "shelfmark": "Par. gr. 2140",
-       "folios": "28r–30r",
-       "start": "28r",
-       "url": "https://gallica.bnf.fr/ark:/12148/btv1b11000302x/f45.image",
-       "raw": "Par. gr. 2140, 28r--30r"
+       "folios": "30r–38r",
+       "start": "30r",
+       "url": "https://gallica.bnf.fr/ark:/12148/btv1b11000302x/f48.image",
+       "raw": "Par. gr. 2140, 28r--30r",
+       "corrected": "Nature of the child, ἢν ἡ γονὴ μείνῃ ἀπ’ ἀμφοῖν."
       },
       {
        "city": "Paris",
        "shelfmark": "Par. gr. 2141",
-       "folios": "25v–27v",
-       "start": "25v",
-       "url": "https://gallica.bnf.fr/ark:/12148/btv1b10721650w/f32.image",
-       "raw": "Par. gr. 2141, 25v--27v"
+       "folios": "27v–35r",
+       "start": "27v",
+       "url": "https://gallica.bnf.fr/ark:/12148/btv1b10721650w/f34.image",
+       "raw": "Par. gr. 2141, 25v--27v",
+       "corrected": "Nature of the child, ἢν ἡ γονὴ μείνῃ ἀπ’ ἀμφοῖν."
       },
       {
        "city": "Paris",
        "shelfmark": "Par. gr. 2146",
-       "folios": "198v–201v",
-       "start": "198v",
-       "url": "https://gallica.bnf.fr/ark:/12148/btv1b107231101/f203.item",
-       "raw": "Par. gr. 2146, 198v--201v"
+       "folios": "187r–198v",
+       "start": "187r",
+       "url": "https://gallica.bnf.fr/ark:/12148/btv1b107231101/f191.item",
+       "raw": "Par. gr. 2146, 198v--201v",
+       "corrected": "The pale title is near the bottom of the right page. Nature of the child, ἢν ἡ γονὴ μείνῃ ἀπ’ ἀμφοῖν."
       },
       {
        "city": "Vatikanstadt",
        "shelfmark": "Vat. gr. 276",
-       "folios": "117v–119r",
-       "start": "117v",
-       "url": "https://digi.vatlib.it/view/MSS_Vat.gr.276/0237",
-       "raw": "Vat. gr. 276, 117v--119r"
-      },
-      {
-       "city": "Venedig",
-       "shelfmark": "Marc. gr. 269",
-       "folios": "35v–37v",
-       "start": "35v",
-       "url": "http://www.internetculturale.it/jmms/iccuviewer/iccu.jsp?id=oai:193.206.197.121:18:VE0049:CSTOR.240.9919&teca=marciana&viewType=onepage&mediaType=image&objectIndex=80",
-       "raw": "Marc. gr. 269, 35v--37v"
+       "folios": "111r–117r",
+       "start": "111r",
+       "url": "https://digi.vatlib.it/view/MSS_Vat.gr.276/0225",
+       "raw": "Vat. gr. 276, 117v--119r",
+       "corrected": "The title on the nature of the child precedes the large initial. Nature of the child, ἢν ἡ γονὴ μείνῃ ἀπ’ ἀμφοῖν."
       }
      ],
      "date": "430--420",
@@ -25741,44 +25763,49 @@
      "translations_prep": null,
      "mss": [
       {
+       "city": "Venedig",
+       "shelfmark": "Marc. gr. 269",
+       "folios": "38r–47r",
+       "start": "38r",
+       "url": "",
+       "raw": "Marc. gr. 269, 38r--47r",
+       "corrected": "Nature of the child begins here. The start of Diseases IV remains unlocated."
+      },
+      {
        "city": "Paris",
        "shelfmark": "Par. gr. 2140",
-       "folios": "30r–38r",
-       "start": "30r",
-       "url": "https://gallica.bnf.fr/ark:/12148/btv1b11000302x/f48.image",
-       "raw": "Par. gr. 2140, 30r--38r"
+       "folios": "106r–117r",
+       "start": "106r",
+       "url": "https://gallica.bnf.fr/ark:/12148/btv1b11000302x/f126.image",
+       "raw": "Par. gr. 2140, 30r--38r",
+       "corrected": "Diseases IV, Τοῦ ἀνθρώπου ἐς τὴν γένεσιν. The book opens inside the collective range for Diseases."
       },
       {
        "city": "Paris",
        "shelfmark": "Par. gr. 2141",
-       "folios": "27v–35r",
-       "start": "27v",
-       "url": "https://gallica.bnf.fr/ark:/12148/btv1b10721650w/f34.image",
-       "raw": "Par. gr. 2141, 27v--35r"
+       "folios": "98r–109r",
+       "start": "98r",
+       "url": "https://gallica.bnf.fr/ark:/12148/btv1b10721650w/f105.image",
+       "raw": "Par. gr. 2141, 27v--35r",
+       "corrected": "Diseases IV, Τοῦ ἀνθρώπου ἐς τὴν γένεσιν. The book opens inside the collective range for Diseases."
       },
       {
        "city": "Paris",
        "shelfmark": "Par. gr. 2146",
        "folios": "187r–198r",
        "start": "187r",
-       "url": "https://gallica.bnf.fr/ark:/12148/btv1b107231101/f191.item",
-       "raw": "Par. gr. 2146, 187r--198r"
+       "url": "",
+       "raw": "Par. gr. 2146, 187r--198r",
+       "corrected": "Nature of the child begins here. The start of Diseases IV remains unlocated."
       },
       {
        "city": "Vatikanstadt",
        "shelfmark": "Vat. gr. 276",
        "folios": "111r–117r",
        "start": "111r",
-       "url": "https://digi.vatlib.it/view/MSS_Vat.gr.276/0225",
-       "raw": "Vat. gr. 276, 111r--117r"
-      },
-      {
-       "city": "Venedig",
-       "shelfmark": "Marc. gr. 269",
-       "folios": "38r–47r",
-       "start": "38r",
-       "url": "http://www.internetculturale.it/jmms/iccuviewer/iccu.jsp?id=oai:193.206.197.121:18:VE0049:CSTOR.240.9919&teca=marciana&viewType=onepage&mediaType=image&objectIndex=85",
-       "raw": "Marc. gr. 269, 38r--47r"
+       "url": "",
+       "raw": "Vat. gr. 276, 111r--117r",
+       "corrected": "Nature of the child begins here. The start of Diseases IV remains unlocated."
       }
      ],
      "date": "400--350",
@@ -25972,18 +25999,47 @@
       {
        "city": "Paris",
        "shelfmark": "Par. gr. 2140",
-       "folios": "106r–117r",
-       "start": "106r",
-       "url": "https://gallica.bnf.fr/ark:/12148/btv1b11000302x/f126.image",
-       "raw": "Par. gr. 2140, 106r--117r"
+       "folios": "237v–291v",
+       "start": "237v",
+       "url": "https://gallica.bnf.fr/ark:/12148/btv1b11000302x/f258.image",
+       "raw": "Par. gr. 2140, 106r--117r",
+       "corrected": "Γυναικείων I, Τὰ δὲ ἀμφὶ γυναικείων νούσων."
       },
       {
        "city": "Paris",
        "shelfmark": "Par. gr. 2141",
-       "folios": "98r–109r",
-       "start": "98r",
-       "url": "https://gallica.bnf.fr/ark:/12148/btv1b10721650w/f105.image",
-       "raw": "Par. gr. 2141, 98r--109r"
+       "folios": "207v–248r",
+       "start": "207v",
+       "url": "https://gallica.bnf.fr/ark:/12148/btv1b10721650w/f214.image",
+       "raw": "Par. gr. 2141, 98r--109r",
+       "corrected": "Γυναικείων I, Τὰ δὲ ἀμφὶ γυναικείων νούσων."
+      },
+      {
+       "city": "Venedig",
+       "shelfmark": "Marc. gr. 269",
+       "folios": "298r–368v",
+       "start": "298r",
+       "url": "https://www.internetculturale.it/jmms/iccuviewer/iccu.jsp?id=oai:193.206.197.121:18:VE0049:CSTOR.240.9919&teca=marciana&viewType=onepage&mediaType=image&objectIndex=609",
+       "raw": "Marc. gr. 269, 298r--368v",
+       "corrected": "The title on sterility follows Women II in the left column. Sterility (Women III), Περὶ μὲν τῶν γινομένων τῇσι γυναιξίν. The former link opens Γυναικείων I."
+      },
+      {
+       "city": "Paris",
+       "shelfmark": "Par. gr. 2146",
+       "folios": "241v–307v",
+       "start": "241v",
+       "url": "https://gallica.bnf.fr/ark:/12148/btv1b107231101/f246.item",
+       "raw": "Par. gr. 2146, 241v--307v",
+       "corrected": "Women III follows Women II. Compare the opening words with the other copies. Sterility (Women III), Περὶ μὲν τῶν γινομένων τῇσι γυναιξίν. The former link opens Γυναικείων I."
+      },
+      {
+       "city": "Vatikanstadt",
+       "shelfmark": "Vat. gr. 276",
+       "folios": "141v–178v",
+       "start": "141v",
+       "url": "https://digi.vatlib.it/view/MSS_Vat.gr.276/0285",
+       "raw": "Vat. gr. 276, 141v--178v",
+       "corrected": "The title on sterility follows the end of Women II. Sterility (Women III), Περὶ μὲν τῶν γινομένων τῇσι γυναιξίν. The former link opens Γυναικείων I."
       }
      ],
      "date": "420--380",
@@ -26189,52 +26245,57 @@
      "translations_prep": null,
      "mss": [
       {
-       "city": "Paris",
-       "shelfmark": "Par. gr. 2140",
-       "folios": "237v–291v",
-       "start": "237v",
-       "url": "https://gallica.bnf.fr/ark:/12148/btv1b11000302x/f258.image",
-       "raw": "Par. gr. 2140, 237v--291v"
-      },
-      {
-       "city": "Paris",
-       "shelfmark": "Par. gr. 2141",
-       "folios": "207v–248r",
-       "start": "207v",
-       "url": "https://gallica.bnf.fr/ark:/12148/btv1b10721650w/f214.image",
-       "raw": "Par. gr. 2141, 207v--248r"
-      },
-      {
-       "city": "Paris",
-       "shelfmark": "Par. gr. 2146",
-       "folios": "241v–307v",
-       "start": "241v",
-       "url": "https://gallica.bnf.fr/ark:/12148/btv1b107231101/f246.item",
-       "raw": "Par. gr. 2146, 241v--307v"
-      },
-      {
-       "city": "Vatikanstadt",
-       "shelfmark": "Vat. gr. 276",
-       "folios": "141v–178v",
-       "start": "141v",
-       "url": "https://digi.vatlib.it/view/MSS_Vat.gr.276/0285",
-       "raw": "Vat. gr. 276, 141v--178v"
-      },
-      {
-       "city": "Venedig",
-       "shelfmark": "Marc. gr. 269",
-       "folios": "298r–368v",
-       "start": "298r",
-       "url": "http://www.internetculturale.it/jmms/iccuviewer/iccu.jsp?id=oai:193.206.197.121:18:VE0049:CSTOR.240.9919&teca=marciana&viewType=onepage&mediaType=image&objectIndex=609",
-       "raw": "Marc. gr. 269, 298r--368v"
-      },
-      {
        "city": "Wien",
        "shelfmark": "Vind. med. gr. 4",
        "folios": "241r–383v",
        "start": "241r",
        "url": "http://digital.onb.ac.at/RepViewer/viewer.faces?doc=DTL_6900034&order=485&view=SINGLE",
        "raw": "Vind. med. gr. 4, 241r--383v"
+      },
+      {
+       "city": "Venedig",
+       "shelfmark": "Marc. gr. 269",
+       "folios": "368v–379r",
+       "start": "368v",
+       "url": "https://www.internetculturale.it/jmms/iccuviewer/iccu.jsp?id=oai:193.206.197.121:18:VE0049:CSTOR.240.9919&teca=marciana&viewType=onepage&mediaType=image&objectIndex=748",
+       "raw": "Marc. gr. 269, 298r--368v",
+       "corrected": "The title on sterility follows Women II in the left column. Sterility (Women III), Περὶ μὲν τῶν γινομένων τῇσι γυναιξίν. The former link opens Γυναικείων I."
+      },
+      {
+       "city": "Paris",
+       "shelfmark": "Par. gr. 2140",
+       "folios": "291v–300r",
+       "start": "291v",
+       "url": "https://gallica.bnf.fr/ark:/12148/btv1b11000302x/f318.image",
+       "raw": "Par. gr. 2140, 237v--291v",
+       "corrected": "Sterility (Women III), Περὶ μὲν τῶν γινομένων τῇσι γυναιξίν."
+      },
+      {
+       "city": "Paris",
+       "shelfmark": "Par. gr. 2141",
+       "folios": "248r–254r",
+       "start": "248r",
+       "url": "https://gallica.bnf.fr/ark:/12148/btv1b10721650w/f254.image",
+       "raw": "Par. gr. 2141, 207v--248r",
+       "corrected": "Sterility (Women III), Περὶ μὲν τῶν γινομένων τῇσι γυναιξίν."
+      },
+      {
+       "city": "Paris",
+       "shelfmark": "Par. gr. 2146",
+       "folios": "307v–317v",
+       "start": "307v",
+       "url": "https://gallica.bnf.fr/ark:/12148/btv1b107231101/f314.item",
+       "raw": "Par. gr. 2146, 241v--307v",
+       "corrected": "Women III follows Women II. Compare the opening words with the other copies. Sterility (Women III), Περὶ μὲν τῶν γινομένων τῇσι γυναιξίν. The former link opens Γυναικείων I."
+      },
+      {
+       "city": "Vatikanstadt",
+       "shelfmark": "Vat. gr. 276",
+       "folios": "178v–184v",
+       "start": "178v",
+       "url": "https://digi.vatlib.it/view/MSS_Vat.gr.276/0359",
+       "raw": "Vat. gr. 276, 141v--178v",
+       "corrected": "The title on sterility follows the end of Women II. Sterility (Women III), Περὶ μὲν τῶν γινομένων τῇσι γυναιξίν. The former link opens Γυναικείων I."
       }
      ],
      "date": "420--380",
@@ -26456,44 +26517,49 @@
      "translations_prep": null,
      "mss": [
       {
+       "city": "Venedig",
+       "shelfmark": "Marc. gr. 269",
+       "folios": "389r–390r",
+       "start": "389r",
+       "url": "https://www.internetculturale.it/jmms/iccuviewer/iccu.jsp?id=oai:193.206.197.121:18:VE0049:CSTOR.240.9919&teca=marciana&viewType=onepage&mediaType=image&objectIndex=789",
+       "raw": "Marc. gr. 269, 368v--379r",
+       "corrected": "The heading on maidens follows the end of the eight-month treatise. Περὶ παρθενίων, Ἀρχή μοι τῆς ξυνθέσιος."
+      },
+      {
        "city": "Paris",
        "shelfmark": "Par. gr. 2140",
-       "folios": "291v–300r",
-       "start": "291v",
-       "url": "https://gallica.bnf.fr/ark:/12148/btv1b11000302x/f318.image",
-       "raw": "Par. gr. 2140, 291v--300r"
+       "folios": "307r–308r",
+       "start": "307r",
+       "url": "https://gallica.bnf.fr/ark:/12148/btv1b11000302x/f333.image",
+       "raw": "Par. gr. 2140, 291v--300r",
+       "corrected": "Περὶ παρθενίων, Ἀρχή μοι τῆς ξυνθέσιος."
       },
       {
        "city": "Paris",
        "shelfmark": "Par. gr. 2141",
-       "folios": "248r–254r",
-       "start": "248r",
-       "url": "https://gallica.bnf.fr/ark:/12148/btv1b10721650w/f254.image",
-       "raw": "Par. gr. 2141, 248r--254r"
+       "folios": "260r–260v",
+       "start": "260r",
+       "url": "https://gallica.bnf.fr/ark:/12148/btv1b10721650w/f266.image",
+       "raw": "Par. gr. 2141, 248r--254r",
+       "corrected": "Περὶ παρθενίων, Ἀρχή μοι τῆς ξυνθέσιος."
       },
       {
        "city": "Paris",
        "shelfmark": "Par. gr. 2146",
-       "folios": "307v–317v",
-       "start": "307v",
-       "url": "https://gallica.bnf.fr/ark:/12148/btv1b107231101/f314.item",
-       "raw": "Par. gr. 2146, 307v--317v"
+       "folios": "210v–211r",
+       "start": "210v",
+       "url": "https://gallica.bnf.fr/ark:/12148/btv1b107231101/f215.item",
+       "raw": "Par. gr. 2146, 307v--317v",
+       "corrected": "The heading on maidens and the first line follow the eight-month treatise. Περὶ παρθενίων, Ἀρχή μοι τῆς ξυνθέσιος."
       },
       {
        "city": "Vatikanstadt",
        "shelfmark": "Vat. gr. 276",
-       "folios": "178v–184v",
-       "start": "178v",
-       "url": "https://digi.vatlib.it/view/MSS_Vat.gr.276/0359",
-       "raw": "Vat. gr. 276, 178v--184v"
-      },
-      {
-       "city": "Venedig",
-       "shelfmark": "Marc. gr. 269",
-       "folios": "368v–379r",
-       "start": "368v",
-       "url": "http://www.internetculturale.it/jmms/iccuviewer/iccu.jsp?id=oai:193.206.197.121:18:VE0049:CSTOR.240.9919&teca=marciana&viewType=onepage&mediaType=image&objectIndex=748",
-       "raw": "Marc. gr. 269, 368v--379r"
+       "folios": "124r–124v",
+       "start": "124r",
+       "url": "https://digi.vatlib.it/view/MSS_Vat.gr.276/0250",
+       "raw": "Vat. gr. 276, 178v--184v",
+       "corrected": "The first line matches the Paris copy after a faint gap. Compare Ἀρχή μοι τῆς ξυνθέσιος."
       }
      ],
      "date": "420--380",
@@ -26677,44 +26743,58 @@
      "translations_prep": null,
      "mss": [
       {
+       "city": "Venedig",
+       "shelfmark": "Marc. gr. 269",
+       "folios": "379v–385r",
+       "start": "379v",
+       "url": "https://www.internetculturale.it/jmms/iccuviewer/iccu.jsp?id=oai:193.206.197.121:18:VE0049:CSTOR.240.9919&teca=marciana&viewType=onepage&mediaType=image&objectIndex=770",
+       "raw": "Marc. gr. 269, 389r--390r",
+       "corrected": "The title on superfetation is at the top of the left column. Superfetation, ὁκόταν ἐπικυΐσκηται γυνή."
+      },
+      {
        "city": "Paris",
        "shelfmark": "Par. gr. 2140",
-       "folios": "307r–308r",
-       "start": "307r",
-       "url": "https://gallica.bnf.fr/ark:/12148/btv1b11000302x/f333.image",
-       "raw": "Par. gr. 2140, 307r--308r"
+       "folios": "300r–304r",
+       "start": "300r",
+       "url": "https://gallica.bnf.fr/ark:/12148/btv1b11000302x/f326.image",
+       "raw": "Par. gr. 2140, 307r--308r",
+       "corrected": "Superfetation, ὁκόταν ἐπικυΐσκηται γυνή."
       },
       {
        "city": "Paris",
        "shelfmark": "Par. gr. 2141",
-       "folios": "260r–260v",
-       "start": "260r",
-       "url": "https://gallica.bnf.fr/ark:/12148/btv1b10721650w/f266.image",
-       "raw": "Par. gr. 2141, 260r--260v"
+       "folios": "254r–257v",
+       "start": "254r",
+       "url": "https://gallica.bnf.fr/ark:/12148/btv1b10721650w/f260.image",
+       "raw": "Par. gr. 2141, 260r--260v",
+       "corrected": "Superfetation, ὁκόταν ἐπικυΐσκηται γυνή."
       },
       {
        "city": "Paris",
        "shelfmark": "Par. gr. 2146",
-       "folios": "210v–211r",
-       "start": "210v",
-       "url": "https://gallica.bnf.fr/ark:/12148/btv1b107231101/f215.item",
-       "raw": "Par. gr. 2146, 210v--211r"
+       "folios": "201v–206v",
+       "start": "201v",
+       "url": "https://gallica.bnf.fr/ark:/12148/btv1b107231101/f206.item",
+       "raw": "Par. gr. 2146, 210v--211r",
+       "corrected": "The heading is faint. The first line also appears in both Vatican passages. Superfetation, ὁκόταν ἐπικυΐσκηται γυνή."
       },
       {
        "city": "Vatikanstadt",
        "shelfmark": "Vat. gr. 276",
-       "folios": "124r–124v",
-       "start": "124r",
-       "url": "https://digi.vatlib.it/view/MSS_Vat.gr.276/0250",
-       "raw": "Vat. gr. 276, 124r--124v"
+       "folios": "119r–122r",
+       "start": "119r",
+       "url": "https://digi.vatlib.it/view/MSS_Vat.gr.276/0240",
+       "raw": "Vat. gr. 276, 124r--124v",
+       "corrected": "Superfetation, ὁκόταν ἐπικυΐσκηται γυνή. First occurrence, also listed by Pinakes."
       },
       {
-       "city": "Venedig",
-       "shelfmark": "Marc. gr. 269",
-       "folios": "389r–390r",
-       "start": "389r",
-       "url": "http://www.internetculturale.it/jmms/iccuviewer/iccu.jsp?id=oai:193.206.197.121:18:VE0049:CSTOR.240.9919&teca=marciana&viewType=onepage&mediaType=image&objectIndex=789",
-       "raw": "Marc. gr. 269, 389r--390r"
+       "city": "Vatikanstadt",
+       "shelfmark": "Vat. gr. 276",
+       "folios": "184v–187v",
+       "start": "184v",
+       "url": "https://digi.vatlib.it/view/MSS_Vat.gr.276/0371",
+       "raw": "Vat. gr. 276, 184v--187v",
+       "corrected": "Superfetation, ὁκόταν ἐπικυΐσκηται γυνή. Second occurrence in Pinakes. Reassign this second witness to De superfetatione."
       }
      ],
      "date": "340--330",
@@ -26898,52 +26978,49 @@
      "translations_prep": null,
      "mss": [
       {
+       "city": "Venedig",
+       "shelfmark": "Marc. gr. 269",
+       "folios": "297r–298r",
+       "start": "297r",
+       "url": "https://www.internetculturale.it/jmms/iccuviewer/iccu.jsp?id=oai:193.206.197.121:18:VE0049:CSTOR.240.9919&teca=marciana&viewType=onepage&mediaType=image&objectIndex=607",
+       "raw": "Marc. gr. 269, 379v--385r",
+       "corrected": "The title on excision follows the end of De officina medici. Heading on excision of the foetus, Περὶ ἐγκατατομῆς ἐμβρύου."
+      },
+      {
        "city": "Paris",
        "shelfmark": "Par. gr. 2140",
-       "folios": "300r–304r",
-       "start": "300r",
-       "url": "https://gallica.bnf.fr/ark:/12148/btv1b11000302x/f326.image",
-       "raw": "Par. gr. 2140, 300r--304r"
+       "folios": "237r–237v",
+       "start": "237r",
+       "url": "https://gallica.bnf.fr/ark:/12148/btv1b11000302x/f257.image",
+       "raw": "Par. gr. 2140, 300r--304r",
+       "corrected": "Heading on excision of the foetus, Περὶ ἐγκατατομῆς ἐμβρύου."
       },
       {
        "city": "Paris",
        "shelfmark": "Par. gr. 2141",
-       "folios": "254r–257v",
-       "start": "254r",
-       "url": "https://gallica.bnf.fr/ark:/12148/btv1b10721650w/f260.image",
-       "raw": "Par. gr. 2141, 254r--257v"
+       "folios": "207r–207v",
+       "start": "207r",
+       "url": "https://gallica.bnf.fr/ark:/12148/btv1b10721650w/f213.image",
+       "raw": "Par. gr. 2141, 254r--257v",
+       "corrected": "Heading on excision of the foetus, Περὶ ἐγκατατομῆς ἐμβρύου."
       },
       {
        "city": "Paris",
        "shelfmark": "Par. gr. 2146",
-       "folios": "201v–206v",
-       "start": "201v",
-       "url": "https://gallica.bnf.fr/ark:/12148/btv1b107231101/f206.item",
-       "raw": "Par. gr. 2146, 201v--206v"
+       "folios": "318r–318v",
+       "start": "318r",
+       "url": "https://gallica.bnf.fr/ark:/12148/btv1b107231101/f324.item",
+       "raw": "Par. gr. 2146, 201v--206v",
+       "corrected": "The heading on excision is at the top of the right page. Heading on excision of the foetus, Περὶ ἐγκατατομῆς ἐμβρύου."
       },
       {
        "city": "Vatikanstadt",
        "shelfmark": "Vat. gr. 276",
-       "folios": "119r–122r",
-       "start": "119r",
-       "url": "https://digi.vatlib.it/view/MSS_Vat.gr.276/0240",
-       "raw": "Vat. gr. 276, 119r--122r"
-      },
-      {
-       "city": "Vatikanstadt",
-       "shelfmark": "Vat. gr. 276",
-       "folios": "184v–187v",
-       "start": "184v",
-       "url": "https://digi.vatlib.it/view/MSS_Vat.gr.276/0371",
-       "raw": "Vat. gr. 276, 184v--187v"
-      },
-      {
-       "city": "Venedig",
-       "shelfmark": "Marc. gr. 269",
-       "folios": "379v–385r",
-       "start": "379v",
-       "url": "http://www.internetculturale.it/jmms/iccuviewer/iccu.jsp?id=oai:193.206.197.121:18:VE0049:CSTOR.240.9919&teca=marciana&viewType=onepage&mediaType=image&objectIndex=770",
-       "raw": "Marc. gr. 269, 379v--385r"
+       "folios": "187v–188r",
+       "start": "187v",
+       "url": "https://digi.vatlib.it/view/MSS_Vat.gr.276/0377",
+       "raw": "Vat. gr. 276, 119r--122r",
+       "corrected": "Heading on excision of the foetus, Περὶ ἐγκατατομῆς ἐμβρύου. Below the end of the second copy of Superfetation."
       }
      ],
      "date": "425--375",
@@ -27143,44 +27220,49 @@
      "translations_prep": null,
      "mss": [
       {
+       "city": "Venedig",
+       "shelfmark": "Marc. gr. 269",
+       "folios": "297r–298r",
+       "start": "297r",
+       "url": "",
+       "raw": "Marc. gr. 269, 297r--298r",
+       "corrected": "This is the excision text. Anatomy has not been located."
+      },
+      {
        "city": "Paris",
        "shelfmark": "Par. gr. 2140",
        "folios": "237r–237v",
        "start": "237r",
-       "url": "https://gallica.bnf.fr/ark:/12148/btv1b11000302x/f257.image",
-       "raw": "Par. gr. 2140, 237r--237v"
+       "url": "",
+       "raw": "Par. gr. 2140, 237r--237v",
+       "corrected": "This is the excision text. Anatomy has not been located."
       },
       {
        "city": "Paris",
        "shelfmark": "Par. gr. 2141",
        "folios": "207r–v",
        "start": "207r",
-       "url": "https://gallica.bnf.fr/ark:/12148/btv1b10721650w/f213.image",
-       "raw": "Par. gr. 2141, 207r--v"
+       "url": "",
+       "raw": "Par. gr. 2141, 207r--v",
+       "corrected": "This is the excision text. Anatomy has not been located."
       },
       {
        "city": "Paris",
        "shelfmark": "Par. gr. 2146",
-       "folios": "318r–318v",
-       "start": "318r",
-       "url": "https://gallica.bnf.fr/ark:/12148/btv1b107231101/f324.item",
-       "raw": "Par. gr. 2146, 318r--318v"
+       "folios": "333v–334r",
+       "start": "333v",
+       "url": "https://gallica.bnf.fr/ark:/12148/btv1b107231101/f340.item",
+       "raw": "Par. gr. 2146, 318r--318v",
+       "corrected": "The short title on anatomy appears in the left page text. Περὶ ἀνατομῆς, Ἀρτηρίη ἐξ ἑκατέρου φαρυγγέθρου."
       },
       {
        "city": "Vatikanstadt",
        "shelfmark": "Vat. gr. 276",
-       "folios": "187v–188r",
-       "start": "187v",
-       "url": "https://digi.vatlib.it/view/MSS_Vat.gr.276/0377",
-       "raw": "Vat. gr. 276, 187v--188r"
-      },
-      {
-       "city": "Venedig",
-       "shelfmark": "Marc. gr. 269",
-       "folios": "297r–298r",
-       "start": "297r",
-       "url": "http://www.internetculturale.it/jmms/iccuviewer/iccu.jsp?id=oai:193.206.197.121:18:VE0049:CSTOR.240.9919&teca=marciana&viewType=onepage&mediaType=image&objectIndex=607",
-       "raw": "Marc. gr. 269, 297r--298r"
+       "folios": "196v",
+       "start": "196v",
+       "url": "https://digi.vatlib.it/view/MSS_Vat.gr.276/0395",
+       "raw": "Vat. gr. 276, 187v--188r",
+       "corrected": "Περὶ ἀνατομῆς, Ἀρτηρίη ἐξ ἑκατέρου φαρυγγέθρου. Mid-page, before the heading for Letters."
       }
      ],
      "date": "425--300",
@@ -27378,18 +27460,20 @@
       {
        "city": "Paris",
        "shelfmark": "Par. gr. 2146",
-       "folios": "333v–334r",
-       "start": "333v",
-       "url": "https://gallica.bnf.fr/ark:/12148/btv1b107231101/f340.item",
-       "raw": "Par. gr. 2146, 333v--334r"
+       "folios": "227v–228v",
+       "start": "227v",
+       "url": "https://gallica.bnf.fr/ark:/12148/btv1b107231101/f232.item",
+       "raw": "Par. gr. 2146, 333v--334r",
+       "corrected": "Dentition, Τὰ φύσει εὔτροφα τῶν παιδίων. On the left, near the foot."
       },
       {
        "city": "Vatikanstadt",
        "shelfmark": "Vat. gr. 276",
-       "folios": "196v",
-       "start": "196v",
-       "url": "https://digi.vatlib.it/view/MSS_Vat.gr.276/0395",
-       "raw": "Vat. gr. 276, 196v"
+       "folios": "133v–134r",
+       "start": "133v",
+       "url": "https://digi.vatlib.it/view/MSS_Vat.gr.276/0269",
+       "raw": "Vat. gr. 276, 196v",
+       "corrected": "The heading on dentition comes after the end of Nature of Woman. Dentition, Τὰ φύσει εὔτροφα τῶν παιδίων."
       }
      ],
      "date": "325--300",
@@ -27579,18 +27663,20 @@
       {
        "city": "Paris",
        "shelfmark": "Par. gr. 2146",
-       "folios": "227v–228v",
-       "start": "227v",
-       "url": "https://gallica.bnf.fr/ark:/12148/btv1b107231101/f232.item",
-       "raw": "Par. gr. 2146, 227v--228v"
+       "folios": "331r–333v",
+       "start": "331r",
+       "url": "https://gallica.bnf.fr/ark:/12148/btv1b107231101/f337.item",
+       "raw": "Par. gr. 2146, 227v--228v",
+       "corrected": "The heading on glands appears below the close of the preceding text. Heading on glands, Περὶ ἀδένων."
       },
       {
        "city": "Vatikanstadt",
        "shelfmark": "Vat. gr. 276",
-       "folios": "133v–134r",
-       "start": "133v",
-       "url": "https://digi.vatlib.it/view/MSS_Vat.gr.276/0269",
-       "raw": "Vat. gr. 276, 133v--134r"
+       "folios": "195r–196v",
+       "start": "195r",
+       "url": "https://digi.vatlib.it/view/MSS_Vat.gr.276/0392",
+       "raw": "Vat. gr. 276, 133v--134r",
+       "corrected": "The title on glands follows the end of the work on fleshes. Heading on glands, Περὶ ἀδένων."
       }
      ],
      "date": "380--390",
@@ -27804,18 +27890,20 @@
       {
        "city": "Paris",
        "shelfmark": "Par. gr. 2146",
-       "folios": "331r–333v",
-       "start": "331r",
-       "url": "https://gallica.bnf.fr/ark:/12148/btv1b107231101/f337.item",
-       "raw": "Par. gr. 2146, 331r--333v"
+       "folios": "326r–331r",
+       "start": "326r",
+       "url": "https://gallica.bnf.fr/ark:/12148/btv1b107231101/f332.item",
+       "raw": "Par. gr. 2146, 331r--333v",
+       "corrected": "The title on fleshes is at the top of the right page. Περὶ σαρκῶν, Ἐγὼ τὰ μέχρι τοῦ λόγου τούτου."
       },
       {
        "city": "Vatikanstadt",
        "shelfmark": "Vat. gr. 276",
-       "folios": "195r–196v",
-       "start": "195r",
-       "url": "https://digi.vatlib.it/view/MSS_Vat.gr.276/0392",
-       "raw": "Vat. gr. 276, 195r--196v"
+       "folios": "192r–195r",
+       "start": "192r",
+       "url": "https://digi.vatlib.it/view/MSS_Vat.gr.276/0386",
+       "raw": "Vat. gr. 276, 195r--196v",
+       "corrected": "Περὶ σαρκῶν, Ἐγὼ τὰ μέχρι τοῦ λόγου τούτου. Lower part, following the end of Heart."
       }
      ],
      "date": "450--400",
@@ -28021,16 +28109,18 @@
        "shelfmark": "Par. gr. 2146",
        "folios": "326r–331r",
        "start": "326r",
-       "url": "https://gallica.bnf.fr/ark:/12148/btv1b107231101/f332.item",
-       "raw": "Par. gr. 2146, 326r--331r"
+       "url": "",
+       "raw": "Par. gr. 2146, 326r--331r",
+       "corrected": "Fleshes begins here. No separate opening for Weeks established."
       },
       {
        "city": "Vatikanstadt",
        "shelfmark": "Vat. gr. 276",
        "folios": "192r–195r",
        "start": "192r",
-       "url": "https://digi.vatlib.it/view/MSS_Vat.gr.276/0386",
-       "raw": "Vat. gr. 276, 192r--195r"
+       "url": "",
+       "raw": "Vat. gr. 276, 192r--195r",
+       "corrected": "Fleshes begins here. No separate opening for Weeks established."
       }
      ],
      "date": "500--[AD 100]",
@@ -31679,14 +31769,6 @@
        "raw": "Vat. gr. 280, fol. 212--220v"
       },
       {
-       "city": "Vatikanstadt",
-       "shelfmark": "Vat. gr. 292",
-       "folios": "128–179",
-       "start": "128",
-       "url": "https://digi.vatlib.it/view/MSS_Vat.gr.292/0128",
-       "raw": "Vat. gr. 292, fol. 128--179"
-      },
-      {
        "city": "Wien",
        "shelfmark": "Med. gr. 45",
        "folios": "1–28",
@@ -31702,6 +31784,15 @@
        "url": "https://archive.org/details/4725697.med.yale.edu/page/n3",
        "raw": "Yale Med. Libr. 33, fol. 1--113v",
        "corrected": "city name"
+      },
+      {
+       "city": "Vatikanstadt",
+       "shelfmark": "Vat. gr. 292",
+       "folios": "128–179",
+       "start": "128",
+       "url": "https://digi.vatlib.it/view/MSS_Vat.gr.292/0139",
+       "raw": "Vat. gr. 292, fol. 128--179",
+       "corrected": "The original shows 117r. The right page is numbered 128 and contains a fresh opening. The next spread shows 129r. Pinakes starts at 128."
       }
      ],
      "date": "",

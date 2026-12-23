@@ -6,6 +6,7 @@ import re
 import unittest
 from collections import Counter
 from kuhn import DATA
+import openings
 
 DOCS = DATA.parent / 'docs'
 WORKS = json.loads((DATA / 'passages.json').read_text())['works']
@@ -38,7 +39,23 @@ class PageTest(unittest.TestCase):
 
     def test_audit(self):
         with (DATA / 'ms-audit.csv').open() as f:
-            expected = Counter(r['url'] for r in csv.DictReader(f) if r['action'] != 'held')
+            baseline = {openings.key(r):r for r in csv.DictReader(f) if r['action'] != 'held'}
+        expected = Counter(r['url'] for r in baseline.values())
+        catalogue = json.loads((DOCS/'catalogue.json').read_text())
+        works = {w['id']:w for a in catalogue['authors'] for w in a['works']}
+        for edit in openings.corrections():
+            original = baseline.pop(openings.key(edit))
+            expected[original['url']] -= 1
+            if edit.get('hold'):
+                self.assertFalse(any(m['url'] == original['url'] for m in works[edit['work']]['mss']))
+                continue
+            for dest in [edit['replace']] + ([edit['add']] if 'add' in edit else []):
+                expected[dest['url']] += 1
+                self.assertTrue(any(m['shelfmark'] == edit['shelfmark'] and
+                                    all(m[k] == dest[k] for k in ('url','start','folios'))
+                                    for m in works[dest['work']]['mss']), dest)
+        copies = [m['start'] for m in works['hippocrates-047']['mss'] if m['shelfmark']=='Vat. gr. 276']
+        self.assertCountEqual(copies, ['119r','184v'])
         for pattern in ['authors/*.html', 'manuscripts.html']:
             actual = Counter(html.unescape(link) for file in DOCS.glob(pattern)
                              for link in re.findall(r'class="go" href="([^"]+)"', file.read_text()))

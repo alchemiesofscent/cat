@@ -15,7 +15,7 @@ function suggestedScan(from,to,scan,sides){
 }
 function observationsOf(r){return decisions.get(r.id)?.observations||[]}
 function canObserve(){
-  return !current?.verified && (session?session.ready&&!session.pending:opened);
+  return !resolved(current) && (session?session.ready&&!session.pending:opened);
 }
 function currentImage(){
   return session?.pages[session.index]?.src||'';
@@ -94,7 +94,7 @@ function updateReading(){
   const target=leafIndex(folio(current)),old=decisions.get(current.id);
   const match=target!==null&&parts.some(p=>leafIndex(p)===target);
   const url=activeScan();
-  const confirmLink=match&&url&&!old?.status&&!old?.url;
+  const confirmLink=!current.workCheck&&match&&url&&!old?.status&&!old?.url;
   $('outcome').textContent=confirmLink?
     (url===current.url?'Confirms this link':'Proposes this scan as a correction')+' and moves to the next witness.':
     'Saves the reading and moves to the next witness.';

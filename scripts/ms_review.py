@@ -9,6 +9,7 @@ from functools import lru_cache
 from urllib.parse import urlparse, parse_qs
 
 import build as b
+import openings
 from folio_auto import canvases, get_json, label
 
 HERE = b.ROOT / 'editorial'
@@ -144,7 +145,57 @@ def library_match(entry, work, shelf, url, target):
     return selected == [entry['selector']] and entry['label'] == expected
 
 
+def review_rows():
+    # Keep every historical task ID, including any that now have a replacement.
+    # A previously numbered page can also need an independent text check.
+    with AUDIT.open() as f:
+        return [r for r in csv.DictReader(f) if r['folio'] == 'unchecked folio' or
+                b.ORIGINAL_OPENINGS.get(openings.key(r), (None, {}))[1].get('hold')]
+
+
+def apply_reading(record, reading):
+    """Match the exact work, folio and landing image. Text alone never certifies a leaf."""
+    if (any(record[k] != reading[k] for k in ('id','work','shelf','target','url')) or
+            record.get('images', ['', ''])[1] != reading['image'] or record['verified']
+            or record.get('vision') or record.get('workCheck') or record.get('replacement')
+            or record['conflict'] or not reading['evidence']):
+        raise ValueError('Stale or conflicting reading for ' + record['id'])
+    kind, source, note = (reading[k] for k in ('kind', 'source', 'evidence'))
+    if kind == 'index':
+        # The range starts on this precise canvas even when the pastedowns repeat 1r.
+        manifest = record['metadata']
+        prefix, page = record['url'].rsplit('/', 1)
+        if (not source.startswith(manifest.removesuffix('manifest.json') + 'range/')
+                or not manifest.startswith('https://digi.vatlib.it/iiif/')
+                or reading['canvas'] != manifest.removesuffix('manifest.json') + f"canvas/p{record['position']:04d}"
+                or reading['canvas'] != prefix.replace('/view/', '/iiif/') + '/canvas/p' + page
+                or start(record['label']) != start(record['target'])
+                or start(note.removeprefix('p. ').split()[0]) != start(record['target'])):
+            raise ValueError('Mismatched Vatican range ' + source)
+        record.update(verified=True, verification='Vatican structural index',
+                      libraryIndex=manifest, heading=note, rangeId=source, numberedPage=note.startswith('p. '))
+    elif kind == 'contents':
+        if (source != 'https://digi.ub.uni-heidelberg.de/diglit/bav_pal_gr_199'
+                or record['shelf'] != 'Vat. Pal. gr. 199'
+                or record['url'] != source + '/' + reading['selector']
+                or start(note) != start(record['target'])):
+            raise ValueError('Mismatched Heidelberg entry')
+        record.update(verified=True, verification='Heidelberg contents index',
+                      libraryIndex=source, label=note.split()[0], heading=note)
+    elif kind in ('opening', 'leaf', 'rectos'):
+        if kind == 'rectos' and source not in record['images'][::2]:
+            raise ValueError('Neighboring scan changed for ' + record['id'])
+        record['vision'] = dict(kind=kind, evidence=note, source=source)
+    else:
+        raise ValueError('Unknown reading type ' + kind)
+
+
 def reconcile(rows, scans):
+    with (HERE/'scan-readings.csv').open() as f:
+        entries = list(csv.DictReader(f))
+    inspected = {e['id']:e for e in entries}
+    if len(inspected) != len(entries):
+        raise ValueError('Duplicate scan reading')
     with (HERE/'vision-spreads.csv').open() as f:
         readings = {x['image']: x for x in csv.DictReader(f)}
     b.only_folio_linked()
@@ -165,7 +216,9 @@ def reconcile(rows, scans):
     for r in rows:
         wid, shelf, target, url = (r[n] for n in ('work','shelfmark','start','url'))
         work = works[wid]
-        witness, = [m for m in work['mss'] if (m['shelfmark'],m['start']) == (shelf,target)]
+        witness, edit = b.ORIGINAL_OPENINGS.get(openings.key(r), (None, {}))
+        if witness is None:
+            witness, = [m for m in work['mss'] if (m['shelfmark'],m['start']) == (shelf,target)]
         key = b.ms_key(witness['city'], shelf)
         hits = [x for x in b.PK_BY_WORK[wid] if key and
                 b.ms_key(x['city'], x['fonds']+' '+x['cote']) == key]
@@ -215,15 +268,25 @@ def reconcile(rows, scans):
                    target=target, folios=witness['folios'], url=url, metadata=r['metadata'],
                    cotes=ids, other=other, conflict=conflict, ranges=ranges, status=status, linked=linked, verified=verified, verification=verification,
                    sigla=sigla, **item)
-        match = vision_match(record, readings)
+        match = None if edit else vision_match(record, readings)
         if match:
             record['vision'] = match
+        if edit:
+            record.pop('workCheck', None)
+            record.update(verified=False, verification='')
+            if edit.get('hold'):
+                record['workCheck'] = dict(note=edit['reason'])
+            else:
+                record['replacement'] = dict(edit['replace'], note=edit['reason'])
+        if uid in inspected:
+            apply_reading(record, inspected.pop(uid))
         yield record
+    if inspected:
+        raise ValueError(f"Unmatched scan readings: {sorted(inspected)}")
 
 
 def main():
-    with AUDIT.open() as f:
-        rows = [r for r in csv.DictReader(f) if r['folio']=='unchecked folio']
+    rows = review_rows()
     if '--refresh' in sys.argv:
         scans = {}
         for r in sorted(rows, key=lambda x:x['metadata']):
@@ -233,16 +296,18 @@ def main():
             raise ValueError('Lost scan metadata. Check the manifest cache before replacing the snapshot.')
         INDEX.write_text(json.dumps(scans, indent=1, ensure_ascii=False)+'\n')
     records = list(reconcile(rows, json.loads(INDEX.read_text())))
-    records.sort(key=lambda r:(r['verified'], not r['sigla'], not r['conflict'], r['city'], r['shelf'], r['work']))
+    records.sort(key=lambda r:(r['verified'] or 'replacement' in r, not r['sigla'], not r['conflict'], r['city'], r['shelf'], r['work']))
     print(Counter(r['status'] for r in records))
     print('Verified', sum(r['verified'] for r in records), 'with images', sum('images' in r for r in records))
     with (HERE/'pinakes-review.csv').open('w', newline='') as f:
         writer = csv.writer(f, lineterminator='\n')
-        writer.writerow('id work shelf target cotes ranges status same_digital_object canvas_label occurrences check_label verified url verification'.split())
+        writer.writerow('id work shelf target cotes ranges status same_digital_object canvas_label occurrences check_label verified url verification replacement_work replacement_start replacement_url'.split())
         for r in records:
+            dest = r.get('replacement', {})
             writer.writerow([r['id'],r['work'],r['shelf'],r['target'],' | '.join(r['cotes']),
                              ' | '.join(r['ranges']),r['status'],r['linked'],r.get('label',''),
-                             r.get('occurrences',''),r['conflict'],r['verified'],r['url'],r['verification']])
+                             r.get('occurrences',''),r['conflict'],r['verified'],r['url'],r['verification'],
+                             dest.get('work',''),dest.get('start',''),dest.get('url','')])
     data = json.dumps(dict(records=records, retrieved=b.PK['retrieved']),ensure_ascii=False).replace('<','\\u003c')
     output = b.ROOT/'cache'/'folio-review.html'
     output.parent.mkdir(exist_ok=True)

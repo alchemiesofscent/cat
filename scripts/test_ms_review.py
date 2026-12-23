@@ -1,9 +1,8 @@
 """Offline regression tests for the editorial review packet."""
-import csv
 import json
 import unittest
 from collections import Counter
-from ms_review import AUDIT, INDEX, compare, library_match, reconcile, vision_match
+from ms_review import review_rows, apply_reading, INDEX, compare, library_match, reconcile, vision_match
 
 
 class ReviewTest(unittest.TestCase):
@@ -49,31 +48,49 @@ class ReviewTest(unittest.TestCase):
         self.assertEqual(compare('', ['003-20']), 'Unclear')
         self.assertEqual(compare('2', []), 'No witness')
 
+    def test_reading_requires_original_identity_and_image(self):
+        record = dict(id='test', work='a', shelf='ms', url='url', target='42v', verified=False,
+                      conflict=False, images=['before','linked','after'])
+        reading = dict(record, image='linked', source='', kind='opening', evidence='Heading')
+        for k in ('id','work','shelf','target','url','image'):
+            with self.assertRaises(ValueError):
+                apply_reading(record.copy(), {**reading, k:'changed'})
+        with self.assertRaises(ValueError):
+            apply_reading(record.copy(), dict(reading, kind='rectos', source='elsewhere'))
+        apply_reading(record, reading)
+        self.assertFalse(record['verified'])
+        self.assertEqual(record['vision']['kind'],'opening')
+
     def test_snapshot(self):
-        with AUDIT.open() as f:
-            rows = [r for r in csv.DictReader(f) if r['folio']=='unchecked folio']
+        rows = review_rows()
+        self.assertEqual(sum(r['folio']=='unchecked folio' for r in rows),438)
         records = list(reconcile(rows, json.loads(INDEX.read_text())))
-        self.assertEqual(len(set(r['id'] for r in records)), 438)
+        self.assertEqual(len(set(r['id'] for r in records)), 442)
         self.assertEqual(Counter(r['status'] for r in records), {
-            'Same start':308, 'Within range':32, 'No witness':43, 'Unclear':6, 'Different start':49})
+            'Same start':308, 'Within range':32, 'No witness':47, 'Unclear':6, 'Different start':49})
         self.assertEqual([r['work'] for r in records if r['verified'] and not r.get('libraryIndex')], ['dioscorides-002'])
         self.assertEqual({r['url'].split('#')[1]:r['label'] for r in records
                           if r['verification']=='Bamberg structural index'},
                          {'0149':'72r', '0051':'23r', '0188':'93v'})
-        self.assertEqual(sum(r['verified'] for r in records), 50)
+        self.assertEqual(sum(r['verified'] for r in records), 59)
         self.assertEqual(Counter(r['verification'] for r in records if r['verified'] and r.get('libraryImage')),
                          {'Marciana page index':38, 'Wolfenbüttel page selector':3,
                           'Berlin Papyrus Database':3, 'Munich fragment record':1, 'Zwickau viewer label':1})
         checks = [r for r in records if r.get('workCheck')]
-        self.assertEqual(len(checks), 10)
-        self.assertEqual(sum('url' in r['workCheck'] for r in checks), 8)
+        self.assertEqual(len(checks), 8)
+        self.assertTrue(all('url' not in r['workCheck'] for r in checks))
+        self.assertEqual(sum('replacement' in r for r in records),41)
+        self.assertTrue(all(not r['verified'] and 'vision' not in r for r in records if 'replacement' in r))
+        self.assertEqual(sum(r['verification']=='Vatican structural index' for r in records), 8)
+        self.assertEqual(sum(r['verification']=='Heidelberg contents index' for r in records), 1)
         self.assertTrue(all(not r['verified'] and not r.get('vision') for r in checks))
         shared = {r['work']:r['verified'] for r in records if r['shelf']=='Marc. gr. 269' and r['target']=='385r'}
         self.assertEqual(shared, {'hippocrates-039':True, 'hippocrates-040':False})
         self.assertEqual(sum(r['conflict'] for r in records), 5)
-        self.assertEqual(sum('images' in r for r in records), 351)
-        self.assertEqual(sum('vision' in r for r in records), 151)
-        self.assertEqual(sum('vision' in r and r['target'].endswith('v') for r in records), 49)
+        self.assertEqual(sum('images' in r for r in records), 355)
+        self.assertEqual(Counter(r['vision'].get('kind','spread') for r in records if 'vision' in r),
+                         {'spread':151,'opening':91,'rectos':7,'leaf':4})
+        self.assertEqual(sum('step' in r.get('vision', {}) and r['target'].endswith('v') for r in records),49)
         self.assertFalse(any(r['verified'] and 'vision' in r for r in records))
         for r in records:
             if r.get('images'):

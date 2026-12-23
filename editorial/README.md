@@ -58,7 +58,7 @@ from GitHub Pages. New observations are included in JSON and TSV exports.
 Use [Needs a human check](https://alchemiesofscent.github.io/cat/folio-review.html?queue=check)
 to set aside strong visual matches. Use [Vision matches](https://alchemiesofscent.github.io/cat/folio-review.html?queue=vision)
 to spot-check them. Both are available under **Menu → Search and filter**.
-The full manual queue includes both sets. Open **Witness details** for links to both images.
+The full manual queue includes both sets. Open **Witness details** to inspect the evidence.
 No vision result creates a review, changes a catalogue link or counts as verified.
 
 The first pass used vision on crops of the top and bottom right of the library scans.
@@ -74,19 +74,45 @@ The upper crop covers up to 34% of the height and the lower up to 23%, each capp
 The retained readings in vision-spreads.csv are a fixed sample of clear pairs.
 The site does not send scans to a model or read new images at runtime.
 
-The build checks both exact image URLs against the saved IIIF sequence. It requires two
+For vision-spreads.csv the build checks both exact image URLs against the saved IIIF sequence. It requires two
 consecutive right-hand folio numbers in the correct order, the same work, start and digital
 object in Pinakes, and no conflicting folio label. For a verso the preceding spread must
 show its recto. This supports a likely left-hand page, which is weaker evidence than
-reading a numbered recto directly. Unreadable numbers, inaccessible images, conflicting
-numbering and all other cases stay in the human queue. This tests where a link lands.
+reading a numbered recto directly. These pairs alone cannot resolve unreadable or conflicting numbers. This tests where a link lands.
 The identification of the text itself remains a separate question.
+
+## Checking the text on a scan
+
+[Scan readings](scan-readings.csv) records a second, independent pass. Each entry
+is tied to the original witness, URL and, where available, IIIF image. In **Vision
+matches**, 91 proposed openings have a heading, first words or other textual
+evidence. Seven more have consecutive rectos and four have individual leaf
+evidence. The notes give reading aids and normalized Greek parallels, not
+diplomatic transcriptions. A text match can identify an opening on an unnumbered
+scan. It leaves the leaf designation provisional. None of these 102 suggestions
+writes a decision or edits a public link.
+
+For the eight Vatican index matches the recorded IIIF range begins on the linked
+canvas. Compare the range ID in the source column with the manifest's structures
+and the first canvas in that range. The build checks the captured canvas against
+the viewer URL, image and page label. The Barberini 5 entries use page numbers.
+Heidelberg's contents index links Galen directly to 0027. The Aetius link was
+changed to the index destination 0207. These index checks do not guarantee
+image access through the library's browser challenge.
+
+**Checked links** distinguishes confirmed destinations from editorial replacements.
+For replacements it opens the corrected destination and keeps the original in
+**Witness details**. The audit ID, Pinakes comparison, and verified column refer
+to the original. The replacement columns record the new work, start and URL.
+An opening that cannot be located stays in **Needs a human check**. Recording a
+folio number on such a scan cannot confirm the text.
 
 ## Evidence and rebuilding
 
 Run `python3 scripts/ms_review.py` from the repository root to produce
 `cache/folio-review.html` and `editorial/pinakes-review.csv`. The offline build
-uses the 438 unchecked rows of the published v0.3 audit, the 24 November 2026
+uses the 438 unchecked rows of the published v0.3 audit, four additional rows
+reopened for work identification, the 24 November 2026
 Pinakes snapshot and the IIIF evidence in scans.json. Run
 `python3 scripts/test_ms_review.py` to test. The optional `--refresh` reads
 cached IIIF manifests and fetches missing ones from supported libraries.
@@ -116,24 +142,10 @@ verification column identifies the source.
 ## Library records and work openings
 
 [Check work openings](https://alchemiesofscent.github.io/cat/folio-review.html?queue=opening)
-shows ten entries in Venice, Marc. gr. 269. The library identifies the intended leaf,
-but the heading or the text on it calls the work assignment into question. Eight have
-an alternative scan. **Inspect** opens the candidate. **Open original** switches back.
-Only the separate save action records a decision. A work check never copies a decision
-to another text on the same scan.
-
-| Work | Catalogue | Inspect | Evidence |
-|---|---|---|---|
-| De officina medici | 293v | 293bisv | The heading is in the left column on the second 293v, object 600. |
-| De octimestri partu | 385r | 388r | The seven-month treatise ends on 387v. The eight-month heading opens 388r. |
-| De genitura | 388r | 35v | The left column on 35v has Περὶ γονῆς. |
-| De natura pueri | 35v | 38r | The heading on the nature of the child is at the top left. |
-| De morbis IV | 38r | Open | The transition from De natura pueri needs checking. |
-| De sterilibus | 298r | 368v | Women I begins on 298r. The heading on sterility follows Women II on 368v. |
-| De virginum morbis | 368v | 389r | The heading on maidens follows the eight-month treatise in the right column. |
-| De superfetatione | 389r | 379v | The heading on superfetation is at the top left. |
-| De foetus exsectione | 379v | 297r | The heading on excision follows De officina medici in the right column. |
-| De anatome | 297r | Open | Excision continues to 298r. The presence of Anatomy needs checking. |
+shows eight unresolved openings. Four were already in the audit queue and four
+had passed a folio check. The original scan remains available to compare.
+See the [correction log](OPENINGS.md) for all changes, including the eight
+resolved Marciana openings.
 
 The dated extract in library-links.json records 54 distinct destinations for 56 entries.
 The build requires the exact URL and shelfmark. For Venice the viewer passes objectIndex
@@ -145,9 +157,8 @@ work ID, fragment record and empty folio field. The links to the digitized image
 support checking the fragment identity. Berlin P. 11317 R contains parallel recipes,
 and P. 21178 contains a quotation. Neither establishes direct transmission of the work.
 
-Of these 56 entries, 46 are resolved for link checking only. The ten work checks
-stay in the human queue. The original catalogue, Pinakes ranges and private reviews
-are separate from this evidence.
+Of these 56 entries, 46 were resolved by page or fragment evidence, eight were
+corrected and two still need an opening in Venice.
 
 ## AoS Reader
 

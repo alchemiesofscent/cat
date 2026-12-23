@@ -324,7 +324,7 @@ def apply_corrections(authors):
         raise SystemExit(f"corrections did not match: {missing}")
     lines = ["# Corrections to the source tables", "",
              "Applied automatically by `scripts/extract.py` from `data/corrections.json`. "
-             "The original Word/Excel files are unchanged; copy these back if you maintain them.", "",
+             "The original Word/Excel files are unchanged; copy these back if you maintain them. See also the [work openings checked after extraction](editorial/OPENINGS.md).", "",
              "| Work | Before | After | Why |", "|---|---|---|---|"]
     fmt = lambda m: f"{m['city']}: {m['shelfmark']}, {m['folios']}".replace("|", "/")
     for w, b, m in log:

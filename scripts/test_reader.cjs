@@ -42,10 +42,10 @@ console.log('IIIF corner regions passed');
 // A shared scan may contain two different sides. Reuse an answer only for the same side.
 const template=fs.readFileSync('editorial/review.html','utf8');
 const witness={id:'a',city:'Paris',shelf:'Grec 1',target:'72',url:'https://example.org/a'};
-const records=[witness, ...[{target:'72r'},{target:'72v'},{shelf:'Grec 2'},{verified:true},
+const records=[witness, ...[{target:'72r'},{target:'72v'},{shelf:'Grec 2'},{verified:true},{replacement:{}},{workCheck:{}},
   {url:'https://example.org/b'},{id:'protected'}].map((x,i)=>({...witness,id:String(i),...x}))];
 const test={records,decisions:new Map([['protected',{status:'wrong'}]])};
-for(const name of ['folio','related']){
+for(const name of ['resolved','folio','related']){
   vm.runInNewContext(template.match(new RegExp('function '+name+'\\([^]*?\\n}'))[0],test);
 }
 assert.deepEqual(test.related(witness).map(x=>x.id),['a','0']);
@@ -79,7 +79,7 @@ const review={$,records:queue,list:queue,byId:new Map(queue.map(r=>[r.id,r])),de
   finish(){review.current=null},
   session:{ready:true,index:3,home:3,pages:[null,null,null,{width:1200,height:800,src:'https://example.org/i',dest:first.url}]}};
 vm.runInNewContext(fs.readFileSync('editorial/observations.js','utf8'),review);
-for(const name of ['folio','activeScan','related','accept','advance','inQueue']){
+for(const name of ['resolved','folio','activeScan','related','accept','advance','inQueue']){
   vm.runInNewContext(template.match(new RegExp('function '+name+'\\([^]*?\\n}'))[0],review);
 }
 vm.runInNewContext(template.slice(template.indexOf("$('undo').onclick="),template.indexOf("$('restart').onclick=")),review);
@@ -138,3 +138,11 @@ assert.equal(review.related(opening).length,1);
 $('extLink').onclick();
 assert.equal(review.activeScan(),opening.url);
 console.log('Opening checks keep the proposed and original links separate');
+
+for(const filter of ['open','check','opening','vision']){
+  assert.equal(review.inQueue({replacement:{start:'388r'}},filter),false);
+}
+review.decisions.clear();
+$('actual').value='72r';$('rightPage').value='';
+assert.equal(review.updateReading().confirmLink,false);
+console.log('Corrected links stay out of manual queues and a leaf alone cannot confirm a disputed opening');

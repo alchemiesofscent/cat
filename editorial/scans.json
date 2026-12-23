@@ -4270,5 +4270,53 @@
    "https://openapi.bnf.fr/iiif/image/v3/ark:/12148/btv1b9078359c/f83/full/1200,/0/default.jpg",
    "https://openapi.bnf.fr/iiif/image/v3/ark:/12148/btv1b9078359c/f84/full/1200,/0/default.jpg"
   ]
+ },
+ "https://gallica.bnf.fr/ark:/12148/btv1b107231101/f191.item": {
+  "label": "NP",
+  "position": 191,
+  "leaf": null,
+  "alternatives": [],
+  "occurrences": 0,
+  "images": [
+   "https://openapi.bnf.fr/iiif/image/v3/ark:/12148/btv1b107231101/f190/full/1200,/0/default.jpg",
+   "https://openapi.bnf.fr/iiif/image/v3/ark:/12148/btv1b107231101/f191/full/1200,/0/default.jpg",
+   "https://openapi.bnf.fr/iiif/image/v3/ark:/12148/btv1b107231101/f192/full/1200,/0/default.jpg"
+  ]
+ },
+ "https://gallica.bnf.fr/ark:/12148/btv1b11000302x/f257.image": {
+  "label": "NP",
+  "position": 257,
+  "leaf": null,
+  "alternatives": [],
+  "occurrences": 0,
+  "images": [
+   "https://openapi.bnf.fr/iiif/image/v3/ark:/12148/btv1b11000302x/f256/full/1200,/0/default.jpg",
+   "https://openapi.bnf.fr/iiif/image/v3/ark:/12148/btv1b11000302x/f257/full/1200,/0/default.jpg",
+   "https://openapi.bnf.fr/iiif/image/v3/ark:/12148/btv1b11000302x/f258/full/1200,/0/default.jpg"
+  ]
+ },
+ "https://gallica.bnf.fr/ark:/12148/btv1b10721650w/f213.image": {
+  "label": "NP",
+  "position": 213,
+  "leaf": null,
+  "alternatives": [],
+  "occurrences": 0,
+  "images": [
+   "https://openapi.bnf.fr/iiif/image/v3/ark:/12148/btv1b10721650w/f212/full/1200,/0/default.jpg",
+   "https://openapi.bnf.fr/iiif/image/v3/ark:/12148/btv1b10721650w/f213/full/1200,/0/default.jpg",
+   "https://openapi.bnf.fr/iiif/image/v3/ark:/12148/btv1b10721650w/f214/full/1200,/0/default.jpg"
+  ]
+ },
+ "https://gallica.bnf.fr/ark:/12148/btv1b107231101/f332.item": {
+  "label": "NP",
+  "position": 332,
+  "leaf": null,
+  "alternatives": [],
+  "occurrences": 0,
+  "images": [
+   "https://openapi.bnf.fr/iiif/image/v3/ark:/12148/btv1b107231101/f331/full/1200,/0/default.jpg",
+   "https://openapi.bnf.fr/iiif/image/v3/ark:/12148/btv1b107231101/f332/full/1200,/0/default.jpg",
+   "https://openapi.bnf.fr/iiif/image/v3/ark:/12148/btv1b107231101/f333/full/1200,/0/default.jpg"
+  ]
  }
 }

@@ -1,6 +1,6 @@
 # Corrections to the source tables
 
-Applied automatically by `scripts/extract.py` from `data/corrections.json`. The original Word/Excel files are unchanged; copy these back if you maintain them.
+Applied automatically by `scripts/extract.py` from `data/corrections.json`. The original Word/Excel files are unchanged; copy these back if you maintain them. See also the [work openings checked after extraction](editorial/OPENINGS.md).
 
 | Work | Before | After | Why |
 |---|---|---|---|

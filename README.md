@@ -100,6 +100,10 @@ Unchecked folios need further review. Held rows remain in the data but are omitt
 from the public indexes under the direct-link rule. Changes are keyed by original
 URL and start folio in `data/relocations.csv`.
 
+The dated audit is a baseline. The [opening corrections](editorial/OPENINGS.md)
+apply during the build to the author pages, manuscript index and downloadable
+catalogue. The source extract keeps the original readings.
+
 ## Editorial folio review
 
 See the [review instructions](editorial/README.md) and [Pinakes comparison](editorial/pinakes-review.csv).

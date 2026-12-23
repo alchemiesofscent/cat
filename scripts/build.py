@@ -4,6 +4,7 @@ Usage: python scripts/build.py
 """
 import csv, html, json, re, shutil
 import kuhn_html
+import openings
 from urllib.parse import urlencode
 from collections import defaultdict
 from datetime import date
@@ -11,6 +12,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA = json.loads((ROOT / "data" / "catalogue.json").read_text())
+ORIGINAL_OPENINGS = openings.apply(DATA, openings.corrections())
+CATALOGUE_EXPORT = json.dumps(DATA, ensure_ascii=False, indent=1)
 MMFILE = ROOT / "data" / "medimanus.json"
 MM = json.loads(MMFILE.read_text()) if MMFILE.exists() else {"witnesses": [], "retrieved": ""}
 GVFILE = ROOT / "data" / "galenus_verbatim.json"
@@ -836,7 +839,7 @@ def main():
     shutil.copy(ROOT / "site" / "site.js", OUT / "site.js")
     shutil.copytree(ROOT / "site" / "fonts", OUT / "fonts")
     (OUT / ".nojekyll").write_text("")
-    shutil.copy(ROOT / "data" / "catalogue.json", OUT / "catalogue.json")
+    (OUT / "catalogue.json").write_text(CATALOGUE_EXPORT)
 
     shutil.copy(ROOT / "data" / "passages.json", OUT / "passages.json")
     shutil.copy(ROOT / "data" / "ms-audit.csv", OUT / "ms-audit.csv")

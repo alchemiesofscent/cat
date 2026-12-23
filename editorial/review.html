@@ -127,7 +127,7 @@ summary{cursor:pointer;font-weight:600}
 <div class="row"><button id="prev">Previous witness</button><button id="next">Next witness</button></div>
 <details><summary>Search and filter</summary>
 <input id="search" type="search" placeholder="Shelfmark, work, author or cote" aria-label="Search">
-<select id="filter" aria-label="Review status"><option value="open">Full manual queue</option><option value="check">Needs a human check</option><option value="vision">Vision matches</option><option value="opening">Check work openings</option><option value="todo">Unreviewed</option><option value="done">Reviewed</option><option value="correct">Corrected</option><option value="flag">Uncertain</option><option value="wrong">Wrong manuscript</option><option value="auto">Auto-verified</option><option value="all">All entries</option></select>
+<select id="filter" aria-label="Review status"><option value="open">Full manual queue</option><option value="check">Needs a human check</option><option value="vision">Vision matches</option><option value="opening">Check work openings</option><option value="todo">Unreviewed</option><option value="done">Reviewed</option><option value="correct">Corrected</option><option value="flag">Uncertain</option><option value="wrong">Wrong manuscript</option><option value="auto">Checked links</option><option value="all">All entries</option></select>
 <select id="pk" aria-label="Pinakes comparison"><option value="">All Pinakes results</option></select>
 <select id="mode" aria-label="Evidence"><option value="">All evidence</option><option value="conflict">Check scan label</option><option value="image">With images</option><option value="external">Viewer only</option><option value="siglum">With sigla</option></select>
 <p id="count"></p>
@@ -236,8 +236,11 @@ function folio(r){
   if(/^\d+$/.test(r.target))return r.target+'r';
   return r.target.replace(/rv$/,'r');
 }
+function resolved(r){
+  return !!(r?.verified||r?.replacement);
+}
 function inQueue(r,filter){
-  if(r.verified)return false;
+  if(resolved(r))return false;
   if(filter==='check')return !r.vision;
   if(filter==='vision')return !!r.vision;
   if(filter==='opening')return !!r.workCheck;
@@ -267,27 +270,42 @@ function showTask(r){
   $('compareOpening').hidden=!r.workCheck?.url;
   if(r.workCheck){
     $('question').textContent='Check the opening';
-    $('hint').textContent=r.work+' · '+r.shelf;
+    $('hint').textContent=r.title;
     if(r.workCheck.url){
       $('compareOpening').href=r.workCheck.url;
       $('compareOpening').textContent='Inspect '+r.workCheck.label+' ↗';
     }
   }
   $('extTitle').textContent=r.libraryIndex?r.heading:'View this scan at the library';
-  $('observe').disabled=true;$('observe').hidden=r.verified;
-  $('answer').hidden=r.verified;
-  $('skip').textContent=r.verified?'Review next':'Skip';
+  $('observe').disabled=true;$('observe').hidden=resolved(r);
+  $('answer').hidden=resolved(r);
+  $('skip').textContent=resolved(r)?'Review next':'Skip';
   $('otherLink').hidden=true;
-  $('manual').hidden=r.verified;
+  $('manual').hidden=resolved(r);
   $('extHelp').textContent='The scan opens in a new tab. Come back here to record what you found.';
+  if(r.replacement){
+    const dest=r.replacement;
+    $('external').hidden=false;
+    $('question').textContent='Corrected opening';
+    $('hint').textContent=r.shelf+' · '+dest.start;
+    $('extTitle').textContent=records.find(x=>x.work===dest.work)?.title||dest.work;
+    $('extHelp').textContent=dest.note;
+    $('extLink').href=dest.url;
+    $('extLink').textContent='Open corrected link · '+dest.start;
+    $('canvas').textContent='Original entry in Witness details';
+    history.replaceState(null,'','#witness='+r.id);
+    return;
+  }
   if(r.workCheck){
     $('extTitle').textContent=r.title;
     $('extHelp').textContent=r.workCheck.note;
     $('answer').textContent='Confirm original';
-  }else if(r.verified){
-    $('question').textContent=f?'Folio '+f+' confirmed':'Fragment link confirmed';
+  }else if(resolved(r)){
+    $('question').textContent=r.numberedPage?'Page '+r.target+' confirmed':
+      f?'Folio '+f+' confirmed':'Fragment link confirmed';
     $('hint').textContent=r.verification;
-    if(r.libraryIndex)$('extHelp').textContent=f?
+    if(r.libraryIndex)$('extHelp').textContent=r.verification==='Heidelberg contents index'?
+      'The contents index links to this page. Access to the image may require a browser check.':f?
       'The library labels the linked scan '+r.label+'. This checks the page only.':
       'The library record and image match '+r.label+'. This checks the fragment link only.';
   }
@@ -309,12 +327,12 @@ function updateAction(){
 function related(r){
   const f=folio(r), image=r.images?.[1]||r.url;
   if(r.workCheck||!/^\d+[rv]$/.test(f))return [r];
-  return records.filter(x=>x===r||(!x.verified&&!x.workCheck&&x.shelf===r.shelf&&x.city===r.city&&
+  return records.filter(x=>x===r||(!resolved(x)&&!x.workCheck&&x.shelf===r.shelf&&x.city===r.city&&
     folio(x)===f&&(x.images?.[1]||x.url)===image&&!decisions.has(x.id)));
 }
 function accept(observations=observationsOf(current)){
   const url=activeScan();
-  if(!url||current.verified)return;
+  if(!url||resolved(current))return;
   const corrected=url!==current.url, group=related(current);
   const old=decisions.get(current.id);
   if(old&&(old.status||old.url)&&!confirm('Replace your earlier decision for this witness?'))return;
@@ -328,7 +346,7 @@ function accept(observations=observationsOf(current)){
   flash((corrected?'Correction saved':'Link confirmed')+(group.length>1?' for '+group.length+' entries':''));
 }
 function advance(){
-  const next=[...list.slice(cursor+1),...list.slice(0,cursor)].find(r=>!skipped.has(r.id)&&!decisions.get(r.id)?.status&&!r.verified);
+  const next=[...list.slice(cursor+1),...list.slice(0,cursor)].find(r=>!skipped.has(r.id)&&!decisions.get(r.id)?.status&&!resolved(r));
   if(next){refresh(next.id);return}
   finish();
 }
@@ -336,7 +354,7 @@ function finish(){
   closeReader();
   $('card').hidden=true;$('finished').hidden=false;
   $('count').textContent=list.length+' entries';
-  const left=list.filter(r=>!r.verified&&!decisions.get(r.id)?.status).length;
+  const left=list.filter(r=>!resolved(r)&&!decisions.get(r.id)?.status).length;
   $('finishTitle').textContent=!list.length?'No matches':left?'End of this pass':'No more scans in this selection';
   $('finishInfo').textContent=left?left+' still open, including skipped scans and unmatched readings.':'Use Menu to choose another selection or export your work.';
   $('restart').hidden=!left;
@@ -346,7 +364,7 @@ function resetFilters(){
 }
 $('answer').onclick=()=>accept();
 $('skip').onclick=()=>{
-  if(current.verified){resetFilters();refresh();return}
+  if(resolved(current)){resetFilters();refresh();return}
   skipped.add(current.id);advance();
 };
 $('undo').onclick=()=>{
@@ -355,7 +373,7 @@ $('undo').onclick=()=>{
   for(const [k,v] of entries)v?decisions.set(k,v):decisions.delete(k);
   const filter=$('filter').value;
   save();resetFilters();
-  if(byId.get(id).verified)$('filter').value='auto';
+  if(resolved(byId.get(id)))$('filter').value='auto';
   else if(inQueue(byId.get(id),filter))$('filter').value=filter;
   refresh(id);flash('Undone');
 };
@@ -367,7 +385,7 @@ for(const id of ['actual','rightPage','single','spread'])$(id).oninput=updateRea
 $('menu').onclick=()=>$('tools').showModal();
 $('scanName').onclick=()=>$('navigation').showModal();
 $('extLink').onclick=()=>{
-  if(current.verified)return;
+  if(resolved(current))return;
   proposedLink=null;
   opened=true;updateAction();$('otherLink').hidden=false;
   if(current.workCheck){$('answer').textContent='Confirm original';return}
@@ -404,7 +422,7 @@ function show(index){
   $('details').disabled=!r;progress();if(!r){finish();return}
   $('jump').value=r.id;
   try{localStorage.setItem(key+'.last',r.id)}catch{}
-  link($('viewer'),r.url,'Open library viewer');
+  link($('viewer'),r.url,r.replacement?'Original library link':'Open library viewer');
   if(r.metadata)link($('viewer'),r.metadata,'Manifest');
 
   showTask(r);observationInfo();
@@ -413,14 +431,18 @@ function show(index){
   for(const [sig,ed,url] of r.sigla)link($('sigla'),url,sig+' ('+ed+')');
   const panel=$('evidence');
   panel.className='panel'+(r.status==='Same start'&&!r.conflict?'':' warn');
-  add(panel,'strong',r.verified?r.verification+' · '+r.label: 'Pinakes · '+r.status);
+  add(panel,'strong',r.verified?r.verification+' · '+r.label:'Pinakes · '+r.status);
+  if(r.replacement){
+    add(panel,'p',r.replacement.note);
+    link(panel,r.replacement.url,'Corrected · '+r.replacement.work+' · '+r.replacement.start);
+  }
   if(r.libraryIndex){add(panel,'p',r.heading);link(panel,r.libraryIndex,'Library index')}
   if(r.libraryImage)link(panel,r.libraryImage,'Linked image');
   if(r.workCheck)add(panel,'p',r.workCheck.note);
   add(panel,'p','Catalogue '+(r.folios||'—')+' · Pinakes '+(r.ranges.filter(Boolean).join(' / ')||'—'));
   for(const id of r.cotes)link(panel,'https://pinakes.irht.cnrs.fr/notices/cote/'+id+'/','Cote '+id);
-  if(r.conflict)add(panel,'p','Check the linked scan. Its library label is “'+r.label+'”.');
-  if(r.alternatives?.length){
+  if(r.conflict&&!r.replacement)add(panel,'p','Check the linked scan. Its library label is “'+r.label+'”.');
+  if(r.alternatives?.length&&!r.replacement){
     add(panel,'p','Possible matches from the manifest. Check the surrounding leaves before correcting.');
     for(const [pos,label,url] of r.alternatives){
       link(panel,url,'Scan '+pos+' · '+label);
@@ -432,7 +454,12 @@ function show(index){
   }
   for(const id of r.other)link(panel,'https://pinakes.irht.cnrs.fr/notices/cote/'+id+'/','Shelfmark only · cote '+id);
   if(r.linked)add(panel,'small','Same digital object');
-  if(r.vision){
+  if(r.vision?.evidence){
+    const {kind,evidence,source}=r.vision;
+    add(panel,'p',({opening:'Possible text match',leaf:'Possible leaf match',rectos:'Consecutive rectos'})[kind]+' · '+evidence);
+    link(panel,r.images[1],'Inspected scan');
+    if(source&&source!==r.metadata)link(panel,source,'Neighboring scan');
+  }else if(r.vision){
     const {right,neighbor,step}=r.vision;
     add(panel,'p','Vision match · '+(folio(r).endsWith('v')?
       'The previous opening shows the recto. The requested verso is likely on the left.':
@@ -448,14 +475,14 @@ function refresh(keep){
   const q=$('search').value.toLowerCase().trim(), mode=$('mode').value, filter=$('filter').value;
   list=records.filter(r=>{
     const v=decisions.get(r.id)?.status;
-    return (filter==='all'||inQueue(r,filter)||(filter==='auto'&&r.verified)||
-      (filter==='todo'&&!v&&!r.verified)||(filter==='done'&&v)||filter===v)
+    return (filter==='all'||inQueue(r,filter)||(filter==='auto'&&resolved(r))||
+      (filter==='todo'&&!v&&!resolved(r))||(filter==='done'&&v)||filter===v)
       &&(!$('pk').value||$('pk').value===r.status)
       &&(!mode||(mode==='conflict'&&r.conflict)||(mode==='external'&&!r.images)||(mode==='image'&&r.images)||(mode==='siglum'&&r.sigla.length))
-      &&[r.work,r.title,r.shelf,r.city,...r.cotes].join(' ').toLowerCase().includes(q);
+      &&[r.work,r.title,r.shelf,r.city,r.replacement?.work,r.replacement?.start,...r.cotes].join(' ').toLowerCase().includes(q);
   });
   list.sort((a,b)=>Number(!!b.images)-Number(!!a.images));
-  $('jump').replaceChildren(...list.map(r=>new Option(r.shelf+' · '+r.target+' · '+r.work,r.id)));
+  $('jump').replaceChildren(...list.map(r=>new Option(r.shelf+' · '+(r.replacement?.start||r.target)+' · '+(r.replacement?.work||r.work),r.id)));
   const i=list.findIndex(r=>r.id===keep);
   if(i<0&&['open','vision','check','opening'].includes(filter)&&list.length&&list.every(r=>decisions.get(r.id)?.status)){progress();finish();return}
   show(i>=0?i:Math.max(0,list.findIndex(r=>!decisions.get(r.id)?.status)));
@@ -508,7 +535,7 @@ try{last=localStorage.getItem(key+'.last')}catch{}
 const params=new URLSearchParams(location.hash.slice(1));
 const shared=byId.get(params.get('witness'));
 const queue=new URLSearchParams(location.search).get('queue');
-if(shared?.verified)$('filter').value='auto';
+if(resolved(shared))$('filter').value='auto';
 else if(['vision','check','opening'].includes(queue)&&(!shared||inQueue(shared,queue)))$('filter').value=queue;
 refresh(shared?.id||(!decisions.get(last)?.status?last:null));
 startSync();
